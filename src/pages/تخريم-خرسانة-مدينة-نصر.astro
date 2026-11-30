@@ -1,439 +1,421 @@
 ---
-import { imageSize } from '../lib/image-size';
 import MainLayout from '../layouts/MainLayout.astro';
 
-const seo = {
-  title: "تخريم خرسانة مدينة نصر بالكور | دريل ماكس",
-  description: "خدمات تخريم الخرسانة في مدينة نصر لفتحات الغاز والتكييف والشفاطات. تواصل مع دريل ماكس لتحديد المقاسات ومراجعة الموقع وطلب عرض سعر.",
-  canonical: "/تخريم-خرسانة-مدينة-نصر/",
-  ogImage: "/images/تخريم-خرسانة-مدينة-نصر-scaled.webp",
-  schema: JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
+const PHONE = '01070046464';
+const WHATSAPP = `https://wa.me/2${PHONE}`;
+const title = 'تخريم خرسانة مدينة نصر بالكور وقص بالمنشار | دريل ماكس | 01070046464';
+const description = 'صنايعي ومقاول تخريم خرسانة في مدينة نصر (الحي العاشر، السابع، عباس العقاد، مكرم عبيد، ومصر الجديدة) لفتحات التكييف والغاز والشفاطات وقص الخرسانة بدون تكسير. 01070046464.';
+const canonical = '/تخريم-خرسانة-مدينة-نصر/';
+
+const NASR_AREAS = [
+  { name: 'الحي العاشر (مقر دريل ماكس — شارع أحمد السلاب)', popular: true },
+  { name: 'شارع عباس العقاد ومكرم عبيد', popular: true },
+  { name: 'الحي السابع والحي الثامن ومصطفى النحاس', popular: true },
+  { name: 'المنطقة الأولى والسادسة والتاسعة', popular: true },
+  { name: 'زهراء مدينة نصر ومدينة نصر الجديدة', popular: false },
+  { name: 'الحي السويسري ومساكن الشروق والنادي الأهلي', popular: false },
+  { name: 'شارع الطيران ويوسف عباس وامتداد رمسيس', popular: false },
+  { name: 'مصر الجديدة (روكسي، الكوربة، النزهة، شيراتون)', popular: false },
+];
+
+const STATS = [
+  { num: 'المقر', label: 'الحي العاشر — مدينة نصر' },
+  { num: '30 د', label: 'أسرع وصول داخل مدينة نصر' },
+  { num: '0%', label: 'تكسير عشوائي أو شروخ' },
+  { num: '10+', label: 'سنوات خبرة هندسية' },
+];
+
+const SERVICES = [
+  { icon: '01', title: 'فتحات كور التكييف (اسبليت وكونسيلد)', desc: 'تخريم خرسانة مسلحة بأقطار 2 إلى 4 بوصة بميل خفيف للخارج لصرف التكييف دون إتلاف الدهانات أو السيراميك.', details: 'تنفيذ في 20–40 دقيقة' },
+  { icon: '02', title: 'فتحات الغاز الطبيعي ومداخن السخانات', desc: 'عمل فتحات هواية الغاز ومداخن السخانات (4 و5 بوصة) وفق المقاسات القياسية المعتمدة لشركات الغاز.', details: 'حواف دائرية ملساء' },
+  { icon: '03', title: 'فتحات شفاطات المطابخ والمداخن', desc: 'تخريم فتحات 4 و5 و6 بوصة لشفاطات المطابخ الهرمية والمسطحة والبلت إن، مع توفر قسم فني الشفاطات للتركيب.', details: 'حماية كاملة للشقة المشطبة' },
+  { icon: '04', title: 'قص الخرسانة بالمنشار الماسي والليزر', desc: 'فتح أبواب وشبابيك جديدة في الجدران وتعديل المساحات وقص أسقف الدوبلكس والمصاعد بحواف مستقيمة.', details: 'بدون اهتزاز أو شروخ' },
+  { icon: '05', title: 'فتحات السباكة والصرف والكابلات', desc: 'تخريم الصبات والأسقف لعمل فتحات الصواعد 4 و6 بوصة ومسارات كابلات الشركات والمكاتب الإدارية بعباس العقاد ومكرم عبيد.', details: 'متاح للشركات والمقاولين' },
+  { icon: '06', title: 'تزريع الأشاير وتدعيم الخرسانة والهدم', desc: 'تزريع أشاير الأعمدة والأسقف بكيمابوكسي 165 وهيلتي، وأعمال تكسير الحوائط وتشوين المخلفات في مدينة نصر.', details: 'تحت إشراف هندسي' },
+];
+
+const PROCESS = [
+  { step: '01', title: 'إرسال الصور والمقاسات', desc: 'أرسل صورة مكان الفتحة وقطرها المطلوب والحي داخل مدينة نصر عبر واتساب أو الهاتف.' },
+  { step: '02', title: 'تحديد السعر وموعد الوصول', desc: 'لأن مقرنا في الحي العاشر بمدينة نصر، نؤكد لك التكلفة وموعد الوصول في نفس اليوم غالباً.' },
+  { step: '03', title: 'حماية الشقة وتجميع المياه', desc: 'تغطية الأرضية واستخدام نظام التبريد المائي وحلقة تجميع المياه لمنع الغبار والحفاظ على التشطيب.' },
+  { step: '04', title: 'التنفيذ بالكور أو المنشار الماسي', desc: 'تثبيت الماكينة بدقة وقص الخرسانة وحديد التسليح بسلاسة تامة بدون طرق أو اهتزاز.' },
+  { step: '05', title: 'سحب القلب الخرساني والنظافة', desc: 'إخراج القلب الخرساني وتنظيف نقطة العمل لتسليم الفتحة جاهزة لتركيب المواسير أو الشفاط فوراً.' },
+];
+
+const FAQ = [
+  {
+    q: 'أين يقع مقر دريل ماكس في مدينة نصر وما سرعة الوصول؟',
+    a: 'يقع مقرنا الرئيسي في شارع أحمد السلاب بالحي العاشر في مدينة نصر، ما يتيح تحركاً فورياً لفرقنا في نفس اليوم لجميع أحياء مدينة نصر (السابع، الثامن، عباس العقاد، مكرم عبيد، مصطفى النحاس، الزهراء) ومصر الجديدة والتجمع الخامس.',
+  },
+  {
+    q: 'هل تخريم الكور في شقة متشطبة بمدينة نصر يسبب غباراً أو كسر سيراميك؟',
+    a: 'لا؛ نعمل بالكور الماسي المبرد بالماء مع أغطية حماية وحلقة تجميع مياه متصلة بشفاط مياه، ما يمنع تطاير الغبار ويخترق السيراميك والرخام بدقة دائرية نظيفة دون تكسير أو شروخ.',
+  },
+  {
+    q: 'كم يستغرق عمل فتحة تكييف أو مدخنة سخان غاز في مدينة نصر؟',
+    a: 'الفتحة القياسية (2.5 إلى 5 بوصة) في حائط خرساني بسمك 20–25 سم تستغرق عادة من 20 إلى 40 دقيقة من التجهيز وحتى التنظيف والتسليم.',
+  },
+  {
+    q: 'كيف يُحسب سعر فتحة الكور في مدينة نصر؟',
+    a: 'يتوقف السعر على قطر الفتحة بالبوصة (من 1 حتى 12+ بوصة)، نوع الحائط (خرسانة مسلحة أم طوب)، سماكة الجدار، وعدد الفتحات مع خصم واضح عند تنفيذ أكثر من فتحة أو لمشاريع المكاتب والتشطيبات.',
+  },
+  {
+    q: 'هل توفرون أيضاً تركيب شفاط المطبخ والحمام في مدينة نصر؟',
+    a: 'نعم، ننفذ فتحة الكور بقطر المدخنة المطلوب كما يتولى قسم فني الشفاطات لدينا تركيب الشفاط وتمديد الدكت في نفس الزيارة (خط قسم الشفاطات المباشر: 01024596959).',
+  },
+];
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "BreadcrumbList",
-      "@id": "https://drilmax.com/تخريم-خرسانة-مدينة-نصر/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://drilmax.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "المدونة",
-          "item": "https://drilmax.com/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "تخريم خرسانة مدينة نصر | الالتزام بالمواعيد",
-          "item": "https://drilmax.com/تخريم-خرسانة-مدينة-نصر/"
-        }
-      ]
+      '@type': 'LocalBusiness',
+      '@id': 'https://drilmax.com/#organization',
+      name: 'دريل ماكس لقص وتخريم الخرسانة — مدينة نصر',
+      description,
+      url: `https://drilmax.com${canonical}`,
+      telephone: '+201070046464',
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'شارع أحمد السلاب، الحي العاشر',
+        addressLocality: 'مدينة نصر',
+        addressRegion: 'القاهرة',
+        addressCountry: 'EG',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: 30.0561, longitude: 31.3301 },
+      openingHours: 'Mo-Su 08:00-22:00',
+      areaServed: [
+        { '@type': 'City', name: 'مدينة نصر' },
+        { '@type': 'City', name: 'مصر الجديدة' },
+        { '@type': 'City', name: 'القاهرة' },
+      ],
     },
     {
-      "@type": "BlogPosting",
-      "@id": "https://drilmax.com/تخريم-خرسانة-مدينة-نصر/#article",
-      "isPartOf": {
-        "@id": "https://drilmax.com/#website"
-      },
-      "headline": "تخريم خرسانة مدينة نصر | الالتزام بالمواعيد",
-      "description": "خدمات تخريم الخرسانة في مدينة نصر لفتحات الغاز والتكييف والشفاطات. تواصل مع دريل ماكس لتحديد المقاسات ومراجعة الموقع وطلب عرض سعر.",
-      "image": "https://drilmax.com/images/تخريم-خرسانة-مدينة-نصر-scaled.webp",
-      "datePublished": "2025-11-14T10:00:00+02:00",
-      "dateModified": "2026-04-14T12:00:00+02:00",
-      "inLanguage": "ar",
-      "mainEntityOfPage": "https://drilmax.com/تخريم-خرسانة-مدينة-نصر/",
-      "author": {
-        "@type": "Organization",
-        "name": "Drill Max دريل ماكس",
-        "url": "https://drilmax.com"
-      },
-      "publisher": {
-        "@id": "https://drilmax.com/#organization"
-      }
-    }
-  ]
-})
-};
-
-const contentHtml = "<div dir=\"rtl\">\n<div dir=\"rtl\">\n<p>هل تبحث عن خدمة تخريم خرسانة مدينة نصر؟ هل تحتاج إلى عمل فتحة تكييف، شفاط، أو مدخنة بشكل عاجل وبدون أي “بهدلة” أو تكسير؟ أنت في المكان الصحيح. إن سكان “مدينة نصر” يدركون تمامًا أن أي أعمال في الجدران الخرسانية تتطلب احترافية، والأهم من ذلك، “الالتزام بالمواعيد” وسرعة الاستجابة في منطقة حيوية ومزدحمة.</p>\n<p>التفكير في استخدام “الهيلتي” (الدقاق) لعمل فتحة هو مخاطرة كبيرة قد تسبب شروخًا في الجدران، إزعاجًا هائلاً للجيران، وتلفًا للتشطيبات.</p>\n<p>هنا يأتي دور “Drilmax” (<code>/</code>). نحن نقدم خدمة تخريم خرسانة مدينة نصر المتخصصة، ونتميز بـ “الالتزام بالمواعيد” و “الوصول السريع” لمنطقتكم. نحن لسنا مجرد “صنايعية كور”، بل شركة هندسية تضمن لك:</p>\n<ul>\n<li>\n<p>التزام بالمواعيد: لدينا فرق جاهزة في القاهرة، مما يضمن أسرع استجابة لطلبات مدينة نصر (الحي العاشر، السابع، عباس العقاد، إلخ).</p>\n</li>\n<li>\n<p>تقليل الاهتزازات مقارنة بالتكسير: نحافظ على مراعاة سلامة المبنى وفق مراجعة الموقع.</p>\n</li>\n<li>\n<p>الحد من الغبار مع إدارة مياه التبريد: نعمل في شقتك “المتشطبة” ونتركها نظيفة كما كانت.</p>\n</li>\n</ul>\n<p>اكتشف لماذا “Drilmax” هي الخيار الأول لآلاف العملاء في شرق القاهرة.</p>\n<figure id=\"attachment_1380-8\" aria-describedby=\"caption-attachment-1380-8\" style=\"width:100%;max-width:100%\"><img width=\"500\" height=\"500\" loading=\"lazy\" decoding=\"async\" src=\"/images/logodrillmax.png\" alt=\"عمل فتحات في الخرسانة\"><figcaption id=\"caption-attachment-1380-8\">تخريم خرسانة مدينة نصر</figcaption></figure>\n<h2>“Drilmax”: لماذا نحن خيارك الأول لـ “تخريم خرسانة مدينة نصر”؟</h2>\n<p>عندما تبحث عن خدمة تخريم خرسانة مدينة نصر، فأنت لا تبحث عن أي شركة، بل تبحث عن شريك موثوق يفهم طبيعة المنطقة واحتياجاتك. “Drilmax” صممت خدمتها لتكون الحل الأمثل لسكان مدينة نصر.</p>\n<p>1. “الالتزام بالمواعيد”: وصول سريع في قلب مدينة نصر</p>\n<p>العنوان يعدك بـ “الالتزام بالمواعيد”، وهذا هو التزامنا الأول. نحن ندرك أنك عندما تشتري تكييفًا جديدًا، فأنت تريده أن يعمل “اليوم”.</p>\n<ul>\n<li>\n<p>قرب جغرافي: بفضل تمركز فرقنا الفنية في القاهرة، نعتبر “مدينة نصر” بجميع أحيائها (الحي العاشر، السابع، عباس العقاد، مكرم عبيد) “منطقتنا الأساسية”.</p>\n</li>\n<li>\n<p>استجابة فورية: بمجرد تواصلك معنا عبر الواتساب (الرابط أدناه)، يمكننا غالبًا توفير فني في نفس اليوم أو خلال 24 ساعة بحد أقصى. لا داعي للانتظار لأيام. خدمتنا لـ تخريم خرسانة مدينة نصر هي الأسرع استجابة.</p>\n</li>\n</ul>\n<p>2. “تقليل الاهتزازات مقارنة بالتكسير”: الأمان الإنشائي هو أولويتنا</p>\n<p>هذه هي الميزة الأهم، خاصة في المباني السكنية المأهولة في مدينة نصر.</p>\n<ul>\n<li>\n<p>الطرق الخاطئة (الهيلتي): تعمل بقوة “الصدم” (Impact). هذه الصدمات تنتقل عبر الهيكل الخرساني، مسببة شروخًا دقيقة (Micro-fractures) في الكمرات والأعمدة، وتضعف المبنى.</p>\n</li>\n<li>\n<p>حل “Drilmax” (الكور الماسي): يعمل بـ “القطع” الدوار. “بُنطة الكور” (Core Bit) المطعمة بالألماس “تأكل” الخرسانة وحديد التسليح بسلاسة. هذا يعني أمانًا تامًا 100% للمبنى.</p>\n</li>\n</ul>\n<p>3. “الحد من الغبار مع إدارة مياه التبريد”: خدمة نظيفة للشقق المتشطبة</p>\n<p>أكبر قلق لسكان مدينة نصر هو “البهدلة” بعد التشطيب. نحن نتفهم هذا تمامًا.</p>\n<ul>\n<li>\n<p>لا غبار: التخريم بالكور دريل يعتمد على التبريد المائي، مما يمنع تطاير الغبار بنسبة 100%.</p>\n</li>\n<li>\n<p>نظام شفط مياه: نستخدم معدات “تجميع مياه” (Water Collection / Slurry Ring) متطورة لشفط المياه والناتج الأسمنتي (Slurry) أولاً بأول.</p>\n</li>\n<li>\n<p>النتيجة: نضمن لك عملية تخريم خرسانة مدينة نصر ونغادر الموقع نظيفًا تمامًا، وكأننا لم نكن هناك.</p>\n</li>\n</ul>\n<p>4. الدقة الهندسية الملليمترية</p>\n<p>نحن لا نعمل بـ “العين المجردة”.</p>\n<ul>\n<li>\n<p>مقاسات مثالية: إذا طلبت فتحة بقطر 4 بوصة، ستحصل على فتحة 4 بوصة بالضبط. الفتحة تكون دائرية، ملساء، وجاهزة تمامًا لمرور المواسير دون أي “تكسير” إضافي.</p>\n</li>\n<li>\n<p>لا انحرافات: نثبت الماكينة بزاوية 90 درجة تمامًا لضمان فتحة مستقيمة.</p>\n</li>\n</ul>\n<p>5. خبرة في الخرسانة المسلحة (Cutting Rebar)</p>\n<p>فريق “Drilmax” الفني ليس مجرد “صنايعي كور مدينة نصر”، بل هو فريق مدرب على التعامل مع “الخرسانة المسلحة” بكثافة. “بُنط” الألماس لدينا مصممة لقطع حديد التسليح الموجود في مسار الفتحة بسلاسة دون “عض” البنطة أو إتلاف هيكل المبنى.</p>\n<h2>خدماتنا المتكاملة: تغطية شاملة لجميع احتياجات “تخريم الخرسانة”</h2>\n<p>نحن في “Drilmax” نقدم حزمة حلول متكاملة تغطي كل احتياجاتك لعمل فتحات كور بمدينة نصر. (للاطلاع على قائمة كاملة، قم بزيارة <a href=\"/services/\">صفحة الخدمات</a> الخاصة بنا).</p>\n<h4>1. فتحات كور للتكييفات (الأكثر طلباً في مدينة نصر)</h4>\n<p>هذه هي خدمتنا رقم واحد في المناطق السكنية.</p>\n<ul>\n<li>\n<p>فتحة التكييف الاسبليت: هي الفتحة القياسية (عادة 2.5 أو 3 بوصة) لتمرير مواسير النحاس وصرف المياه.</p>\n</li>\n<li>\n<p>لماذا نحن؟ نقوم بعمل الفتحة بدقة، وبميل خفيف للخارج لضمان عدم عودة مياه الصرف، كل ذلك بدون أي “بهدلة” في شقتك “المتشطبة”.</p>\n</li>\n</ul>\n<h4>2. فتحات شفاطات المطابخ والمداخن</h4>\n<p>لتركيب شفاط المطبخ (Hood) أو مدخنة سخان الغاز، أنت بحاجة لفتحة في جدار خارجي (عادة 4 أو 5 بوصة). خدمة تخريم خرسانة مدينة نصر لدينا تضمن لك فتحة نظيفة تمامًا لتركيب “الجريل” الخارجي بشكل محكم وسليم.</p>\n<h4>3. فتحات السباكة والصرف الصحي (للتجديدات)</h4>\n<p>عند تجديد حمام أو مطبخ في شقتك، قد تحتاج لتعديل مسارات الصرف. نقوم بعمل فتحات “تخريم صبات” الأسقف والجدران لتمرير مواسير التغذية أو الصرف (4 بوصة) بدقة متناهية.</p>\n<h4>4. فتحات لمسارات الكابلات (للمكاتب والشركات)</h4>\n<p>مدينة نصر ليست مجرد منطقة سكنية، بل هي مركز تجاري وإداري ضخم (في عباس العقاد، مكرم عبيد، إلخ). نحن نخدم الشركات والمكاتب في عمل فتحات دقيقة لتمرير “صواني الكابلات” (Cable Trays) بين الطوابق أو عبر الجدران.</p>\n<h4>5. سحب عينات الخرسانة (Core Sampling)</h4>\n<p>خدمة أساسية للمهندسين الاستشاريين في مدينة نصر. لتقييم قوة مبنى قائم أو التأكد من جودة الخرسانة، نقوم بسحب “قلب خرساني” (Core Sample) من الأعمدة أو الأسقف لاختبارها في المعمل.</p>\n<h2>“الكور دريل” مقابل “الهيلتي”: تحذير هندسي هام لسكان مدينة نصر</h2>\n<p>عندما تحتاج فتحة، قد يغريك “فني” عادي باستخدام “هيلتي” (دقاق) بسعر زهيد. هذا التوفير البسيط هو مخاطرة هائلة بسلامة مبناك.</p>\n<p>1. مخاطر الهيلتي (التكسير العشوائي):</p>\n<ul>\n<li>\n<p>الشروخ الإنشائية: الاهتزازات العنيفة من “الدقاق” هي العدو الأول للخرسانة. ستظهر شروخ في الجدار المقصوص وفي الكمرات والأعمدة المحيطة به.</p>\n</li>\n<li>\n<p>إتلاف حديد التسليح: الهيلتي “يخلخل” سيخ الحديد من مكانه، مما يفقده قوة التماسك مع الخرسانة ويضعف الهيكل.</p>\n</li>\n<li>\n<p>الفوضى والغبار: التكسير الجاف ينشر أطنانًا من الغبار الأسمنتي الذي يدخل في كل مكان في شقتك.</p>\n</li>\n<li>\n<p>فتحات “مشرشرة”: التكسير اليدوي يترك فتحة غير منتظمة، تتطلب طبقات سميكة من “المحارة” والمعالجة، مما يزيد من التكلفة الإجمالية للتشطيب.</p>\n</li>\n</ul>\n<p>2. ميزات “الكور دريل” (الحل الهندسي من Drilmax):</p>\n<ul>\n<li>\n<p>آمن 100%: لا يوجد أي اهتزاز على الإطلاق.</p>\n</li>\n<li>\n<p>دقيق 100%: فتحة ملساء ونظيفة بالمقاس المطلوب بالضبط.</p>\n</li>\n<li>\n<p>نظيف 100%: لا غبار، مع تحكم كامل في المياه.</p>\n</li>\n</ul>\n<p>إن خدمة تخريم خرسانة مدينة نصر الاحترافية من “Drilmax” هي استثمار في الأمان، وليست مجرد “تكلفة” لعمل ثقب.</p>\n<h2>كيف يتم تحديد “اسعار كور التخريم مدينة نصر”؟ (تسعير شفاف)</h2>\n<p>نحن نؤمن بالشفافية. العنوان يسأل عن “خدمة”، والخدمة لها سعر. عندما تستعلم عن اسعار كور التخريم، لا يوجد “سعر موحد”، لأن كل فتحة لها مواصفاتها.</p>\n<p>إليك العوامل الهندسية الدقيقة التي تحدد السعر:</p>\n<h4>1. قطر الفتحة (بالبوصة) – (Diameter)</h4>\n<p>هذا هو العامل الأكبر. كلما زاد قطر الفتحة، زاد السعر.</p>\n<ul>\n<li>\n<p>لماذا؟ لأنها تتطلب “بنطة كور” (Core Bit) أكبر حجمًا وأغلى ثمنًا، وماكينة أقوى، وتستغرق وقتًا أطول.</p>\n</li>\n<li>\n<p>أمثلة شائعة:</p>\n<ul>\n<li>\n<p>1 – 2 بوصة: (لمواسير صرف التكييف أو كابلات صغيرة).</p>\n</li>\n<li>\n<p>2.5 – 3 بوصة: (الفتحة القياسية لمواسير فريون التكييف).</p>\n</li>\n<li>\n<p>4 – 5 بوصة: (لفتحات التهوية، شفاطات المطابخ، ومداخن السخانات).</p>\n</li>\n<li>\n<p>6 – 8 بوصة (وأكبر): (لمسارات الصرف الصحي الرئيسية أو مسارات الكابلات MEP).</p>\n<p></p><figure id=\"attachment_1756-4\" aria-describedby=\"caption-attachment-1756-4\" style=\"width:100%;max-width:100%\"><img width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" src=\"/images/core-drill-hero.webp\" alt=\"تخريم خرسانة مدينة نصر - دريل ماكس\"><figcaption id=\"caption-attachment-1756-4\">تخريم خرسانة مدينة نصر</figcaption></figure></li>\n</ul>\n</li>\n</ul>\n<h4>2. عمق التخريم (سُمك الخرسانة) – (Depth)</h4>\n<p>العامل الثاني هو سُمك الجدار أو السقف.</p>\n<ul>\n<li>\n<p>السعر القياسي: يُحسب عادة لسمك خرسانة 20-25 سم (وهو سمك الجدران والأسقف الشائع).</p>\n</li>\n<li>\n<p>الأعماق الأكبر: إذا كنت تحتاج للتخريم في “قاعدة” أو “لبشة” أو “جدار استنادي” بسمك 40 سم أو 50 سم، فإن السعر يزداد.</p>\n</li>\n</ul>\n<h4>3. نوع الخرسانة (كثافة حديد التسليح) – (Material)</h4>\n<p>نحن متخصصون في “الخرسانة المسلحة”. إذا كانت الفتحة في “كمرة” (Beam) أو “عمود” (Column) به شبكة حديد كثيفة، فإن عملية القطع تستغرق وقتًا أطول وتستهلك من عمر البنطة الماسية.</p>\n<p>للحصول على عرض سعر دقيق وفوري، يمكنك زيارة <a href=\"/prices/\">صفحة الأسعار</a> على موقعنا أو التواصل معنا مباشرة عبر الواتساب.</p>\n<h2>عملية العمل: ماذا تتوقع عند طلب “تخريم خرسانة مدينة نصر” من Drilmax؟</h2>\n<p>نحن نجعل العملية بسيطة وسريعة كما وعدنا في العنوان.</p>\n<p>الخطوة 1: الاتصال و “الوصول السريع”</p>\n<ul>\n<li>\n<p>بمجرد تواصلك معنا (عبر الهاتف أو <a href=\"https://wa.me/201070046464\" target=\"_blank\" rel=\"noopener\">الواتساب بالضغط هنا</a>)، يقوم فريقنا الفني بطرح الأسئلة:</p>\n<ul>\n<li>\n<p>ما هو قطر الفتحة المطلوبة؟</p>\n</li>\n<li>\n<p>ما هو الغرض منها (تكييف، شفاط،…)؟</p>\n</li>\n<li>\n<p>أين العنوان في “مدينة نصر”؟ (الحي العاشر، السابع، إلخ).</p>\n</li>\n</ul>\n</li>\n<li>\n<p>نمنحك عرض سعر فوري ونحدد “أسرع موعد” لوصول الفني، التزامًا بـ “الالتزام بالمواعيد”.</p>\n</li>\n</ul>\n<p>الخطوة 2: التجهيز والتأمين في الموقع (العمل النظيف)</p>\n<ul>\n<li>\n<p>يصل فني “Drilmax” في الموعد المحدد.</p>\n</li>\n<li>\n<p>أهم خطوة: نقوم بتأمين الموقع. إذا كانت الشقة “متشطبة”، نستخدم أغطية خاصة ونظام “تجميع مياه” (Slurry Ring) المتصل بماكينة شفط (Wet Vac) لضمان عدم سقوط نقطة ماء واحدة على الأرض.</p>\n</li>\n</ul>\n<p>الخطوة 3: التثبيت والتخريم الدقيق</p>\n<ol start=\"1\">\n<li>\n<p>التثبيت (Anchoring): نقوم بـ “تثبيت” قاعدة الماكينة بـ “مسمار تثبيت” (Anchor Bolt) لضمان استقامة الماكينة 100% وعدم اهتزازها.</p>\n</li>\n<li>\n<p>التخريم (Drilling): يبدأ الفني عملية القطع الماسي الدوارة مع ضخ المياه باستمرار للتبريد ومنع الغبار.</p>\n</li>\n</ol>\n<p>الخطوة 4: سحب “القلب” والتنظيف والتسليم</p>\n<ul>\n<li>\n<p>بمجرد الانتهاء، يتم سحب “القلب الخرساني” (Core Sample).</p>\n</li>\n<li>\n<p>يقوم فريقنا بتنظيف مكان العمل بالكامل، وإزالة أي بقايا، وتسليمك الموقع نظيفًا مع فتحة مثالية جاهزة للاستخدام.</p>\n</li>\n</ul>\n<hr>\n<h2>شهادات عملاء “Drilmax” (سكان ومقاولون في مدينة نصر)</h2>\n<p>الكلمات وحدها لا تكفي. سمعتنا في سوق تخريم خرسانة مدينة نصر مبنية على نتائج حقيقية.</p>\n<p>1. م/ شريف (صاحب شقة – الحي العاشر):</p>\n<p><span style=\"font-size: 16px\">كنت بحاجة لعمل فتحتين تكييف ضروري. تواصلت مع ‘Drilmax’ على الواتساب، وأعطوني سعرًا واضحًا. الأهم أنهم التزموا بالموعد ووصلوا في نفس اليوم. الفني كان محترفًا جدًا، وخلص الشغل في أقل من ساعة بدون أي بهدلة. خدمة “وصول سريع” حقيقية.”</span></p>\n<p>2. أستاذة منى (صاحبة شقة – عباس العقاد):</p>\n<p><span style=\"font-size: 16px\">“كنت مرعوبة من فكرة عمل فتحة للشفاط في المطبخ المتشطب. خفت من بهدلة المياه والغبار. فريق ‘Drilmax’ فاجأني. استخدموا أجهزة لشفط المياه أولاً بأول، والمكان كان نظيفًا تمامًا بعد مغادرتهم. خدمة 5 نجوم فعلاً.”</span></p>\n<p>3. شركة تشطيبات (تعمل في مدينة نصر):</p>\n<p><span style=\"font-size: 16px\">“نعتمد على ‘Drilmax’ في كل مشاريعنا. عندما نحتاج “صنايعي كور في مدينة نصر”، هم خيارنا الأول. دقة في المواعيد، وفتحات نظيفة، وأسعار جيدة للمقاولين.”</span></p>\n<h3>الأسئلة الشائعة (FAQ) حول “تخريم خرسانة مدينة نصر”</h3>\n<h4>س1: كم تستغرق عملية عمل فتحة كور واحدة؟</h4>\n<p>ج1: يعتمد على القطر والعمق وكثافة حديد التسليح. لكن بشكل عام، فتحة تكييف قياسية (2.5 بوصة) في جدار 25 سم قد تستغرق من 20 إلى 40 دقيقة فقط من البداية للنهاية.</p>\n<p>س2: هل الخدمة تسبب أي إزعاج للجيران؟ج2: خدمة “الكور دريل” هادئة نسبيًا مقارنة بـ “الهيلتي”. الصوت الناتج هو صوت دوران (مثل الشنيور القوي) وليس “صدم” أو “تكسير”، مما يجعله مقبولاً تمامًا ولا يسبب الإزعاج العنيف.</p>\n<h4>س3: هل تخدمون “الحي العاشر” فقط؟</h4>\n<p>ج3: لا، خدمة تخريم خرسانة مدينة نصر تغطي “كل” أحياء مدينة نصر (الحي العاشر، الحي السابع، الحي الثامن، عباس العقاد، مكرم عبيد، مصطفى النحاس، المنطقة التاسعة، إلخ)، بالإضافة إلى كل أحياء القاهرة الكبرى المجاورة.</p>\n<p>س4: كيف يمكنني حجز خدمة “فتحات كور الحي العاشر”؟</p>\n<p>ج4: الأمر بسيط. يمكنك زيارة صفحة الحجز على موقعنا، أو التواصل الفوري والمباشر معنا عبر الواتساب للحصول على عرض سعر فوري وتحديد “أسرع موعد”.</p>\n<h2>الخلاصة: “Drilmax” هي خيارك الآمن والأسرع</h2>\n<p>لا تساوم أبدًا على السلامة الإنشائية لمبناك مقابل توفير بسيط. الاعتماد على عمالة غير مدربة أو طرق تكسير بدائية هو مخاطرة قد تكلفك آلاف الجنيهات في الإصلاحات.</p>\n<p>“Drilmax” تقدم لك الحل الهندسي الأمثل لـ تخريم خرسانة مدينة نصر:</p>\n<ul>\n<li>\n<p>التزام بالمواعيد و “وصول سريع” لخدمتك.</p>\n</li>\n<li>\n<p>دقة هندسية لفتحات مثالية.</p>\n</li>\n<li>\n<p>أمان تام (تقليل الاهتزازات مقارنة بالتكسير).</p>\n</li>\n<li>\n<p>نظافة كاملة (الحد من الغبار مع إدارة مياه التبريد).</p>\n</li>\n</ul>\n<p>للحصول على استشارة مجانية وعرض سعر فوري لمشروعك، أو لحجز موعد، تواصل معنا الآن.</p>\n<p><a href=\"https://wa.me/201070046464\" target=\"_blank\" rel=\"noopener\"> انقر هنا للتواصل المباشر عبر WhatsApp: +201070046464 </a></p>\n<p>أو قم بزيارة موقعنا الرسمي لمعرفة المزيد: <a href=\"/\" target=\"_blank\" rel=\"noopener\">/</a></p>\n<figure id=\"attachment_1954-2\" aria-describedby=\"caption-attachment-1954-2\" style=\"width:100%;max-width:100%\"><img width=\"1200\" height=\"1364\" loading=\"lazy\" decoding=\"async\" src=\"/images/صنايعي-كور-دريل.webp\" alt=\"عمل فتحات في الخرسانة\"><figcaption id=\"caption-attachment-1954-2\">تخريم خرسانة مدينة نصر</figcaption></figure>\n</div>\n<p>\n</p></div>\n";
-const relatedPosts = [{"title":"أسعار ماكينة كور تخريم الخرسانة هل الشراء أفضل أم الاعتماد على مقاول؟","url":"/أسعار-ماكينة-كور-تخريم-الخرسانة/","image":"/images/أسعار-ماكينة-كور-تخريم-الخرسانة.webp"},{"title":"أسعار فتحات الكور في الخرسانة | دريل ماكس","url":"/اسعار-فتحات-الكور/","image":"/images/اسعار-فتحات-الكور.webp"},{"title":"صنايعي ومقاول فتحات كور دريل في مصر","url":"/core-drilling-صنايعي-كور/","image":"/images/gas-hole.webp"}];
+      '@type': 'WebPage',
+      url: `https://drilmax.com${canonical}`,
+      name: title,
+      inLanguage: 'ar-EG',
+      dateModified: '2026-11-30',
+      isPartOf: { '@id': 'https://drilmax.com/#website' },
+      about: { '@id': 'https://drilmax.com/#organization' },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-lead', '.faq-q', '.faq-a'] },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://drilmax.com/' },
+        { '@type': 'ListItem', position: 2, name: 'مناطق الخدمة', item: 'https://drilmax.com/service-areas/' },
+        { '@type': 'ListItem', position: 3, name: 'تخريم خرسانة مدينة نصر', item: `https://drilmax.com${canonical}` },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    },
+  ],
+});
 ---
 
-<MainLayout {...seo}>
-  <article class="post-single">
-    <header class="post-hero">
-      <div class="container">
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-          <a href="/">الرئيسية</a> &raquo; <a href="/blog/">المدونة</a> &raquo; <span>تخريم خرسانة مدينة نصر | الالتزام بالمواعيد</span>
+<MainLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage="/images/تخريم-خرسانة-مدينة-نصر-scaled.webp"
+  preloadImage="/images/تخريم-خرسانة-مدينة-نصر-scaled.webp"
+  phoneNumber={PHONE}
+  schema={schema}
+>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-container text-center">
+      <div class="hero-content" style="max-width: 900px; margin: 0 auto;">
+        <nav aria-label="مسار الصفحة" class="city-crumb">
+          <a href="/">الرئيسية</a>
+          <span>›</span>
+          <a href="/service-areas/">مناطق الخدمة</a>
+          <span>›</span>
+          <span>تخريم خرسانة مدينة نصر</span>
         </nav>
-        <h1 class="entry-title">تخريم خرسانة مدينة نصر | الالتزام بالمواعيد</h1>
-        <div class="entry-meta-info">
-          <span>2025-11-14</span>
-          <span>⏱قراءة: 10 دقائق</span>
-          <span>فريق دريل ماكس</span>
+        <div class="hero-rating"><span>مقر دريل ماكس الرئيسي · الحي العاشر — مدينة نصر</span></div>
+        <h1>
+          تخريم خرسانة مدينة نصر بالكور <br />
+          <span class="hero-accent">وقص الخرسانة بالمنشار في نفس اليوم</span>
+        </h1>
+        <p class="hero-lead">
+          صنايعي ومقاول فتحات كور وقص خرسانة في جميع أحياء مدينة نصر ومصر الجديدة: فتحات التكييف، الغاز الطبيعي، الشفاطات، السباكة، وتعديلات الشقق والمكاتب بدون غبار أو شروخ.
+        </p>
+        <div class="hero-actions">
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" class="btn btn-primary">أرسل الصور عبر واتساب</a>
+          <a href={`tel:+2${PHONE}`} class="btn btn-outline-light">اتصل الآن: {PHONE}</a>
         </div>
-      </div>
-    </header>
-
-    <div class="container post-container">
-      <div class="post-grid">
-        <div class="post-main-content">
-          
-          <div class="post-featured-media">
-            <img width="2560" height="1429" src="/images/تخريم-خرسانة-مدينة-نصر-scaled.webp" alt="تخريم خرسانة مدينة نصر | الالتزام بالمواعيد" class="featured-img" loading="eager" />
-          </div>
-
-          <div class="post-body-text" set:html={contentHtml} />
-
-          <!-- CTA Box inside post -->
-          <div class="post-cta-box">
-            <h3>هل تحتاج إلى مساعدة أو استفسار فني؟</h3>
-            <p>فريق دريل ماكس جاهز لخدمتكم بأحدث ماكينات الكور والمنشار الماسي لقص وتخريم الخرسانة وتركيب الشفاطات بأعلى جودة وأفضل الأسعار في مصر.</p>
-            <div class="cta-buttons">
-              <a href="tel:+201070046464" class="btn btn-call">اتصل الآن: 01070046464</a>
-              <a href="https://wa.me/201070046464" class="btn btn-wa" target="_blank" rel="noopener">تواصل عبر الواتساب</a>
-            </div>
-          </div>
-
-          <!-- Related Posts Section (Topic Clusters) -->
-          <div class="related-posts-section">
-            <h3 class="related-heading">مقالات وخدمات ذات صلة</h3>
-            <div class="related-grid">
-              {relatedPosts.map((rel) => (
-                <a href={rel.url} class="related-card">
-                  <div class="related-img-wrap">
-                    <img width={imageSize(rel.image)?.width} height={imageSize(rel.image)?.height} src={rel.image} alt={rel.title} loading="lazy" />
-                  </div>
-                  <h4 class="related-title">{rel.title}</h4>
-                </a>
-              ))}
-            </div>
-          </div>
+        <div class="hero-trust">
+          <span>مقرنا داخل مدينة نصر</span>
+          <span>نظافة تامة للشقق المشطبة</span>
+          <span>بدون اهتزاز أو تكسير</span>
+          <span>تسعير واضح قبل البدء</span>
         </div>
-
-        <aside class="post-sidebar">
-          <div class="widget">
-            <h3 class="widget-title">خدمات دريل ماكس</h3>
-            <ul class="service-links">
-              <li><a href="/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/">فتحات كور دريل</a></li>
-              <li><a href="/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/">قص خرسانة بالمنشار</a></li>
-              <li><a href="/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/">قص بالواير الماسي</a></li>
-              <li><a href="/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/">تزريع أشاير حديد</a></li>
-              <li><a href="/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/">فني شفاطات ومطابخ</a></li>
-              <li><a href="/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/">أعمال التكسير والهدم</a></li>
-              <li><a href="/prices/">قائمة الأسعار وعروضنا</a></li>
-            </ul>
-          </div>
-
-          <div class="widget direct-contact">
-            <h3 class="widget-title">طلب استشارة مجانية</h3>
-            <p>تواصل مع مهندس مختص لمناقشة أبعاد الفتحات وتكاليف المشروع فوراً.</p>
-            <a href="tel:+201070046464" class="btn btn-primary" style="display:block; text-align:center; margin-top:15px;">01070046464</a>
-          </div>
-        </aside>
       </div>
     </div>
-  </article>
+  </section>
+
+  <div class="stats-bar">
+    <div class="container stats-inner">
+      {STATS.map((s) => (
+        <div class="stat-item">
+          <div class="stat-num">{s.num}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="container city-page-wrapper">
+    <div class="city-page-grid">
+      <div class="city-main-content">
+        <section class="city-card">
+          <div class="inline-badge">خدمة سريعة من مقرنا بالحي العاشر — مدينة نصر</div>
+          <h2>صنايعي كور وتخريم خرسانة في مدينة نصر بأمان كامل على المبنى</h2>
+          <img
+            width="2560"
+            height="1429"
+            src="/images/تخريم-خرسانة-مدينة-نصر-scaled.webp"
+            alt="تنفيذ تخريم خرسانة بالكور دريل في مدينة نصر من دريل ماكس"
+            class="city-featured-img"
+            loading="eager"
+          />
+          <p>تضم أحياء <strong>مدينة نصر</strong> مزيجاً من العمارات السكنية المأهولة، والشقق المشطبة، والمكاتب الإدارية والتجارية في عباس العقاد ومكرم عبيد والطيران؛ وهو ما يجعل التكسير بالهيلتي سبباً مباشراً في إزعاج الجيران وتلف السيراميك وظهور الشروخ الدقيقة.</p>
+          <p style="margin-top: 14px;">لذلك ننفذ في <strong>دريل ماكس</strong> جميع أعمال <a href="/core-drilling-صنايعي-كور/">فتحات الكور الماسي</a> و<a href="/saw-cuttingقص-خرسانة/">قص الخرسانة بالمنشار الماسي</a> بالتبريد المائي وتجميع المياه؛ لتسليم فتحات دائرية أو مستقيمة جاهزة فوراً لتركيب التكييف أو مدخنة الغاز أو الشفاط دون محارة إضافية.</p>
+          <div class="check-grid">
+            <div class="check-item"><span class="check-icon">✓</span> وصول سريع من مقرنا بالحي العاشر</div>
+            <div class="check-item"><span class="check-icon">✓</span> حماية السيراميك والرخام والدهانات</div>
+            <div class="check-item"><span class="check-icon">✓</span> أقطار من 1 بوصة حتى 14+ بوصة</div>
+            <div class="check-item"><span class="check-icon">✓</span> فتحات الغاز ومداخن السخانات</div>
+            <div class="check-item"><span class="check-icon">✓</span> قص أبواب وشبابيك وأسقف دوبلكس</div>
+            <div class="check-item"><span class="check-icon">✓</span> خصومات للمقاولين ومكاتب التشطيب</div>
+          </div>
+        </section>
+
+        <section class="city-card">
+          <h2>خدمات قص وتخريم الخرسانة في مدينة نصر</h2>
+          <div class="services-full-grid">
+            {SERVICES.map((s) => (
+              <div class="service-full-card">
+                <div class="service-icon-big">{s.icon}</div>
+                <div class="service-content">
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <span class="service-tag">{s.details}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="city-card">
+          <h2>خطوات تنفيذ فتحة كور في مدينة نصر</h2>
+          <div class="process-list">
+            {PROCESS.map((p) => (
+              <div class="process-item">
+                <div class="process-step">{p.step}</div>
+                <div class="process-content">
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="city-card">
+          <h2>الأحياء التي نغطيها يومياً في مدينة نصر ومصر الجديدة</h2>
+          <div class="areas-grid">
+            {NASR_AREAS.map((a) => (
+              <div class={`area-card ${a.popular ? 'popular' : ''}`}>
+                <span class="area-icon">{a.popular ? '●' : '▪'}</span>
+                <span>{a.name}</span>
+              </div>
+            ))}
+          </div>
+          <p class="city-links-note">
+            نخدم أيضاً المناطق المجاورة مباشرة: <a href="/فتحات-كور-الحي-العاشر/">فتحات كور الحي العاشر</a>، <a href="/new-cairo-tagamoa-concrete-cutting-core/">التجمع الخامس والقاهرة الجديدة</a>، <a href="/new-capital-shorouk-madinaty-core/">الشروق ومدينتي والعاصمة الإدارية</a>، و<a href="/service-areas/">جميع محافظات مصر</a>.
+          </p>
+        </section>
+
+        <section class="city-card">
+          <h2>أسئلة شائعة من عملائنا في مدينة نصر</h2>
+          <div class="faq-list">
+            {FAQ.map((item, i) => (
+              <details class="faq-item" open={i === 0}>
+                <summary class="faq-q">
+                  <span>{item.q}</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-a">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside class="city-sidebar">
+        <div class="sidebar-cta">
+          <h3>احجز فني كور بمدينة نصر</h3>
+          <p>أرسل صور مكان الفتحة والمقاس المطلوب للحصول على السعر وأسرع موعد تنفيذ اليوم.</p>
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" class="cta-whatsapp">واتساب مباشر</a>
+          <a href={`tel:+2${PHONE}`} class="cta-phone">{PHONE}</a>
+          <div class="sidebar-trust">
+            <div>مقر الشركة: الحي العاشر — مدينة نصر</div>
+            <div>أسعار شفافة بدون رسوم خفية</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card quick-info">
+          <h3>معلومات سريعة</h3>
+          <div class="info-row"><span>أوقات العمل</span><span>يومياً 8 ص – 10 م</span></div>
+          <div class="info-row"><span>المقر الرئيسي</span><span>الحي العاشر، مدينة نصر</span></div>
+          <div class="info-row"><span>المعدات</span><span>كور ومنشار ماسي</span></div>
+          <div class="info-row"><span>سرعة الوصول</span><span>نفس اليوم</span></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>خدمات وأدلة مرتبطة</h3>
+          {[
+            { href: '/core-drilling-صنايعي-كور/', label: 'صنايعي ومقاول فتحات كور' },
+            { href: '/saw-cuttingقص-خرسانة/', label: 'قص الخرسانة بالمنشار والليزر' },
+            { href: '/اسعار-فتحات-الكور/', label: 'أسعار فتحات الكور بالتفصيل' },
+            { href: '/عمل-فتحات-الغاز/', label: 'فتحات وهوايات الغاز الطبيعي' },
+            { href: '/فتحات-كور-التكييف-والسباكة/', label: 'فتحات كور التكييف والسباكة' },
+            { href: '/تزريع-الاشاير/', label: 'تزريع الأشاير وتدعيم الخرسانة' },
+            { href: '/فني-شفاطات/', label: 'فني شفاطات مدينة نصر (01024596959)' },
+          ].map((s) => (
+            <a href={s.href} class="related-link"><span class="related-arrow">›</span>{s.label}</a>
+          ))}
+        </div>
+      </aside>
+    </div>
+
+    <section class="bottom-cta">
+      <div class="bottom-cta-content">
+        <div class="bottom-cta-text">
+          <span class="cta-badge">فريق مدينة نصر ومصر الجديدة</span>
+          <h2>نفّذ فتحات الكور وقص الخرسانة في مدينة نصر بنظافة وأمان</h2>
+          <p>تواصل مباشرة مع فريق دريل ماكس في الحي العاشر لتحديد السعر وحجز أقرب موعد في شقتك أو مكتبك أو مشروعك.</p>
+          <div class="cta-phone-big">{PHONE}</div>
+        </div>
+        <div class="bottom-cta-buttons">
+          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" class="btn-wa">تواصل عبر الواتساب</a>
+          <a href={`tel:+2${PHONE}`} class="btn-call">اتصل هاتفياً الآن</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </MainLayout>
 
 <style>
-  .post-hero {
-    background-color: #111419;
-    background-image:
-      linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
-    color: #fff;
-    padding: 46px 0 38px;
-    border-bottom: 3px solid var(--primary, #c2410c);
+  .text-center { text-align: center; }
+  .hero { background-color: #111419; background-image: linear-gradient(to left, rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 64px 64px; padding: 54px 0 50px; border-bottom: 3px solid #c2410c; color: #fff; }
+  .city-crumb { margin-bottom: 16px; font-size: .9rem; color: #a1a8b3; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .city-crumb a { color: #d6d3cb; text-decoration: none; }
+  .city-crumb a:hover { color: #fdba74; }
+  .hero-rating { display: inline-flex; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 7px 14px; border-radius: 4px; font-size: .9rem; color: #f5f4f0; }
+  .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.35; margin-top: 14px; color: #fff; font-weight: 800; }
+  .hero-accent { color: #fdba74; }
+  .hero-lead { font-size: 1.12rem; margin: 16px auto 0; color: #d6d3cb; line-height: 1.9; max-width: 740px; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 26px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+  .btn-primary { background: #c2410c; color: #fff; }
+  .btn-primary:hover { background: #9a3412; }
+  .btn-outline-light { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.4); }
+  .btn-outline-light:hover { border-color: #fdba74; color: #fdba74; }
+  .hero-trust { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 20px; }
+  .hero-trust span { color: #d6d3cb; font-size: .9rem; }
+
+  .stats-bar { background: #14171c; padding: 24px 0; border-bottom: 1px solid #262b34; }
+  .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .stat-item { text-align: center; padding: 8px; border-inline-end: 1px solid rgba(255,255,255,.1); }
+  .stat-item:last-child { border-inline-end: 0; }
+  .stat-num { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; color: #fdba74; font-variant-numeric: tabular-nums; }
+  .stat-label { color: #c7cbd3; font-size: .88rem; margin-top: 4px; }
+
+  .city-page-wrapper { max-width: 1200px; margin: 0 auto; padding: 52px 20px 64px; }
+  .city-page-grid { display: grid; grid-template-columns: 1fr 330px; gap: 32px; align-items: start; }
+  .city-main-content { display: flex; flex-direction: column; gap: 28px; }
+  .city-card { background: #fff; border-radius: 4px; border: 1px solid #dad7ce; padding: 34px; }
+  .city-featured-img { width: 100%; height: auto; border-radius: 4px; margin: 18px 0 22px; object-fit: cover; max-height: 400px; border: 1px solid #dad7ce; padding: 6px; background: #f5f4f0; display: block; }
+  .inline-badge { display: inline-flex; padding: 5px 12px; border-radius: 4px; background: #f5f4f0; border: 1px solid #dad7ce; color: #c2410c; font-weight: 700; font-size: .84rem; margin-bottom: 12px; }
+  .city-card h2 { color: #14171c; font-size: clamp(1.4rem, 2.3vw, 1.75rem); margin-bottom: 14px; font-weight: 800; line-height: 1.38; }
+  .city-card p { color: #4b5058; line-height: 1.9; font-size: 1.02rem; }
+  .city-card a { color: #9a3412; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .check-item { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #f5f4f0; border-radius: 4px; border: 1px solid #dad7ce; color: #14171c; font-weight: 600; font-size: .93rem; }
+  .check-icon { color: #c2410c; font-weight: 800; }
+
+  .services-full-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .service-full-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border-radius: 4px; border: 1px solid #dad7ce; background: #f5f4f0; }
+  .service-icon-big { font-family: var(--font-display); font-size: .9rem; font-weight: 800; flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: #14171c; color: #fdba74; border-radius: 4px; font-variant-numeric: tabular-nums; }
+  .service-content h3 { color: #14171c; font-size: 1.05rem; font-weight: 800; margin-bottom: 5px; }
+  .service-content p { color: #4b5058; font-size: .93rem; line-height: 1.7; margin: 0; }
+  .service-tag { display: inline-block; margin-top: 8px; padding: 3px 10px; background: #eae8e1; color: #14171c; border-radius: 3px; font-size: .78rem; font-weight: 700; }
+
+  .process-list { border-top: 1px solid #dad7ce; margin-top: 16px; }
+  .process-item { display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #dad7ce; }
+  .process-step { width: 40px; height: 40px; border-radius: 4px; background: #14171c; color: #fdba74; font-weight: 800; font-size: .88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .process-content h3 { color: #14171c; font-weight: 800; font-size: 1.04rem; margin-bottom: 5px; }
+  .process-content p { color: #4b5058; font-size: .94rem; line-height: 1.75; margin: 0; }
+
+  .areas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .area-card { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 4px; border: 1px solid #dad7ce; background: #f5f4f0; font-size: .93rem; color: #14171c; font-weight: 600; }
+  .area-card.popular { border-color: #c2410c; background: #fff; color: #9a3412; font-weight: 700; }
+  .area-icon { font-size: .75rem; color: #c2410c; }
+  .city-links-note { margin-top: 20px; font-size: .95rem; background: #f5f4f0; padding: 14px 16px; border-radius: 4px; border-inline-start: 4px solid #c2410c; }
+
+  .faq-list { margin-top: 16px; border-top: 1px solid #dad7ce; }
+  .faq-item { border-bottom: 1px solid #dad7ce; background: #fff; }
+  .faq-q { font-weight: 700; color: #14171c; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 4px; cursor: pointer; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-plus { color: #c2410c; font-size: 1.3rem; font-weight: 800; }
+  .faq-a { color: #4b5058; line-height: 1.88; margin: 0 0 18px; padding: 14px 16px; background: #f5f4f0; border-radius: 4px; border-inline-start: 3px solid #c2410c; font-size: .95rem; }
+
+  .city-sidebar { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 108px; }
+  .sidebar-cta { background: #14171c; border-top: 3px solid #c2410c; border-radius: 4px; padding: 26px; color: #fff; }
+  .sidebar-cta h3 { font-size: 1.22rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .sidebar-cta p { color: #d6d3cb; font-size: .93rem; line-height: 1.7; margin-bottom: 18px; }
+  .cta-whatsapp { display: block; text-align: center; padding: 13px; border-radius: 4px; background: #15803d; color: #fff; font-weight: 700; font-size: .98rem; text-decoration: none; margin-bottom: 10px; }
+  .cta-phone { display: block; text-align: center; padding: 13px; border-radius: 4px; border: 1px solid rgba(255,255,255,.35); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .sidebar-trust { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); color: #d6d3cb; font-size: .88rem; }
+  .sidebar-card { background: #f5f4f0; border-radius: 4px; border: 1px solid #dad7ce; padding: 24px; }
+  .sidebar-card h3 { color: #14171c; font-size: 1.08rem; font-weight: 800; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #c2410c; }
+  .quick-info .info-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #dad7ce; font-size: .9rem; }
+  .quick-info .info-row:last-child { border-bottom: 0; }
+  .quick-info .info-row span:first-child { color: #4b5058; }
+  .quick-info .info-row span:last-child { color: #14171c; font-weight: 700; }
+  .related-link { display: flex; align-items: center; gap: 8px; color: #14171c; text-decoration: none; padding: 10px 0; border-bottom: 1px solid #dad7ce; font-size: .93rem; font-weight: 600; }
+  .related-link:hover { color: #c2410c; }
+  .related-link:last-child { border-bottom: 0; padding-bottom: 0; }
+  .related-arrow { color: #c2410c; font-size: 1.1rem; }
+
+  .bottom-cta { margin-top: 44px; border-radius: 4px; background: #14171c; color: #fff; border-top: 3px solid #c2410c; padding: 44px; }
+  .bottom-cta-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .bottom-cta-text { max-width: 620px; }
+  .cta-badge { display: inline-block; padding: 6px 14px; border-radius: 4px; background: rgba(255,255,255,.08); color: #fdba74; font-weight: 700; font-size: .86rem; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.16); }
+  .bottom-cta-text h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; margin-bottom: 10px; color: #fff; }
+  .bottom-cta-text p { color: #d6d3cb; line-height: 1.85; }
+  .cta-phone-big { margin-top: 12px; font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: #fdba74; font-variant-numeric: tabular-nums; }
+  .bottom-cta-buttons { display: flex; flex-direction: column; gap: 12px; min-width: 240px; }
+  .btn-wa, .btn-call { display: flex; align-items: center; justify-content: center; padding: 14px 24px; border-radius: 4px; font-weight: 700; font-size: 1rem; text-decoration: none; color: #fff; }
+  .btn-wa { background: #15803d; }
+  .btn-call { background: #c2410c; }
+
+  @media (max-width: 1024px) {
+    .city-page-grid { grid-template-columns: 1fr; }
+    .city-sidebar { position: static; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-inline-end: 0; }
   }
-  .breadcrumb-trail {
-    font-size: 0.88rem;
-    color: #a1a8b3;
-    margin-bottom: 14px;
-  }
-  .breadcrumb-trail a {
-    color: #d6d3cb;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .breadcrumb-trail a:hover {
-    color: #fdba74;
-    border-color: #fdba74;
-  }
-  .entry-title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.38;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-  .entry-meta-info {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    color: #a1a8b3;
-    font-size: 0.9rem;
-  }
-  .post-container {
-    padding: 52px 20px 64px;
-  }
-  .post-grid {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 44px;
-    align-items: start;
-  }
-  .post-featured-media {
-    margin-bottom: 32px;
-    padding: 8px;
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .featured-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 2px;
-  }
-  .post-body-text {
-    font-size: 1.06rem;
-    line-height: 1.95;
-    color: #2b3038;
-  }
-  .post-body-text :global(h2) {
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin: 40px 0 16px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .post-body-text :global(h2:first-child) {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-  }
-  .post-body-text :global(h3) {
-    font-size: 1.22rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    margin: 26px 0 12px;
-  }
-  .post-body-text :global(p) {
-    margin-bottom: 18px;
-  }
-  .post-body-text :global(ul), .post-body-text :global(ol) {
-    margin: 14px 0 24px;
-    padding-inline-start: 24px;
-    list-style: disc;
-  }
-  .post-body-text :global(ol) {
-    list-style: decimal;
-  }
-  .post-body-text :global(li) {
-    margin-bottom: 9px;
-  }
-  .post-body-text :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--border-color, #dad7ce);
-    margin: 20px 0;
-  }
-  .post-body-text :global(a) {
-    color: #9a3412;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .post-body-text :global(.smart-internal-link) {
-    background: #f5f4f0;
-    padding: 1px 6px;
-    border-radius: 3px;
-    text-decoration: none;
-    color: #9a3412;
-    font-weight: 700;
-    border-bottom: 2px solid #c2410c;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .post-body-text :global(.smart-internal-link:hover) {
-    background: #eae8e1;
-    color: #14171c;
-  }
-  .post-body-text :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 24px 0;
-    border: 1px solid var(--border-color, #dad7ce);
-    font-variant-numeric: tabular-nums;
-  }
-  .post-body-text :global(th), .post-body-text :global(td) {
-    border: 1px solid var(--border-color, #dad7ce);
-    padding: 12px 14px;
-    text-align: right;
-  }
-  .post-body-text :global(th) {
-    background: var(--surface-muted, #eae8e1);
-    color: var(--dark, #14171c);
-    font-weight: 700;
-  }
-  .post-cta-box {
-    margin-top: 48px;
-    padding: 32px 28px;
-    background: #14171c;
-    color: #fff;
-    border-top: 3px solid var(--primary, #c2410c);
-    border-radius: 4px;
-    text-align: right;
-  }
-  .post-cta-box h3 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .post-cta-box p {
-    color: #d6d3cb;
-    margin-bottom: 22px;
-    line-height: 1.8;
-  }
-  .cta-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn-call {
-    background: var(--primary, #c2410c);
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-    font-variant-numeric: tabular-nums;
-  }
-  .btn-call:hover {
-    background: var(--primary-hover, #9a3412);
-  }
-  .btn-wa {
-    background: #15803d;
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-  }
-  .related-posts-section {
-    margin-top: 52px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-heading {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin-bottom: 22px;
-  }
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .related-card {
-    background: #fff;
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .related-card:hover {
-    border-color: var(--primary, #c2410c);
-    background: #faf9f6;
-  }
-  .related-img-wrap {
-    height: 145px;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .related-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    padding: 14px;
-    margin: 0;
-    line-height: 1.55;
-  }
-  .post-sidebar {
-    position: sticky;
-    top: 108px;
-  }
-  .post-sidebar .widget {
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .widget-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary, #c2410c);
-    color: var(--dark, #14171c);
-  }
-  .service-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .service-links li {
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-    padding-bottom: 10px;
-  }
-  .service-links li:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .service-links a {
-    color: var(--dark, #14171c);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.94rem;
-    transition: color 0.2s;
-  }
-  .service-links a:hover {
-    color: var(--primary, #c2410c);
-  }
-  @media (max-width: 900px) {
-    .post-grid {
-      grid-template-columns: 1fr;
-    }
-    .post-sidebar {
-      position: static;
-    }
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 600px) {
+    .check-grid, .areas-grid { grid-template-columns: 1fr; }
+    .city-card { padding: 22px; }
+    .bottom-cta { padding: 26px 20px; }
   }
 </style>

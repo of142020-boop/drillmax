@@ -1,426 +1,449 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 
+const title = 'قص الخرسانة بالواير الماسي للقواعد والكتل السميكة في مصر | 01070046464';
+const description = 'خدمة قص الخرسانة بالواير الماسي (Diamond Wire Sawing) في مصر لقص القواعد والأعمدة والكباري والكتل الخرسانية السميكة بدون اهتزاز وبأي عمق. اتصل 01070046464.';
+const canonical = '/قص-الخرسانة-بالواير/';
+
+const faq = [
+  {
+    q: 'متى يكون قص الخرسانة بالواير الماسي هو الخيار الوحيد بدلاً من المنشار الجداري؟',
+    a: 'عندما يتجاوز سمك الخرسانة المسلحة 70–80 سم (حد قدرة المنشار الجداري)، أو عند التعامل مع قواعد مسلحة ضخمة، وأعمدة دائرية ومستطيلة عملاقة، وكمرات كباري، وكتل خرسانية في أماكن ضيقة أو تحت الماء لا يمكن تثبيت سكة المنشار عليها.',
+  },
+  {
+    q: 'ما أقصى سمك أو عمق يمكن قصه بالواير الماسي؟',
+    a: 'تقنية الواير الماسي لا تتقيد بقطر قرص معين؛ إذ يلتف السلك المرصع بحبيبات الألماس الصناعي حول الكتلة الخرسانية مهما بلغ سمكها (2 متر أو 5 أمتار وأكثر) ليقطع الخرسانة وحديد التسليح الكثيف بسلاسة تامة.',
+  },
+  {
+    q: 'هل يسبب القص بالواير الماسي اهتزازات أو شروخاً في الكباري والمنشآت المجاورة؟',
+    a: 'لا، القطع يتم بالسحج الماسي المستمر دون أي طرق أو صدمات، مما يجعله الطريقة المعتمدة في المشاريع الحساسة مثل المستشفيات، محطات الكهرباء، الكباري القائمة، وقواعد الماكينات المجاورة لخطوط إنتاج شغالة.',
+  },
+  {
+    q: 'هل ينتج عن قص الخرسانة بالواير غبار أو ضوضاء مرتفعة؟',
+    a: 'يعتمد القص بالواير على التبريد المائي المستمر طوال عملية القطع، وهو ما يمنع تطاير الغبار بنسبة شبه كاملة ويخفض مستوى الضوضاء بدرجة كبيرة مقارنة بأي تكسير ميكانيكي أو دقاقات.',
+  },
+  {
+    q: 'كيف يتم حساب سعر قص الخرسانة بالواير الماسي في مصر؟',
+    a: 'يُحسب السعر عادة بالمتر المربع لمساحة مقطع القطع (طول × سمك) أو بالمقطوعية بعد المعاينة الهندسية، ويعتمد على إجمالي مساحة المقطع، وكثافة حديد التسليح، وظروف الوصول وتثبيت البكرات، وهل يشمل العقد تقطيع ورفع الكتل بالونش أم القص فقط.',
+  },
+  {
+    q: 'كم يستغرق تنفيذ قص قاعدة خرسانية أو عمود بالواير؟',
+    a: 'يتوقف الزمن على إجمالي الأمتار المربعة وكثافة التسليح، لكنه أسرع بكثير وأكثر أماناً من تكسير الكتل المسلحة الضخمة بالكسارات الثقيلة التي قد تستغرق أياماً وتُحدث شروخاً واهتزازات غير مقبولة.',
+  },
+  {
+    q: 'هل تنفذون قص الخرسانة بالواير في الموانئ ومحافظات مصر خارج القاهرة؟',
+    a: 'نعم، تتحرك وحدات الواير الهيدروليكية والكهربائية لدى دريل ماكس إلى جميع محافظات مصر والموانئ والمناطق الصناعية (القاهرة الكبرى، العاصمة الإدارية، الإسكندرية، السويس والعين السخنة، دمياط وبورسعيد، العاشر والسادات، ومحافظات الصعيد).',
+  },
+];
+
 const serviceSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "خدمة قص الخرسانة بالواير الماسي",
-  "alternateName": "قطع الخرسانة بالواير | Wire Saw Cutting",
-  "url": "https://drilmax.com/%D9%82%D8%B5-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A8%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D8%B1/",
-  "description": "أفضل خدمة قص الخرسانة بالواير الماسي في مصر. حلول لقص الكباري والأساسات والخرسانة السميكة جداً بدون اهتزاز. خدمة 24 ساعة في القاهرة والمحافظات.",
-  "serviceType": "قص الخرسانة بالواير",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "Drill Max | دريل ماكس",
-    "url": "https://drilmax.com",
-    "telephone": "+201070046464"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Egypt"
-  },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "EGP",
-    "availability": "https://schema.org/InStock"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "تطبيقات قص الخرسانة بالواير",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "قص الكباري والأساسات الخرسانية"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "قطع الخرسانة السميكة جداً"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "هدم المنشآت الخرسانية الكبيرة"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "قص الأعمدة والجسور الخرسانية"}}
-    ]
-  }
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://drilmax.com/' },
+        { '@type': 'ListItem', position: 2, name: 'الخدمات', item: 'https://drilmax.com/services/' },
+        { '@type': 'ListItem', position: 3, name: 'قص الخرسانة بالواير الماسي', item: `https://drilmax.com${canonical}` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'خدمة قص الخرسانة بالواير الماسي في مصر',
+      alternateName: 'قطع الخرسانة بالواير | Diamond Wire Sawing',
+      url: `https://drilmax.com${canonical}`,
+      description,
+      serviceType: 'قص وتقطيع الكتل والقواعد والمنشآت الخرسانية بالواير الماسي',
+      provider: {
+        '@type': 'LocalBusiness',
+        '@id': 'https://drilmax.com/#organization',
+        name: 'Drill Max | دريل ماكس',
+        url: 'https://drilmax.com/',
+        telephone: '+201070046464',
+      },
+      areaServed: [
+        { '@type': 'Country', name: 'Egypt' },
+        { '@type': 'City', name: 'القاهرة' },
+        { '@type': 'City', name: 'الإسكندرية' },
+        { '@type': 'City', name: 'السويس' },
+        { '@type': 'City', name: 'بورسعيد' },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'تطبيقات قص الخرسانة بالواير الماسي',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قص وإزالة القواعد والأساسات الخرسانية الضخمة' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قص كمرات وأعمدة الكباري والأنفاق والموانئ' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قص الخرسانة شديدة السماكة والخزائن والمفاعلات' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'قص الخرسانة في الأماكن الضيقة وتحت الماء' } },
+        ],
+      },
+    },
+    {
+      '@type': 'WebPage',
+      url: `https://drilmax.com${canonical}`,
+      name: title,
+      inLanguage: 'ar-EG',
+      dateModified: '2026-11-30',
+      isPartOf: { '@id': 'https://drilmax.com/#website' },
+      about: { '@id': 'https://drilmax.com/#organization' },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.wire-intro h1', '.wire-lead', '#faq summary', '#faq p'],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
 });
 ---
 
-<MainLayout 
-  title="قص الخرسانة بالواير الماسي في مصر | دريل ماكس | 01070046464" 
-  description="خدمة قص الخرسانة بالواير الماسي في مصر لقص القواعد والأعمدة والكباري والكتل الخرسانية السميكة بدقة عالية وبدون اهتزاز. اطلب معاينة: 01070046464."
+<MainLayout
+  title={title}
+  description={description}
+  canonical={canonical}
   ogImage="/images/wire-saw.webp"
+  preloadImage="/images/wire-saw.webp"
+  phoneNumber="01070046464"
   schema={serviceSchema}
 >
   <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="container hero-container text-center">
-      <div class="hero-content" style="max-width: 900px; margin: 0 auto;">
-        <span class="hero-subtitle" style="color: #fff;">دريل ماكس | قص وتخريم الخرسانة</span>
-        <h1 style="text-align: center; font-size: 3rem;">قص الخرسانة بالواير الماسي للقواعد والكتل الضخمة</h1>
-        <p style="text-align: center; font-size: 1.3rem;">الحل الهندسي لقطع الكتل الضخمة والأساسات في مصر. للمشاريع الكبرى والمعقدة، اتصل بنا مباشرة على: 01070046464</p>
-        <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center; flex-wrap: wrap;">
-          <a href="/contact/" class="btn btn-primary">اطلب معاينة مجانية لمشروعك</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="wire-hero">
+    <div class="wire-shell">
+      <nav class="wire-breadcrumb" aria-label="مسار الصفحة">
+        <a href="/">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <a href="/services/">الخدمات</a>
+        <span aria-hidden="true">/</span>
+        <span>قص الخرسانة بالواير الماسي</span>
+      </nav>
 
-  <!-- INTRO SECTION -->
-  <section class="intro-section py-section bg-light">
-    <div class="container">
-      <div class="row-flex align-center">
-        <div class="half-box content-box">
-          <h2 class="mb-4" style="color: var(--dark); font-size: 2rem;">عندما تفشل الحلول التقليدية</h2>
-          <p style="color: var(--gray); line-height: 1.9; font-size: 1.1rem;">عندما يتجاوز سُمك الخرسانة قدرة المناشير الجدارية، يأتي دور “دريل ماكس”. نحن نقدم في مصر خدمة قص الخرسانة بالواير الماسي (Diamond Wire Sawing)، التقنية الأكثر تطوراً في العالم لإزالة وقص الكتل الخرسانية العملاقة والأساسات المسلحة بكثافة.</p>
-          <p style="color: var(--gray); line-height: 1.9; font-size: 1.1rem;">هذه التقنية تتيح لنا إجراء عمليات قص دقيقة ونظيفة لسماكات غير محدودة، في الأماكن الضيقة، وحتى تحت الماء، كل ذلك مع تقليل الاهتزازات قد تهدد سلامة المنشآت المحيطة.</p>
-          
-          <h3 class="mt-4 mb-3" style="color: var(--primary); font-size: 1.5rem;">ما هو القص بالواير (Wire Sawing) ومتى تحتاجه؟</h3>
-          <p style="color: var(--gray); line-height: 1.9; font-size: 1.1rem;">القص بالواير هو تقنية تستخدم “سلكاً” (واير) مرصعاً بحبيبات الماس الصناعي، يتم تحريكه بسرعة عالية عبر نظام من البكرات (Pulleys) بواسطة ماكينة هيدروليكية أو كهربائية. يقوم الواير بـ “نشر” الخرسانة والفولاذ المسلح بداخلها بكفاءة مذهلة.</p>
-          <p style="color: var(--gray); line-height: 1.9; font-size: 1.1rem; font-weight: bold;">أنت تحتاج هذه الخدمة إذا كنت تواجه إحدى هذه الحالات:</p>
-          <ul class="styled-list mt-3">
-            <li>لديك جدران أو أسقف خرسانية بسماكة تزيد عن 80 سم (حيث تقف قدرة المنشار الجداري).</li>
-            <li>تحتاج إلى إزالة قواعد (أساسات) عملاقة أو كتل خرسانية ضخمة.</li>
-            <li>تحتاج لعمل فتحات دقيقة في هياكل معقدة (مثل الكباري، الأنفاق، أو الصوامع).</li>
-            <li>تحتاج إلى قص في مكان ضيق جداً لا تسعه المعدات التقليدية.</li>
-          </ul>
-        </div>
-        <div class="half-box img-box shadow-hover" style="min-height: auto;">
-          <img width="1280" height="960" src="/images/wire-saw.webp" alt="قص الخرسانة بالواير" style="width: 100%; border-radius:4px; object-fit: cover;" />
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="wire-hero-grid">
+        <div class="wire-intro">
+          <span class="wire-eyebrow">Diamond Wire Sawing · المشاريع الهندسية والكتل الضخمة</span>
+          <h1>قص الخرسانة بالواير الماسي للقواعد والأعمدة والكباري في مصر</h1>
+          <p class="wire-lead">
+            عندما يتجاوز سمك الخرسانة المسلحة حدود المنشار الجداري، نوفر تقنية <strong>القطع بالواير الماسي</strong> لقواعد الماكينات، والأساسات، والكباري، والكتل الخرسانية السميكة بأي عمق مطلوب وبصفر اهتزازات تؤثر على المنشآت المجاورة.
+          </p>
 
-  <!-- VIDEO SECTION -->
-  <section class="py-section">
-    <div class="container text-center">
-      <div class="section-header">
-        <h2>قص الخرسانة بالواير</h2>
-      </div>
-      <div class="video-wrapper" style="max-width: 900px; margin: 0 auto;">
-        <iframe loading="lazy" width="100%" height="450" src="https://www.youtube.com/embed/u8tWxx9Ycm8" title="قص الخرسانة بالواير" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius:4px;"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- REASONS SECTION -->
-  <section class="py-section bg-light">
-    <div class="container">
-      <div class="section-header">
-        <h2>لماذا "دريل ماكس" هي اختيارك الأول لخدمات القص بالواير في مصر؟</h2>
-        <p>القص بالواير ليس مجرد خدمة، بل هو حل هندسي يتطلب خبرة ومعدات متطورة. نحن في “دريل ماكس” نقدم هذا الحل للسوق المصري باحترافية لا تضاهى.</p>
-      </div>
-      
-      <div class="process-grid mt-5">
-        <div class="process-card shadow-hover">
-          <h3 style="border: none; padding: 0;">القدرة على قص السماكات اللامحدودة</h3>
-          <p>على عكس المناشير القرصية المحدودة بقطرها، يمكن للواير الماسي أن يلتف حول أي كتلة خرسانية مهما كان حجمها أو سُمكها. لدينا القدرة على قص (كتل خرسانية) بسماكة 5 أمتار وأكثر.</p>
-        </div>
-        <div class="process-card shadow-hover">
-          <h3 style="border: none; padding: 0;">صفر اهتزازات وسلامة إنشائية كاملة</h3>
-          <p>هذه التقنية هي الأفضل للمشاريع الحساسة (مثل المستشفيات، الكباري، محطات الكهرباء). عملية القص ناعمة ولا تسبب أي إجهاد أو تصدعات، مما يضمن الحفاظ على السلامة الإنشائية للمبنى.</p>
-        </div>
-        <div class="process-card shadow-hover">
-          <h3 style="border: none; padding: 0;">دقة متناهية في أصعب الظروف</h3>
-          <p>يمكننا تنفيذ عمليات قص دقيقة بزوايا مختلفة وفي أماكن لا يمكن الوصول إليها. الواير مرن ويسمح لنا بالقص في الأماكن الضيقة، تحت الأرض، أو حتى (القص تحت الماء) لهياكل الموانئ والكباري.</p>
-        </div>
-        <div class="process-card shadow-hover">
-          <h3 style="border: none; padding: 0;">فريق هندسي متخصص وخبرة مثبتة</h3>
-          <p>خدمة القص بالواير تتطلب فنيين على مستوى هندسي. فريقنا مدرب على تشغيل هذه المعدات المعقدة، تخطيط مسار القص، وضمان التنفيذ الآمن والفعال من المرة الأولى.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPLICATIONS SECTION -->
-  <section class="py-section">
-    <div class="container">
-      <div class="row-flex align-center">
-        <div class="half-box img-box shadow-hover" style="min-height: auto;">
-          <img width="1280" height="960" src="/images/wire-cutting-2.webp" alt="قص بالواير" style="width: 100%; border-radius:4px; object-fit: cover;" />
-        </div>
-        <div class="half-box content-box">
-          <h2 class="mb-4" style="color: var(--dark); font-size: 2rem;">تطبيقاتنا الرئيسية لخدمات القص بالواير في مصر</h2>
-          <p style="color: var(--gray); line-height: 1.9; font-size: 1.1rem;">نحن نوجه خدماتنا للمقاولين الرئيسيين، المكاتب الاستشارية، والقطاع الصناعي في جميع أنحاء جمهورية مصر العربية.</p>
-          <ul class="styled-list mt-3">
-            <li><strong>إزالة القواعد والأساسات الضخمة:</strong> لإزالة أساسات المعدات الثقيلة، قواعد الأوناش البرجية، أو (تكسير القواعد الخرسانية) الضخمة لغرض الإحلال والتجديد.</li>
-            <li><strong>أعمال الكباري، الأنفاق، والموانئ:</strong> متخصصون في قص الخرسانة بالواير (قص الكباري الخرسانية)، إزالة أجزاء من الأنفاق، وقص هياكل الموانئ (حتى تحت الماء) لأغراض الصيانة أو التوسعة.</li>
-            <li><strong>المشاريع الصناعية ومحطات الطاقة:</strong> لعمل فتحات في هياكل المفاعلات، الصوامع، أو إزالة قواعد التوربينات في محطات الكهرباء والمصانع الكبرى.</li>
-            <li><strong>قص الجدران والأسقف السميكة جداً:</strong> لعمل فتحات للمصاعد أو السلالم في مبانٍ ذات أسقف أو جدران خرسانية شديدة السماكة (مثل الخزائن البنكية أو الملاجئ).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPARSION & PRICING SECTION -->
-  <section class="py-section bg-light">
-    <div class="container">
-      <div class="row-flex">
-        <!-- Comparison -->
-        <div class="half-box content-box" style="padding: 40px;">
-          <h3 class="mb-3" style="color: var(--dark); font-size: 1.5rem;">الفرق الواضح: واير أم منشار أم كور؟</h3>
-          <p style="color: var(--gray); line-height: 1.9;">لمساعدتك في اختيار الخدمة الصحيحة:</p>
-          <ul class="styled-list mt-3">
-            <li><strong>القص بالواير (Wire Saw):</strong> للسماكات اللامحدودة والكتل الضخمة (أساسات، كباري).</li>
-            <li><strong>القص بالمنشار (Wall Saw):</strong> للقص المستقيم (أبواب، شبابيك) في سماكات تصل إلى 80 سم.</li>
-            <li><strong>التخريم بالكور (Core Drill):</strong> للفتحات الدائرية (مواسير تكييف، سباكة، كابلات).</li>
-          </ul>
-        </div>
-        
-        <!-- Pricing -->
-        <div class="half-box content-box" style="padding: 40px; background: var(--header-bg); color: #fff; border: none;">
-          <h3 class="mb-3" style="color: #fff; font-size: 1.5rem;">أسعارنا وآلية العمل</h3>
-          <p style="color: #cbd5e1; line-height: 1.9;">كيف يتم تحديد سعر القص بالواير؟ خدمة القص بالواير هي "حل هندسي" وليست خدمة قياسية. السعر يعتمد على:</p>
-          <ul class="mt-3" style="color: #cbd5e1; line-height: 1.9; margin-right: 20px; list-style-type: circle;">
-            <li>حجم وسماكة الكتلة الخرسانية.</li>
-            <li>كثافة حديد التسليح الداخلية.</li>
-            <li>ظروف الموقع (هل هو مكان ضيق؟ هل هو تحت الماء؟).</li>
-            <li>إجمالي الأمتار المربعة للقص.</li>
-          </ul>
-          <p style="color: #cbd5e1; line-height: 1.9; margin-top: 15px;">اتصل بنا الآن لمناقشة تفاصيل مشروعك. سيزورك فريقنا الفني لتقييم الموقف وتقديم عرض سعر دقيق وخطة عمل متكاملة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LONG TEXT / SEO -->
-  <section class="py-section">
-    <div class="container">
-      <div class="content-box" style="max-width: 100%;">
-        <div class="guide-content">
-          <h4>خدمات قص الكتل الخرسانية الضخمة في القاهرة والمحافظات</h4>
-          <p>لإنقاذ مشروعك من التحديات المستحيلة | اتصل بـ "دريل ماكس"</p>
-          <p>لا تدع الكتل الخرسانية الضخمة توقف مشروعك. عندما تحتاج إلى قوة، دقة، وقدرة هندسية فائقة، “دريل ماكس” هي الحل.</p>
-          
-          <h4>خدمات قص الخرسانة بالواير للمشاريع العملاقة والبنية التحتية في مصر</h4>
-          <p>نظراً لطبيعة خدمة قص الخرسانة بالواير (Wire Sawing) التي تتطلب دقة عالية للتعامل مع الكتل الخرسانية الضخمة والأساسات، فإن Drill Max توفر فرقاً هندسية متخصصة ومعدات جاهزة للانتقال الفوري لتنفيذ المهام المعقدة في المواقع الحيوية التالية:</p>
-          <ul class="styled-list">
-            <li><strong>الموانئ والأعمال البحرية:</strong> لدينا الخبرة والمعدات اللازمة لقص الخرسانة في الأرصفة البحرية وتعديل الهياكل المغمورة في موانئ دمياط، شرق التفريعة (بورسعيد)، العين السخنة، والإسكندرية.</li>
-            <li><strong>البنية التحتية والكباري:</strong> تنفيذ أعمال قص الكمرات وفواصل الكباري ومشاريع الطرق والمحاور في القاهرة الكبرى، الجيزة، والطريق الدائري.</li>
-            <li><strong>المشاريع القومية ومحطات الكهرباء:</strong> نعمل بكفاءة في المواقع الحيوية ومحطات الطاقة في العاصمة الإدارية الجديدة، مدينة العلمين الجديدة، ومنطقة جبل الجلالة.</li>
-            <li><strong>المناطق الصناعية الثقيلة:</strong> قص القواعد الخرسانية للماكينات وخطوط الإنتاج في مصانع العاشر من رمضان، مدينة السادات، المنطقة الصناعية بالسويس، وبني سويف.</li>
-            <li><strong>محافظات الصعيد:</strong> نغطي مشاريع البنية التحتية والمرافق في المنيا، أسيوط، وسوهاج بأسرع وقت استجابة.</li>
-          </ul>
-          <p>مهما كانت سماكة الخرسانة أو تعقيد موقع العمل، واير Drill Max ينجز المهمة.</p>
-          <p><strong>للمشاريع الكبرى والاستشارات الهندسية، اتصل بنا: 01070046464</strong></p>
-        </div>
-
-        <hr class="separator" />
-
-        <!-- FAQ -->
-        <h4 class="mb-4" style="color: var(--dark); font-size: 1.8rem;">الأسئلة الأكثر شيوعاً (FAQ)</h4>
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div class="faq-box">
-            <h5>هل هذه الخدمة تسبب ضجيجاً أو غباراً؟</h5>
-            <p>الضجيج الناتج عن القص بالواير أقل بكثير من التكسير التقليدي. ونظراً لاستخدام الماء في عملية القص (للتبريد)، فإن نسبة الغبار تكون شبه معدومة (صفر).</p>
+          <div class="wire-cta-row">
+            <a href="tel:+201070046464" class="wire-btn wire-btn-primary">اطلب معاينة هندسية: 01070046464</a>
+            <a
+              href="https://wa.me/201070046464?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF%D8%B1%D9%8A%D9%84%20%D9%85%D8%A7%D9%83%D8%B3%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D9%82%D8%B5%20%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9%20%D8%A8%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D8%B1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wire-btn wire-btn-wa"
+            >
+              أرسل الرسومات عبر واتساب
+            </a>
           </div>
-          <div class="faq-box">
-            <h5>كم من الوقت يستغرق القص بالواير؟</h5>
-            <p>يعتمد على صلابة الخرسانة وكثافة التسليح، ولكن بشكل عام، يعتبر القص بالواير أسرع وأكثر كفاءة بشكل كبير من أي طريقة تكسير أخرى للكتل الضخمة.</p>
+
+          <div class="wire-kpi-strip" aria-label="قدرات تقنية الواير الماسي">
+            <div class="wire-kpi"><strong>سماكة لا محدودة</strong><span>للقواعد والكتل فوق 80 سم</span></div>
+            <div class="wire-kpi"><strong>0% اهتزازات</strong><span>آمن للمستشفيات والكباري</span></div>
+            <div class="wire-kpi"><strong>قطع رطب</strong><span>تبريد مائي ومنع للغبار</span></div>
+            <div class="wire-kpi"><strong>جميع المحافظات</strong><span>الموانئ والمناطق الصناعية</span></div>
           </div>
         </div>
 
+        <figure class="wire-hero-media">
+          <img
+            src="/images/wire-saw.webp"
+            alt="ماكينة قص الخرسانة بالواير الماسي أثناء تقطيع كتلة خرسانية مسلحة ضخمة"
+            width="1280"
+            height="960"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>تنفيذ قطع الخرسانة المسلحة السميكة بالواير الماسي ونظام البكرات الموجه.</figcaption>
+        </figure>
+      </div>
+
+      <nav class="wire-toc" aria-label="الأقسام الرئيسية">
+        <a href="#when">متى تحتاج الواير؟</a>
+        <a href="#video">فيديو من الموقع</a>
+        <a href="#compare">الواير أم المنشار أم الكور؟</a>
+        <a href="#applications">التطبيقات الهندسية</a>
+        <a href="#pricing">حساب التكلفة والمقايسة</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 1. WHEN TO USE WIRE SAWING -->
+  <section id="when" class="wire-section">
+    <div class="wire-shell">
+      <div class="wire-two-col">
+        <div>
+          <span class="wire-tag">01 · آلية القطع</span>
+          <h2>ما هو قص الخرسانة بالواير الماسي ومتى تحتاجه؟</h2>
+          <p>
+            يعتمد <strong>القص بالواير الماسي (Diamond Wire Sawing)</strong> على سلك فولاذي مرصع بخرزات من الألماس الصناعي يدور بسرعة عالية عبر منظومة بكرات هيدروليكية أو كهربائية مع تبريد مائي مستمر، ليقطع الخرسانة وحديد التسليح الكثيف بدقة استثنائية.
+          </p>
+          <p>تحتاج إلى هذه التقنية تحديداً في الحالات التي تعجز فيها المناشير القرصية أو التكسير التقليدي:</p>
+          <ul class="wire-list">
+            <li><strong>السماكات التي تتجاوز 70–80 سم:</strong> مثل اللبشات، القواعد العميقة، حوائط الخزائن البنكية والملاجئ، وأرصفة الموانئ.</li>
+            <li><strong>الأعمدة والكتل الخرسانية الضخمة:</strong> قص وتجزئة قواعد الماكينات الصناعية وقواعد الأوناش البرجية إلى بلوكات يسهل رفعها بالونش.</li>
+            <li><strong>الكباري والأنفاق والمشاريع الحساسة:</strong> إزالة أو تعديل كمرات وأعمدة دون إحداث موجات صدمية تضر بالعناصر المجاورة.</li>
+            <li><strong>الأماكن الضيقة أو القطع تحت الماء:</strong> مرونة السلك الماسي تسمح بتوجيهه حول أي مقطع هندسي بزوايا مائلة أو داخل فراغات محدودة.</li>
+          </ul>
+        </div>
+
+        <figure class="wire-side-figure">
+          <img
+            src="/images/wire-cutting-2.webp"
+            alt="تجهيز بكرات وسلك الواير الماسي لقص كتلة خرسانية مسلحة في موقع مشروع"
+            width="1280"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>توجيه الواير الماسي عبر البكرات لضمان خط قطع مستقيم وآمن.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
+  <!-- 2. VIDEO -->
+  <section id="video" class="wire-section wire-surface">
+    <div class="wire-shell">
+      <div class="wire-section-head">
+        <span class="wire-tag">02 · تنفيذ حي من الموقع</span>
+        <h2>شاهد قص الخرسانة بالواير الماسي أثناء العمل</h2>
+        <p>لقطة عملية توضح انسيابية القطع بالواير الماسي والتبريد المائي دون اهتزاز أو تكسير عشوائي.</p>
+      </div>
+      <div class="wire-video-frame">
+        <iframe
+          loading="lazy"
+          src="https://www.youtube.com/embed/u8tWxx9Ycm8"
+          title="قص الخرسانة بالواير الماسي - دريل ماكس"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMPARISON TABLE -->
+  <section id="compare" class="wire-section">
+    <div class="wire-shell">
+      <div class="wire-section-head">
+        <span class="wire-tag">03 · اختيار التقنية الصحيحة</span>
+        <h2>مقارنة: القص بالواير الماسي أم المنشار الجداري أم الكور دريل؟</h2>
+        <p>اختيار المعدة المناسبة منذ البداية يوفر عليك الوقت والتكلفة ويحمي المبنى:</p>
+      </div>
+
+      <div class="wire-table-wrap">
+        <table class="wire-table">
+          <caption>الفرق الهندسي بين تقنيات قص وتخريم الخرسانة الثلاث</caption>
+          <thead>
+            <tr>
+              <th scope="col">التقنية</th>
+              <th scope="col">حدود السمك والعمق</th>
+              <th scope="col">أفضل استخدام عملي</th>
+              <th scope="col">وحدة التسعير المعتادة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">الواير الماسي (Wire Saw)</th>
+              <td>غير محدود (من 70 سم حتى 5+ أمتار)</td>
+              <td>القواعد الضخمة، الكباري، الأعمدة العملاقة، قص تحت الماء</td>
+              <td>بالمتر المربع لمقطع القص أو المقايسة</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/saw-cuttingقص-خرسانة/">المنشار الجداري والأرضي</a></th>
+              <td>حتى 70 سم (جدران وأسقف وأرضيات)</td>
+              <td>فتح أبواب وشبابيك، قص أسقف الدوبلكس والمصاعد، فواصل التمدد</td>
+              <td>بالمتر الطولي حسب السمك</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/core-drilling-صنايعي-كور/">التخريم بالكور دريل</a></th>
+              <td>فتحات دائرية بأقطار 1 إلى 24+ بوصة</td>
+              <td>مواسير التكييف والغاز والسباكة والشفاطات وسحب عينات الاختبار</td>
+              <td>بالفتحة حسب القطر ونوع الحائط</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. APPLICATIONS & COVERAGE -->
+  <section id="applications" class="wire-section wire-surface">
+    <div class="wire-shell">
+      <div class="wire-section-head">
+        <span class="wire-tag">04 · قطاعات المشاريع</span>
+        <h2>التطبيقات الرئيسية لقص الخرسانة بالواير في مصر</h2>
+      </div>
+      <div class="wire-cards-grid">
+        <article class="wire-card">
+          <span class="wire-card-num">01</span>
+          <h3>إزالة القواعد والأساسات الضخمة</h3>
+          <p>تقطيع قواعد الماكينات الصناعية وقواعد التوربينات والأوناش البرجية واللبشات المسلحة لإحلالها أو تعديل خط الإنتاج.</p>
+        </article>
+        <article class="wire-card">
+          <span class="wire-card-num">02</span>
+          <h3>الكباري والأنفاق والمحاور</h3>
+          <p>قص الكمرات الصندوقية والأعمدة وفواصل الكباري في مشاريع الطرق والمحاور دون تعطيل أو إضرار بالهيكل المجاور.</p>
+        </article>
+        <article class="wire-card">
+          <span class="wire-card-num">03</span>
+          <h3>الموانئ والأعمال البحرية</h3>
+          <p>قص الأرصفة البحرية والهياكل الخرسانية المغمورة في موانئ الإسكندرية ودمياط وبورسعيد (شرق التفريعة) والعين السخنة.</p>
+        </article>
+        <article class="wire-card">
+          <span class="wire-card-num">04</span>
+          <h3>محطات الطاقة والمصانع الكبرى</h3>
+          <p>تعديلات الصوامع والمباني الصناعية في العاشر من رمضان والسادات والسويس والعاصمة الإدارية والعلمين الجديدة والصعيد.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRICING & TECHNICAL CHECKLIST -->
+  <section id="pricing" class="wire-section">
+    <div class="wire-shell">
+      <div class="wire-two-col">
+        <div>
+          <span class="wire-tag">05 · التسعير وآلية التعاقد</span>
+          <h2>كيف يُحدد سعر قص الخرسانة بالواير؟</h2>
+          <p>خدمة القص بالواير حل هندسي مخصص للمشاريع، لذلك نقدم عرض السعر بعد مراجعة الأبعاد والمخطط أو المعاينة الميدانية وفق 4 معايير شفافة:</p>
+          <ul class="wire-list">
+            <li><strong>إجمالي مساحة المقطع (م²):</strong> حاصل ضرب طول خط القص في سمك الكتلة الخرسانية.</li>
+            <li><strong>كثافة حديد التسليح ونوع الخرسانة:</strong> يؤثر بشكل مباشر على معدل استهلاك سلك الألماس وزمن التشغيل.</li>
+            <li><strong>ظروف الموقع والتجهيزات:</strong> توفر مصدر كهرباء 3 فاز ومياه التبريد، وهل الموقع مرتفع أو ضيق أو تحت الماء.</li>
+            <li><strong>تجزئة ورفع الكتل:</strong> هل المطلوب فصل الكتلة فقط أم تقطيعها لبلوكات محددة الوزن لتسهيل الرفع بالونش؟</li>
+          </ul>
+          <p>للاطلاع على عوامل تسعير باقي خدماتنا راجع <a href="/prices/">دليل أسعار قص وتخريم الخرسانة</a> أو <a href="/تزريع-الاشاير/">خدمة تزريع الأشاير وتدعيم الخرسانة</a> عند الحاجة لإعادة الربط الإنشائي بعد القص.</p>
+        </div>
+
+        <aside class="wire-side-panel">
+          <h3>اطلب معاينة فنية لمشروعك</h3>
+          <p>جهّز رسومات أو صور الكتلة الخرسانية وأبعادها التقريبية وموقع المشروع، وسيتواصل معك مهندس التنفيذ لتقديم خطة القص وعرض السعر.</p>
+          <a href="tel:+201070046464" class="wire-btn wire-btn-primary wire-btn-full">اتصل الآن: 01070046464</a>
+          <a href="/contact/" class="wire-btn wire-btn-ghost wire-btn-full">نموذج طلب عرض السعر</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" class="wire-section wire-surface">
+    <div class="wire-shell">
+      <div class="wire-section-head">
+        <span class="wire-tag">06 · الأسئلة الشائعة</span>
+        <h2>أسئلة متكررة حول قص الخرسانة بالواير الماسي</h2>
+      </div>
+      <div class="wire-faq-list">
+        {faq.map((item, idx) => (
+          <details class="wire-faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 </MainLayout>
 
 <style>
-  /* Base & Utility */
-  .py-section {
-    padding: 80px 0;
-  }
-  .bg-light {
-    background-color: #f5f4f0;
-  }
-  .section-header {
-    margin-bottom: 50px;
-    text-align: center;
-  }
-  .section-header h2 {
-    font-size: 2.5rem;
-    color: var(--dark);
-    margin-bottom: 15px;
-  }
-  .section-header p {
-    color: var(--gray);
-    font-size: 1.1rem;
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.8;
-  }
-  
-  .btn {
-    display: inline-block;
-    padding: 14px 30px;
-    font-weight: 700;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s, transform 0.3s;
-    border: none;
-    text-align: center;
-    text-decoration: none;
-  }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-hover);  }
-
-  /* Hero Section */
-  .hero {
-    position: relative;
-    min-height: 440px;
-    padding: 72px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 3px solid var(--primary, #c2410c);
-  }
-  .hero-bg {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: url('/images/wire-saw.webp') center/cover no-repeat;
-    z-index: 1;
-  }
-  .hero-bg::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(to right, rgba(17, 20, 25, 0.7), rgba(17, 20, 25, 0.95));
-  }
-  .hero-container {
-    position: relative;
-    z-index: 2;
-  }
-  .hero-subtitle {
-    color: #fdba74; letter-spacing: 0.03em;
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    display: block;
-  }
-  .hero h1 {
+  .wire-shell { width: min(100% - 40px, 1180px); margin: 0 auto; }
+  .wire-hero {
+    background-color: #111419;
+    background-image:
+      linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
     color: #fff;
-    line-height: 1.3;
-    margin-bottom: 20px;
-    font-weight: 800;
+    padding: 34px 0 42px;
+    border-bottom: 3px solid #c2410c;
   }
-  .hero p {
-    color: #d6d3cb;
-    line-height: 1.8;
-  }
+  .wire-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: .88rem; color: #a1a8b3; margin-bottom: 24px; }
+  .wire-breadcrumb a { color: #d6d3cb; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .wire-breadcrumb a:hover { color: #fdba74; border-color: #fdba74; }
+  .wire-hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .wire-eyebrow { display: inline-block; color: #fdba74; font-size: .88rem; font-weight: 700; margin-bottom: 12px; }
+  .wire-intro h1 { color: #fff; font-size: clamp(1.85rem, 3.4vw, 2.7rem); line-height: 1.32; font-weight: 800; margin-bottom: 18px; }
+  .wire-lead { color: #d6d3cb; font-size: 1.07rem; line-height: 1.9; margin-bottom: 24px; max-width: 64ch; }
+  .wire-lead strong { color: #fff; }
+  .wire-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .wire-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: .98rem; font-variant-numeric: tabular-nums; transition: background-color .2s, border-color .2s; }
+  .wire-btn-primary { background: #c2410c; color: #fff; }
+  .wire-btn-primary:hover { background: #9a3412; }
+  .wire-btn-wa { background: #15803d; color: #fff; }
+  .wire-btn-wa:hover { background: #166534; }
+  .wire-btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .wire-btn-ghost:hover { border-color: #fdba74; color: #fdba74; }
+  .wire-btn-full { width: 100%; margin-top: 12px; }
+  .wire-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .wire-kpi { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 4px; padding: 14px 12px; }
+  .wire-kpi strong { display: block; color: #fdba74; font-size: 1.04rem; margin-bottom: 4px; }
+  .wire-kpi span { color: #d6d3cb; font-size: .82rem; line-height: 1.5; display: block; }
+  .wire-hero-media, .wire-side-figure { background: #1a1f27; border: 1px solid rgba(255,255,255,.12); border-radius: 4px; padding: 10px; }
+  .wire-side-figure { background: #f5f4f0; border-color: #dad7ce; }
+  .wire-hero-media img, .wire-side-figure img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; display: block; }
+  .wire-hero-media figcaption { color: #a1a8b3; font-size: .83rem; margin-top: 10px; text-align: center; }
+  .wire-side-figure figcaption { color: #5b616a; font-size: .85rem; margin-top: 10px; text-align: center; }
+  .wire-toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+  .wire-toc a { color: #e7e5e0; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 8px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 4px; background: rgba(255,255,255,.03); }
+  .wire-toc a:hover { border-color: #c2410c; color: #fdba74; }
 
-  /* Flex & Grid Layouts */
-  .row-flex {
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .align-center {
-    align-items: center;
-  }
-  .half-box {
-    flex: 1;
-    min-width: 300px;
-  }
-  .img-box {
-    height: 100%;
-    min-height: 350px;
-    overflow: hidden;
-    border-radius:4px;
-  }
-  .shadow-hover {
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .shadow-hover:hover {
-    
-  }
+  .wire-section { padding: 68px 0; border-bottom: 1px solid #dad7ce; }
+  .wire-surface { background: #f5f4f0; }
+  .wire-section-head { max-width: 78ch; margin-bottom: 32px; }
+  .wire-tag { display: inline-block; color: #c2410c; font-size: .85rem; font-weight: 700; margin-bottom: 8px; }
+  .wire-section-head h2, .wire-two-col h2 { color: #14171c; font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.4; font-weight: 800; margin-bottom: 12px; }
+  .wire-section-head p, .wire-two-col p { color: #4b5058; font-size: 1.03rem; line-height: 1.9; margin-bottom: 14px; }
+  .wire-two-col a, .wire-table a { color: #9a3412; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .wire-two-col { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+  .wire-list { padding-inline-start: 22px; margin: 16px 0 20px; list-style: disc; color: #2b3038; line-height: 1.9; }
+  .wire-list li { margin-bottom: 11px; }
+  .wire-list strong { color: #14171c; }
 
-  /* Lists */
-  .styled-list {
-    margin-right: 20px;
-    margin-bottom: 20px;
-    color: var(--gray);
-    line-height: 1.9;
-  }
-  .styled-list li { margin-bottom: 10px; font-size: 1.05rem; }
-  .styled-list li strong { color: var(--dark); }
+  .wire-video-frame { max-width: 920px; border: 1px solid #dad7ce; border-radius: 4px; overflow: hidden; background: #14171c; aspect-ratio: 16/9; }
+  .wire-video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  /* Process Cards */
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-  }
-  .process-card {
-    background: #fff;
-    padding: 40px;
-    border-radius:4px;
-    border: 1px solid var(--border-color);
-  }
-  .process-card h3 { 
-    color: var(--dark); 
-    font-size: 1.3rem; 
-    margin-bottom: 15px; 
-    font-weight: 700; 
-    border-right: 4px solid var(--primary);
-    padding-right: 15px;
-  }
-  .process-card p { color: var(--gray); line-height: 1.8; margin-bottom: 0; font-size: 1rem; }
+  .wire-table-wrap { overflow-x: auto; background: #fff; border: 1px solid #dad7ce; border-radius: 4px; }
+  .wire-table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .wire-table caption { text-align: right; padding: 14px 18px; background: #eae8e1; color: #14171c; font-weight: 700; border-bottom: 1px solid #dad7ce; }
+  .wire-table th, .wire-table td { padding: 14px 16px; text-align: right; border-bottom: 1px solid #dad7ce; vertical-align: top; line-height: 1.7; }
+  .wire-table thead th { background: #14171c; color: #fff; font-weight: 700; }
+  .wire-table tbody th { background: #faf9f6; color: #14171c; font-weight: 700; }
+  .wire-table tbody tr:last-child th, .wire-table tbody tr:last-child td { border-bottom: 0; }
 
-  /* Guide Content Box */
-  .content-box {
-    background: #fff;
-    padding: 60px;
-    border-radius:4px;
-    border: 1px solid var(--border-color);
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .guide-content h4 {
-    color: var(--dark);
-    font-size: 1.6rem;
-    margin-top: 30px;
-    margin-bottom: 15px;
-    font-weight: 700;
-  }
-  .guide-content p {
-    color: var(--gray);
-    line-height: 1.9;
-    font-size: 1.05rem;
-    margin-bottom: 15px;
-  }
-  .separator {
-    border: 0;
-    height: 1px;
-    background: var(--border-color);
-    margin: 40px 0;
-  }
+  .wire-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .wire-card { background: #fff; border: 1px solid #dad7ce; border-radius: 4px; padding: 26px; }
+  .wire-card-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #14171c; color: #fdba74; font-weight: 800; font-size: .88rem; border-radius: 4px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+  .wire-card h3 { color: #14171c; font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+  .wire-card p { color: #4b5058; font-size: .96rem; line-height: 1.85; margin: 0; }
 
-  /* FAQ */
-  .faq-box {
-    background: #fff;
-    border: 1px solid var(--border-color);
-    padding: 30px;
-    border-radius:4px;
-  }
-  .faq-box h5 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--dark);
-    margin-bottom: 10px;
-    border-right: 3px solid var(--primary);
-    padding-right: 15px;
-  }
-  .faq-box p {
-    color: var(--gray);
-    line-height: 1.8;
-    font-size: 1.05rem;
-    padding-right: 20px;
-  }
+  .wire-side-panel { background: #14171c; color: #fff; border-top: 3px solid #c2410c; border-radius: 4px; padding: 30px; }
+  .wire-side-panel h3 { color: #fff; font-size: 1.25rem; margin-bottom: 12px; }
+  .wire-side-panel p { color: #d6d3cb; line-height: 1.85; margin-bottom: 18px; }
 
-  @media (max-width: 768px) {
-    .hero h1 { font-size: 2.2rem !important; }
-    .section-header h2 { font-size: 1.8rem; }
-    .content-box { padding: 30px 15px; }
-    .py-section { padding: 40px 0; }
-    .row-flex { gap: 20px; }
-    .half-box { min-width: 100%; }
-    .faq-box { padding: 25px 15px; }
-    .hero { min-height: 350px; }
-    .img-box { min-height: 250px; }
+  .wire-faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .wire-faq-item { background: #fff; border: 1px solid #dad7ce; border-radius: 4px; padding: 18px 22px; }
+  .wire-faq-item[open] { border-color: #c2410c; }
+  .wire-faq-item summary { font-weight: 700; color: #14171c; font-size: 1.05rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .wire-faq-item summary::-webkit-details-marker { display: none; }
+  .wire-faq-item summary::after { content: '+'; color: #c2410c; font-size: 1.35rem; font-weight: 800; line-height: 1; flex-shrink: 0; }
+  .wire-faq-item[open] summary::after { content: '−'; }
+  .wire-faq-item p { margin: 12px 0 0; color: #4b5058; line-height: 1.85; font-size: .98rem; }
+
+  @media (max-width: 960px) {
+    .wire-hero-grid, .wire-two-col { grid-template-columns: 1fr; }
+    .wire-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wire-section { padding: 48px 0; }
+    .wire-cards-grid { grid-template-columns: 1fr; }
   }
 </style>

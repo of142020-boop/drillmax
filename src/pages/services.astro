@@ -2,8 +2,8 @@
 import MainLayout from '../layouts/MainLayout.astro';
 
 const seo = {
-  title: "خدمات قص وتخريم الخرسانة وتزريع الأشاير في مصر | 01070046464",
-  description: "دليل خدمات قص وتخريم الخرسانة من دريل ماكس: صنايعي كور، قص بالمنشار والواير، تزريع الأشاير، فني شفاطات، ومقاول هدم وتكسير. اتصل 01070046464.",
+  title: "جميع خدمات دريل ماكس الهندسية في مصر (6 أقسام) | 01070046464",
+  description: "دليل أقسام دريل ماكس الستة في مصر: صنايعي كور، قص الخرسانة بالمنشار والواير، تزريع الأشاير، فني شفاطات المطابخ والحمامات، ومقاول هدم وتكسير. 01070046464.",
   canonical: "/services/",
   ogImage: "/images/gas-hole.webp",
   schema: JSON.stringify({
@@ -21,7 +21,7 @@ const seo = {
           "url": "https://drilmax.com/images/logo-1.webp",
           "contentUrl": "https://drilmax.com/images/logo-1.webp",
           "caption": "Drill Max | دريل ماكس لخدمات قص وتخريم الخرسانة",
-          "inLanguage": "ar",
+          "inLanguage": "ar-EG",
           "width": "400",
           "height": "400"
         }
@@ -33,120 +33,44 @@ const seo = {
         "name": "Drill Max | دريل ماكس لخدمات قص وتخريم الخرسانة",
         "alternateName": "دريل ماكس",
         "publisher": { "@id": "https://drilmax.com/#organization" },
-        "inLanguage": "ar"
+        "inLanguage": "ar-EG"
       },
       {
         "@type": "WebPage",
         "@id": "https://drilmax.com/services/#webpage",
         "url": "https://drilmax.com/services/",
-        "name": "خدمات قص الخرسانة وتخريم الخرسانة - قص بالواير 01070046464",
-        "description": "نقدم في دريل ماكس خدمات قص الخرسانة بالواير وتخريم الخرسانة المسلحة وعمل فتحات كور بأحدث الأجهزة.",
-        "inLanguage": "ar",
+        "name": "جميع خدمات دريل ماكس الهندسية في مصر (6 أقسام) | 01070046464",
+        "description": "فهرس الأقسام الستة لشركة دريل ماكس في مصر واختيار الخدمة الأنسب لمشروعك.",
+        "dateModified": "2026-11-30",
+        "inLanguage": "ar-EG",
         "isPartOf": { "@id": "https://drilmax.com/#website" },
-        "about": { "@id": "https://drilmax.com/#organization" }
+        "about": { "@id": "https://drilmax.com/#organization" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".hero h1", ".hero p", ".service-matrix-table"]
+        }
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://drilmax.com/services/#breadcrumb",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": "1",
-            "item": { "@id": "https://drilmax.com", "name": "الرئيسية" }
-          },
-          {
-            "@type": "ListItem",
-            "position": "2",
-            "item": { "@id": "https://drilmax.com/services/", "name": "الخدمات" }
-          }
+          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drilmax.com/" },
+          { "@type": "ListItem", "position": 2, "name": "الخدمات", "item": "https://drilmax.com/services/" }
         ]
       },
       {
         "@type": "ItemList",
         "@id": "https://drilmax.com/services/#itemlist",
-        "name": "خدمات دريل ماكس لقص وتخريم الخرسانة",
-        "description": "قائمة بجميع خدمات قص وتخريم الخرسانة التي تقدمها شركة دريل ماكس في مصر",
+        "name": "أقسام خدمات دريل ماكس في مصر",
         "url": "https://drilmax.com/services/",
-        "numberOfItems": "6",
+        "numberOfItems": 6,
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": "1",
-            "item": {
-              "@type": "Service",
-              "name": "تخريم الخرسانة بالكور (Core Drilling)",
-              "description": "خدمات تخريم الخرسانة بالكور الماسي لعمل فتحات دائرية منتظمة بأي قطر مطلوب لمواسير الغاز والتكييف والسباكة",
-              "url": "https://drilmax.com/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": "2",
-            "item": {
-              "@type": "Service",
-              "name": "قص الخرسانة بالمنشار الماسي",
-              "description": "قص الجدران والأسقف الخرسانية بدقة لعمل فتحات الأبواب والشبابيك والتعديلات المعمارية",
-              "url": "https://drilmax.com/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": "3",
-            "item": {
-              "@type": "Service",
-              "name": "قص الخرسانة بالواير",
-              "description": "تقنية قص الخرسانة بالسلك الماسي للمقاطع الضخمة والأعمدة والجسور الخرسانية",
-              "url": "https://drilmax.com/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": "4",
-            "item": {
-              "@type": "Service",
-              "name": "تركيب شفاطات المطبخ والمداخن",
-              "description": "تركيب شفاطات المطبخ والحمام مع تخريم فتحات التهوية وتأسيس مسار الدكت",
-              "url": "https://drilmax.com/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": "5",
-            "item": {
-              "@type": "Service",
-              "name": "تزريع الأشاير",
-              "description": "تزريع وتركيب أشاير التسليح الخرساني للإضافات الإنشائية",
-              "url": "https://drilmax.com/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": "6",
-            "item": {
-              "@type": "Service",
-              "name": "مقاول هدم وتكسير",
-              "description": "خدمات هدم وتكسير الحوائط والخرسانات مع تشوين كامل للمخلفات",
-              "url": "https://drilmax.com/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/",
-              "provider": { "@id": "https://drilmax.com/#organization" }
-            }
-          }
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://drilmax.com/services/#howto",
-        "name": "كيفية طلب خدمة قص وتخريم الخرسانة من Drill Max",
-        "description": "دليل خطوة بخطوة لطلب خدمة قص أو تخريم الخرسانة بالكور من شركة دريل ماكس",
-        "totalTime": "PT24H",
-        "step": [
-          { "@type": "HowToStep", "position": 1, "name": "المعاينة وطلب عرض السعر", "text": "تواصل معنا عبر الهاتف أو الواتساب لتحديد نوع الخدمة المطلوبة والمعدات اللازمة وتقديم عرض سعر تفصيلي.", "url": "https://drilmax.com/services/" },
-          { "@type": "HowToStep", "position": 2, "name": "التخطيط وتجهيز الموقع", "text": "بعد الموافقة على العرض، نجدول موعد التنفيذ ونجهز الموقع بتحديد أماكن الفتحات والقص، مع ضمان السلامة الإنشائية." },
-          { "@type": "HowToStep", "position": 3, "name": "التنفيذ والتسليم", "text": "يقوم فريق العمل بتنفيذ القص أو التخريم باستخدام أحدث معدات الكور والمنشار الماسي، مع تسليم الموقع نظيفاً وجاهزاً." }
+          { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "تخريم الخرسانة بالكور (Core Drilling)", "url": "https://drilmax.com/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/", "provider": { "@id": "https://drilmax.com/#organization" } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "قص الخرسانة بالمنشار الماسي", "url": "https://drilmax.com/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/", "provider": { "@id": "https://drilmax.com/#organization" } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "قص الخرسانة بالواير الماسي", "url": "https://drilmax.com/%D9%82%D8%B5-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A8%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D8%B1/", "provider": { "@id": "https://drilmax.com/#organization" } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "name": "تزريع الأشاير وتدعيم الخرسانة", "url": "https://drilmax.com/%D8%AA%D8%B2%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%B4%D8%A7%D9%8A%D8%B1/", "provider": { "@id": "https://drilmax.com/#organization" } } },
+          { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "فني شفاطات وتركيب المداخن", "url": "https://drilmax.com/%D9%81%D9%86%D9%8A-%D8%B4%D9%81%D8%A7%D8%B7%D8%A7%D8%AA/", "provider": { "@id": "https://drilmax.com/#organization" } } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "name": "مقاول هدم وتكسير وتشوين", "url": "https://drilmax.com/%D9%85%D9%82%D8%A7%D9%88%D9%84-%D9%87%D8%AF%D9%85/", "provider": { "@id": "https://drilmax.com/#organization" } } }
         ]
       }
     ]
@@ -155,17 +79,17 @@ const seo = {
 ---
 
 <MainLayout {...seo}>
-
   <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="container hero-container text-center">
       <div class="hero-content" style="max-width: 900px; margin: 0 auto;">
-        <span class="hero-subtitle">دريل ماكس | خدماتنا</span>
-        <h1 style="text-align: center; font-size: 3rem;">خدمات قص وتخريم الخرسانة وتزريع الأشاير والهدم في مصر</h1>
-        <p style="text-align: center; font-size: 1.3rem;">نقدم حلولاً هندسية دقيقة لتنفيذ كافة أعمال الفتحات الخرسانية والتعديلات الإنشائية، سواء كنت مقاولاً، مهندساً، أو صاحب منزل أو صاحب مشروع تجاري.</p>
-        <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center; flex-wrap: wrap;">
-          <a href="/contact/" class="btn btn-primary">اطلب خدمة الآن</a>
+        <span class="hero-subtitle">دليل الأقسام الهندسية · دريل ماكس</span>
+        <h1 style="text-align: center; font-size: clamp(2rem, 3.8vw, 2.9rem);">جميع أقسام وخدمات دريل ماكس في مصر</h1>
+        <p style="text-align: center; font-size: 1.18rem;">اختر القسم المتخصص لمشروعك — من فتحات الكور وقص المنشار والواير وتزريع الأشاير والهدم وحتى تركيب وصيانة الشفاطات — مع تسعير شفاف في جميع محافظات مصر.</p>
+        <div style="display: flex; gap: 14px; margin-top: 26px; justify-content: center; flex-wrap: wrap;">
+          <a href="/contact/" class="btn btn-primary">اطلب معاينة وعرض سعر</a>
+          <a href="/prices/" class="btn btn-outline-light">عرض جدول الأسعار</a>
         </div>
       </div>
     </div>
@@ -175,535 +99,281 @@ const seo = {
   <section class="services-overview py-section bg-light">
     <div class="container">
       <div class="text-center section-header">
-        <span class="section-subtitle">حلولنا الهندسية المتكاملة</span>
-        <h2>جميع خدمات دريل ماكس في مصر</h2>
+        <span class="section-subtitle">أقسامنا الستة المتخصصة</span>
+        <h2>اختر الخدمة التي تناسب مشروعك</h2>
       </div>
       <div class="services-grid">
-        
-        <!-- Service 1 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
-            <img width="600" height="800" src="/images/gas-hole.webp" alt="كور دريل" class="service-img" />
+            <img width="600" height="800" src="/images/gas-hole.webp" alt="فتحات كور دريل في الخرسانة المسلحة" class="service-img" />
           </div>
           <div class="service-content text-right">
-            <h3>خدمات تخريم الخرسانة (فتحات كور)</h3>
-            <p class="service-desc">نقدم خدمات تخريم الخرسانة بالكور الماسي لعمل فتحات دائرية منتظمة بأي قطر مطلوب. هذه التقنية مثالية لتمرير مواسير الغاز، التكييف، السباكة، والكهرباء بدون إحداث أي اهتزازات أو شروخ في المبنى.</p>
+            <h3>تخريم الخرسانة بالكور (صنايعي كور)</h3>
+            <p class="service-desc">فتحات دائرية دقيقة من 1 حتى 24+ بوصة للتكييف والغاز والشفاطات والسباكة والكابلات بدون اهتزاز أو غبار.</p>
             <ul class="styled-list">
-              <li>عمل فتحات الغاز الطبيعي وفتحات المداخن وفتحات الصرف الصحي بدقة وأمان.</li>
-              <li>تخريم فتحات الشفاطات المركزية وهوايات المطابخ.</li>
-              <li>فتحات التكييف المركزي وفتحات السبليت وفتحات مسارات الصرف.</li>
-              <li>تجهيز مسارات مواسير السباكة والصرف الصحي (فتحات الصواعد).</li>
+              <li><a href="/فتحات-كور-التكييف-والسباكة/">فتحات التكييف المركزي والاسبليت والسباكة</a>.</li>
+              <li><a href="/عمل-فتحات-الغاز/">فتحات وهوايات الغاز الطبيعي ومداخن السخانات</a>.</li>
+              <li><a href="/اسعار-فتحات-الكور/">تسعير واضح لكل قطر في الطوب والخرسانة</a>.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/core-drilling-صنايعي-كور/" class="btn btn-primary" style="flex:1;min-width:140px;">تفاصيل خدمة صنايعي الكور</a>
             </div>
           </div>
         </div>
 
-        <!-- Service 2 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
-            <img width="800" height="533" src="/images/saw.webp" alt="قص بالمنشار" class="service-img" />
+            <img width="800" height="533" src="/images/saw.webp" alt="قص الخرسانة بالمنشار الماسي والليزر" class="service-img" />
           </div>
           <div class="service-content text-right">
-            <h3>خدمات قص الخرسانة بالمنشار</h3>
-            <p class="service-desc">باستخدام أحدث تقنيات المنشار الجداري والمنشار الأرضي، نقوم بتنفيذ كافة التعديلات المعمارية والإنشائية التي تتطلب قصًا دقيقًا في الخرسانة المسلحة، مع ضمان حواف ناعمة تمامًا وبدون أي أضرار على سلامة المبنى.</p>
+            <h3>قص الخرسانة بالمنشار الماسي والليزر</h3>
+            <p class="service-desc">قص مستقيم للجدران والأسقف والأرضيات حتى سمك 70 سم لفتح الأبواب والشبابيك وقص الدوبلكس والمصاعد.</p>
             <ul class="styled-list">
-              <li>قص أبواب وقص شبابيك جديدة في الجدران الخرسانية.</li>
-              <li>قص الأسقف لعمل فتحات للسلالم والمصاعد.</li>
-              <li>إزالة الجدران والأعمدة الخرسانية بإشراف هندسي.</li>
-              <li>عمل فواصل تمدد في الأرضيات والأسفلت.</li>
+              <li><a href="/قص-جدران-بالليزر-وفتح-ابواب/">فتح أبواب وشبابيك جديدة بحواف ملساء</a>.</li>
+              <li>قص أسقف السلالم الداخلية والمصاعد وإزالة البلكونات.</li>
+              <li>فواصل التمدد في الأرضيات الخرسانية والأسفلت.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/saw-cuttingقص-خرسانة/" class="btn btn-primary" style="flex:1;min-width:140px;">تفاصيل قص الخرسانة بالمنشار</a>
             </div>
           </div>
         </div>
 
-        <!-- Service 3 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
-            <img width="1280" height="960" src="/images/wire-saw.webp" alt="قص بالواير الماسي" class="service-img" />
+            <img width="1280" height="960" src="/images/wire-saw.webp" alt="قص الخرسانة بالواير الماسي" class="service-img" />
           </div>
           <div class="service-content text-right">
-            <h3>قص الخرسانة بالواير الماسي (Wire Sawing)</h3>
-            <p class="service-desc">للمشاريع الضخمة التي تتطلب قص كتل خرسانية سميكة جدًا أو في أماكن يصعب الوصول إليها، نستخدم تقنية القطع بالواير الماسي. هذا الحل الهندسي المتقدم يسمح بقص أي سمك من الخرسانة بدقة وبدون أي حدود.</p>
+            <h3>قص الخرسانة بالواير الماسي</h3>
+            <p class="service-desc">تقنية القطع بالسلك الماسي للكتل الضخمة والقواعد والكباري والأعمدة التي تتجاوز 70–80 سم بدون حد أقصى للعمق.</p>
             <ul class="styled-list">
-              <li>قص كتل خرسانية ضخمة وأعمدة ذات أقطار كبيرة.</li>
-              <li>إزالة أجزاء من الكباري والمنشآت الخرسانية.</li>
-              <li>العمل في الأماكن الضيقة والمياه العميقة.</li>
-              <li>تنفيذ قص دقيق بدون ضوضاء أو اهتزازات.</li>
+              <li>إزالة قواعد الماكينات واللبشات العميقة بدون اهتزاز.</li>
+              <li>أعمال الكباري والأنفاق والأرصفة البحرية والموانئ.</li>
+              <li>القطع في الأماكن الضيقة وتحت الماء.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/قص-الخرسانة-بالواير/" class="btn btn-primary" style="flex:1;min-width:140px;">تفاصيل القص بالواير الماسي</a>
             </div>
           </div>
         </div>
 
-        <!-- Service 4 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
             <img width="2080" height="2048" src="/images/تزريع-الاشاير.webp" alt="تزريع الأشاير وتدعيم الخرسانة" class="service-img" loading="lazy" />
           </div>
           <div class="service-content text-right">
             <h3>تزريع الأشاير وتدعيم الخرسانة</h3>
-            <p class="service-desc">تنفيذ وصلات تزريع أشاير الحديد وربط الخرسانة الجديدة بالقديمة وتدعيم الأعمدة والأسقف بمواد معتمدة مثل Hilti وSika وكيما بوكسي.</p>
+            <p class="service-desc">تزريع أشاير الحديد والجوايط وربط الخرسانة الجديدة بالقديمة وتدعيم الأعمدة والأسقف طبقاً للكود المصري.</p>
             <ul class="styled-list">
-              <li>تزريع أشاير الأعمدة والكمرات والأسقف.</li>
-              <li>تثبيت الجوايط وقواعد الماكينات الصناعية.</li>
-              <li>معالجة التعشيش وتدعيم العناصر الإنشائية.</li>
+              <li><a href="/مادة-تزريع-الحديد-كيمابوكسي-165/">أنظمة كيمابوكسي 165 وسيكا وهيلتي المعتمدة</a>.</li>
+              <li>تزريع حديد السقف وقمصان الأعمدة والسلالم.</li>
+              <li>معالجة التعشيش وتثبيت قواعد المصانع مع اختبار شد.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/تزريع-الاشاير/" class="btn btn-primary" style="flex:1;min-width:140px;">تفاصيل تزريع الأشاير</a>
             </div>
           </div>
         </div>
 
-        <!-- Service 5 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
-            <img width="1200" height="1200" src="/images/exhaust-fan-foundation.webp" alt="تركيب شفاط المطبخ وتأسيس المداخن" class="service-img" loading="lazy" />
+            <img width="1200" height="1200" src="/images/exhaust-fan-foundation.webp" alt="فني شفاطات مطبخ وحمام وتأسيس مداخن" class="service-img" loading="lazy" />
           </div>
           <div class="service-content text-right">
-            <h3>تركيب الشفاطات وتأسيس المداخن</h3>
-            <p class="service-desc">فني شفاطات متخصص لتركيب شفاطات المطابخ والحمامات (بلت إن، هرمي، مسطح، سقفي) وتجهيز فتحات الكور ومسارات الدكت.</p>
+            <h3>فني شفاطات وتأسيس المداخن (01024596959)</h3>
+            <p class="service-desc">قسم مستقل لتركيب وصيانة شفاطات المطابخ والحمامات (مسطح، هرمي، بلت إن، شباك، سقفي، ومركزي) وتأسيس الدكت.</p>
             <ul class="styled-list">
-              <li>تأسيس فتحة الشفاط في الخرسانة بالكور دريل.</li>
-              <li>تركيب الشفاطات المسطحة والهرمية والمدمجة.</li>
-              <li>تمديد الدكت والعزل والهوايات الخارجية.</li>
+              <li>عمل فتحة الكور وتمديد المدخنة وتركيب الشفاط في زيارة واحدة.</li>
+              <li><a href="/تركيب-شفاط-المطبخ/">تركيب شفاط المطبخ على الشباك وفريش وبالمدخنة</a>.</li>
+              <li><a href="/صيانة-اعطال-شفاط-المطبخ/">صيانة وتصليح أعطال شفاط المطبخ</a> و<a href="/شفاط-مركزي-وشفاطات-مطاعم/">شفاطات المطاعم</a>.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/فني-شفاطات/" class="btn btn-primary" style="flex:1;min-width:140px;">حجز فني الشفاطات</a>
             </div>
           </div>
         </div>
 
-        <!-- Service 6 -->
-        <div class="service-card shadow-hover">
+        <div class="service-card">
           <div class="service-img-wrap">
             <img width="1000" height="712" src="/images/demolition.webp" alt="مقاول هدم وتكسير وتشوين مخلفات" class="service-img" loading="lazy" />
           </div>
           <div class="service-content text-right">
-            <h3>مقاول هدم وتكسير وتشوين</h3>
-            <p class="service-desc">أعمال تكسير الحوائط والأرضيات وتجهيز الشقق والمحلات للتجديد مع فرز وتشوين ونقل المخلفات وتسليم الموقع نظيفاً.</p>
+            <h3>مقاول هدم وتكسير وتشوين مخلفات</h3>
+            <p class="service-desc">تكسير الحوائط غير الحاملة والأرضيات وتجهيز الشقق والمحلات للتجديد مع فرز وتشوين ونقل الرتش والمخلفات.</p>
             <ul class="styled-list">
-              <li>تكسير الحوائط والأرضيات والحمامات والمطابخ.</li>
-              <li>تجهيز المواقع السكنية والتجارية والصناعية.</li>
-              <li>رفع ونقل المخلفات وتسليم الموقع نظيفاً.</li>
+              <li><a href="/تكسير-حوائط-وخرسانة-شقق/">تكسير حوائط الشقق والمطابخ والحمامات بأمان</a>.</li>
+              <li>هدم وتجهيز المواقع التجارية والصناعية.</li>
+              <li>رفع المخلفات وتسليم الموقع نظيفاً.</li>
             </ul>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/" class="btn btn-primary" style="flex:1;min-width:140px;">اعرف أكثر</a>
-              <a href="/contact/" class="btn btn-outline-primary" style="flex:1;min-width:140px;">استفسر الآن</a>
+              <a href="/مقاول-هدم/" class="btn btn-primary" style="flex:1;min-width:140px;">تفاصيل مقاول الهدم</a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- DECISION MATRIX (REPLACES CANNIBALIZING GUIDE) -->
+  <section class="py-section border-top">
+    <div class="container">
+      <div class="text-center section-header">
+        <span class="section-subtitle">دليل سريع لاختيار القسم الصحيح</span>
+        <h2>أي خدمة من دريل ماكس تناسب حالتك؟</h2>
+      </div>
+      <div class="matrix-wrap">
+        <table class="service-matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">ماذا تريد تنفيذه؟</th>
+              <th scope="col">الخدمة المناسبة</th>
+              <th scope="col">رقم التواصل المباشر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>فتحة دائرية لتكييف، غاز، شفاط، أو صرف (1–24 بوصة)</td>
+              <td><a href="/core-drilling-صنايعي-كور/">تخريم الخرسانة بالكور الماسي (صنايعي كور)</a></td>
+              <td>01070046464</td>
+            </tr>
+            <tr>
+              <td>فتح باب أو شباك، قص سقف دوبلكس/أسانسير، أو فواصل تمدد (حتى 70 سم)</td>
+              <td><a href="/saw-cuttingقص-خرسانة/">قص الخرسانة بالمنشار الماسي والليزر</a></td>
+              <td>01070046464</td>
+            </tr>
+            <tr>
+              <td>قص قاعدة ضخمة، عمود عملاق، أو كمرة كوبري (فوق 80 سم)</td>
+              <td><a href="/قص-الخرسانة-بالواير/">قص الخرسانة بالواير الماسي</a></td>
+              <td>01070046464</td>
+            </tr>
+            <tr>
+              <td>تعلية دور، قميص عمود، مد سقف، أو تثبيت جوايط ماكينات</td>
+              <td><a href="/تزريع-الاشاير/">تزريع الأشاير وتدعيم الخرسانة بالكود المصري</a></td>
+              <td>01070046464</td>
+            </tr>
+            <tr>
+              <td>تركيب أو صيانة شفاط مطبخ/حمام أو تأسيس مدخنة ودكت</td>
+              <td><a href="/فني-شفاطات/">قسم فني الشفاطات والمداخن</a></td>
+              <td>01024596959</td>
+            </tr>
+            <tr>
+              <td>تكسير حوائط شقة، إزالة سيراميك، وتشوين ونقل الرتش</td>
+              <td><a href="/مقاول-هدم/">مقاول هدم وتكسير وتشوين</a></td>
+              <td>01070046464</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <!-- PROCESS SECTION -->
-  <section class="process-section py-section border-top">
+  <section class="process-section py-section bg-light border-top">
     <div class="container">
       <div class="text-center section-header">
-        <span class="section-subtitle">خطوات التنفيذ</span>
-        <h2>كيف تطلب خدماتنا وتبدأ تنفيذ مشروعك ببساطة</h2>
-        <p style="color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">نؤمن بالشفافية والوضوح في كل خطوة، مع تسعير مفصل في <a href="/prices/" style="color: var(--primary); font-weight: 700;">صفحة الأسعار</a> وتغطية شاملة في <a href="/service-areas/" style="color: var(--primary); font-weight: 700;">جميع محافظات مصر</a>.</p>
+        <span class="section-subtitle">آلية العمل</span>
+        <h2>كيف تبدأ تنفيذ مشروعك مع دريل ماكس في 3 خطوات؟</h2>
+        <p style="color: var(--gray); font-size: 1.05rem; max-width: 640px; margin: 0 auto;">تسعير شفاف في <a href="/prices/" style="color: var(--primary); font-weight: 700;">صفحة الأسعار</a> وتغطية يومية في <a href="/service-areas/" style="color: var(--primary); font-weight: 700;">جميع محافظات مصر</a>.</p>
       </div>
-      
       <div class="process-grid mt-5">
         <div class="process-card">
-          <div class="icon-circle">1</div>
-          <h3>المعاينة وطلب عرض السعر</h3>
-          <p>تبدأ العملية بالتواصل معنا وتزويدنا بتفاصيل مشروعك. نقوم بعمل معاينة دقيقة للموقع لتقديم عرض سعر شفاف ومفصل.</p>
+          <div class="icon-circle">01</div>
+          <h3>المعاينة وعرض السعر</h3>
+          <p>أرسل صور ومقاسات العمل عبر الهاتف أو واتساب لتحصل على تسعيرة واضحة أو موعد معاينة ميدانية.</p>
         </div>
         <div class="process-card">
-          <div class="icon-circle">2</div>
-          <h3>التخطيط وتجهيز الموقع</h3>
-          <p>بعد الموافقة، يقوم فريقنا الهندسي بوضع خطة العمل وتحديد أفضل المعدات والتقنيات اللازمة، مع تجهيز الموقع لضمان السلامة الكاملة.</p>
+          <div class="icon-circle">02</div>
+          <h3>التخطيط وحماية الموقع</h3>
+          <p>نجهّز أغطية الحماية وأنظمة التبريد وتجميع المياه ومعدات الأمان الإنشائي قبل بدء التشغيل.</p>
         </div>
         <div class="process-card">
-          <div class="icon-circle">3</div>
-          <h3>التنفيذ والتسليم</h3>
-          <p>يقوم فريقنا من أمهر الفنيين بتنفيذ العمل بدقة متناهية والتزام كامل بالجدول الزمني، مع تسليم الموقع نظيفًا وآمنًا بعد الانتهاء.</p>
-        </div>
-      </div>
-
-      <div class="text-center mt-5">
-        <a href="/contact/" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">اطلب معاينة مجانية لمشروعك</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPREHENSIVE SEO GUIDE -->
-  <section class="seo-guide py-section bg-light border-top">
-    <div class="container">
-      <div class="content-box">
-        <div class="text-center section-header mb-5">
-          <span class="section-subtitle">دليل خدماتنا</span>
-          <h2>الدليل الهندسي الشامل: من تخريم الخرسانة الدقيق إلى قص الهياكل العملاقة</h2>
-        </div>
-        
-        <div class="guide-content">
-          <h3>مقدمة: إعادة تعريف التعامل مع الخرسانة في مصر</h3>
-          <p>في قلب كل مشروع بناء ناجح تكمن القدرة على التعامل مع الخرسانة بدقة وقوة. لم تعد عمليات التعديل الإنشائي تقتصر على الهدم العشوائي، بل أصبحت فنًا هندسيًا يتطلب خبرة وتقنيات متقدمة. في Drill Max، نحن لا نرى الخرسانة كعائق، بل كلوحة قابلة للتشكيل. نقدم مجموعة متكاملة من الحلول التي تغطي كافة مستويات التعامل مع الخرسانة المسلحة، بدءًا من عمل الفتحات الدقيقة التي تتطلبها التشطيبات الحديثة، وصولًا إلى تنفيذ التعديلات الإنشائية المعقدة التي تغير من شكل المبنى بالكامل. نحن شريكك الهندسي الذي يضمن تنفيذ مشروعك بأمان، دقة، وكفاءة لا مثيل لها.</p>
-
-          <hr class="separator" />
-
-          <h3>تخريم الخرسانة ب<a href="/core-drilling-صنايعي-كور/">الكور دريل</a></h3>
-          <p>تعتبر تقنية الكور دريل هي المعيار الذهبي عندما يتعلق الأمر بعمل فتحات أسطوانية نظيفة في الهياكل الخرسانية. على عكس التكسير العشوائي الذي يسبب اهتزازات ضارة ويؤدي إلى تصدعات دقيقة، فإن عملية التخريم بالكور هي عملية قص دائرية ناعمة تحافظ بالكامل على السلامة الإنشائية للجدار أو السقف. فريقنا من أمهر <a href="/core-drilling-صنايعي-كور/">فنيي الكور</a> يستخدم أحدث المعدات لضمان تنفيذ فتحات بحواف مثالية لا تتطلب أي أعمال ترميم لاحقة، مما يجعلها الحل الأمثل للمباني المأهولة والمشاريع التي تتطلب أعلى معايير الجودة.</p>
-          
-          <h5 class="mt-4 text-dark">أهم تطبيقات خدمة الكور دريل:</h5>
-          <ul class="styled-list mb-4">
-            <li><strong>تمديدات الخدمات (MEP):</strong> تنفيذ مسارات دقيقة لمواسير السباكة، الصرف الصحي (الصواعد)، كابلات الكهرباء، وأنظمة مكافحة الحريق.</li>
-            <li><strong>أنظمة التهوية والتكييف (HVAC):</strong> عمل فتحات التكييف لمواسير الفريون، وفتحات الشفاطات للمطابخ، وفتحات المداخن للسخانات وأنظمة التهوية المركزية.</li>
-            <li><strong>الفتحات القياسية:</strong> تجهيز فتحات الغاز الطبيعي وفقًا للمواصفات القياسية المعتمدة لضمان الأمان الكامل.</li>
-            <li><strong>الفحص الهندسي:</strong> استخراج عينات خرسانية أسطوانية من الهيكل لأغراض الفحص والاختبار في المختبرات.</li>
-          </ul>
-
-          <div class="faq-box">
-            <h5 class="text-dark">أسئلة شائعة عن الكور دريل:</h5>
-            <p><strong>سؤال: هل يمكن عمل فتحة في جدار به حديد تسليح كثيف؟</strong><br/>جواب: نعم بالتأكيد. تم تصميم بنط الكور الماسي خصيصًا لقص حديد التسليح الذي يقابلها أثناء عملية التخريم بكفاءة عالية، مما يجعلها الحل الأمثل للتعامل مع الخرسانة المسلحة.</p>
-            <p><strong>سؤال: ما هي فائدة استخدام الماء أثناء التخريم؟</strong><br/>جواب: استخدام الماء (القص الرطب) له فائدتان رئيسيتان: تبريد بنطة الكور لمنع تلفها، والأهم هو منع تطاير الغبار تمامًا، مما يضمن بيئة عمل نظيفة وآمنة.</p>
-          </div>
-
-          <hr class="separator" />
-
-          <h3><a href="/saw-cuttingقص-خرسانة/" style="color: inherit;">قص الخرسانة بالمنشار</a> الماسي</h3>
-          <p>عندما تتجاوز المتطلبات مجرد فتحة دائرية، وتتطلب تعديلات معمارية كبرى، يصبح <a href="/saw-cuttingقص-خرسانة/">القص بالمنشار الماسي</a> هو الحل الهندسي الأمثل. نحن متخصصون في استخدام المنشار الجداري والمنشار الأرضي لتنفيذ تقطيع الخرسانة المسلحة بدقة متناهية. هذه الخدمة تسمح للمهندسين والمقاولين بإعادة هيكلة المساحات، وتنفيذ تصميمات جديدة، وإزالة أجزاء كاملة من الهيكل الخرساني بشكل آمن ومدروس.</p>
-
-          <h5 class="mt-4 text-dark">أهم تطبيقات خدمة القص بالمنشار:</h5>
-          <ul class="styled-list mb-4">
-            <li><strong>التعديلات الهيكلية:</strong> قص الجدران لدمج الغرف وتوسعة المساحات، وقص الأسقف لعمل فتحات المصاعد والسلالم الداخلية.</li>
-            <li><strong>الفتحات المعمارية:</strong> تنفيذ فتحات جديدة للأبواب والنوافذ بأبعاد قياسية وحواف مستقيمة تمامًا.</li>
-            <li><strong>التطبيقات المتقدمة:</strong> قص وتعديل الدوبلكس، وإزالة البلكونات والأسوار الخرسانية بدقة.</li>
-            <li><strong>أعمال البنية التحتية:</strong> عمل فواصل تمدد في الأرضيات الخرسانية والأسفلت لمنع التشققات المستقبلية.</li>
-          </ul>
-
-          <div class="faq-box">
-            <h5 class="text-dark">أسئلة شائعة عن قص المنشار:</h5>
-            <p><strong>سؤال: هل يمكن قص جدار حامل للأحمال؟</strong><br/>جواب: نعم، لكن هذا يتطلب إشرافًا هندسيًا وتطبيق إجراءات تدعيم مؤقتة ودائمة قبل وأثناء وبعد عملية القص لضمان إعادة توزيع الأحمال بشكل آمن. نحن لا نقوم بقص أي جدار حامل إلا بعد مراجعة الخطط الهندسية.</p>
-            <p><strong>سؤال: كيف تضمنون استقامة القص في الجدران الكبيرة؟</strong><br/>جواب: يتم تثبيت المنشار الجداري على مسار (Track) يتم معايرته بالليزر قبل البدء، مما يضمن أن عملية القص تكون مستقيمة تمامًا بنسبة خطأ تقارب الصفر.</p>
-          </div>
-
-          <hr class="separator" />
-
-          <h3>القطع بالواير الماسي</h3>
-          <p>للمشاريع الاستثنائية التي تفوق قدرات المعدات التقليدية، نقدم خدمة القطع بالواير الماسي (Wire Sawing). هذه التقنية المتطورة هي قمة الحلول الهندسية، حيث تسمح بقص كتل خرسانية ضخمة بأي سمك وفي أصعب الظروف. يعمل الواير الماسي المرصع بالألماس على قطع الخرسانة بهدوء ومع تقليل الاهتزازات تقريبًا، مما يجعله الحل الوحيد للمشاريع الحساسة والإنشاءات العملاقة.</p>
-
-          <h5 class="mt-4 text-dark">أهم تطبيقات خدمة القطع بالواير:</h5>
-          <ul class="styled-list mb-4">
-            <li><strong>قص الكتل الضخمة:</strong> إزالة أساسات المباني، قواعد الآلات، أو أي كتل خرسانية ذات سمك كبير جدًا.</li>
-            <li><strong>المشاريع الخاصة:</strong> تعديل وإزالة أجزاء من الكباري، الأنفاق، السدود، والمنشآت الصناعية الكبرى.</li>
-            <li><strong>العمل في ظروف صعبة:</strong> تنفيذ عمليات القطع الدقيق في الأماكن التي يصعب الوصول إليها أو حتى تحت الماء.</li>
-          </ul>
-
-          <div class="faq-box">
-            <h5 class="text-dark">أسئلة شائعة عن القطع بالواير:</h5>
-            <p><strong>سؤال: ما هي الميزة الرئيسية للقطع بالواير مقارنة بالمنشار؟</strong><br/>جواب: الميزة الرئيسية هي عدم وجود حدود تقريبًا لعمق أو سمك القطع. بينما يقتصر المنشار الدائري على قطر الشفرة، يمكن للواير أن يلتف حول أي كتلة خرسانية مهما كان حجمها ويقوم بقطعها.</p>
-            <p><strong>سؤال: هل هذه الخدمة مناسبة للمشاريع الصغيرة؟</strong><br/>جواب: عادةً ما تكون هذه الخدمة مخصصة للمشاريع الكبرى نظرًا لتكلفتها وتجهيزاتها المعقدة. للمشاريع السكنية والتجارية العادية، تكون خدمات الكور والمنشار هي الحل الأمثل والأكثر اقتصادية.</p>
-          </div>
-
+          <div class="icon-circle">03</div>
+          <h3>التنفيذ والتسليم النظيف</h3>
+          <p>تنفيذ هندسي دقيق بالمقاس المطلوب وتسليم الموقع نظيفاً وجاهزاً للمرحلة التالية في الموعد المتفق عليه.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SAFETY AND TARGET AUDIENCE -->
-  <section class="safety-target py-section">
+  <section class="safety-target py-section border-top">
     <div class="container row-flex">
-      
-      <div class="half-box text-right" style="background: var(--dark); color: #fff;">
-        <div class="icon-box" style="background: rgba(255,255,255,0.1); color: var(--primary);">—</div>
-        <h3 class="text-white mt-3 mb-4">السلامة الإنشائية: التزامنا الأول في كل مشروع</h3>
-        <p class="opacity-80" style="color: #cbd5e1; line-height: 1.8;">إن التعامل مع الخرسانة المسلحة يتطلب التزامًا صارمًا بمعايير السلامة الإنشائية. في Drill Max، نضع سلامة فريقنا والمبنى الخاص بك على رأس أولوياتنا. قبل البدء بأي عملية قص أو تخريم، نقوم بدراسة المخططات الهندسية وتحديد أفضل أسلوب للعمل. يرتدي جميع الفنيين لدينا معدات الحماية الشخصية الكاملة (PPE)، ونستخدم تقنيات القص المائي للحد من تطاير الغبار، مما يضمن بيئة عمل آمنة ونظيفة. نحن لا نقوم بعمل فتحات فحسب، بل نضمن أن كل تدخل يتم يحافظ على قوة وسلامة الهيكل الخرساني للمبنى.</p>
+      <div class="half-box text-right" style="background: #14171c; color: #fff; border-top: 3px solid #c2410c;">
+        <h3 class="text-white mt-3 mb-4">السلامة الإنشائية: التزامنا الأول في كل موقع</h3>
+        <p style="color: #d6d3cb; line-height: 1.85;">قبل البدء بأي قص أو تخريم أو تزريع، نراجع طبيعة العنصر الخرساني ومواضع التسليح والخدمات المخفية، ونستخدم التبريد المائي لمنع الغبار والحفاظ على التشطيبات القائمة وسلامة الهيكل الخرساني.</p>
       </div>
 
       <div class="half-box text-right">
-        <div class="icon-box">—</div>
         <h3 class="text-dark mt-3 mb-4">لمن نقدم خدماتنا؟</h3>
-        <p class="service-desc mb-4">خدماتنا مصممة لتلبية احتياجات قطاع واسع من العملاء، بدءًا من المشاريع الكبرى وحتى أصغر التعديلات المنزلية. نحن نخدم:</p>
         <ul class="styled-list">
-          <li><strong>شركات المقاولات:</strong> لتنفيذ الفتحات والتعديلات المطلوبة في المشاريع الإنشائية الكبرى بدقة وسرعة.</li>
-          <li><strong>المهندسين المعماريين والاستشاريين:</strong> لتحويل تصميماتهم الهيكلية المعقدة إلى واقع ملموس.</li>
-          <li><strong>أصحاب الشقق والفيلات:</strong> لعمل كافة فتحات التشطيبات وتعديلات الديكور.</li>
-          <li><strong>فنيو التشطيبات:</strong> نوفر فتحات مثالية تسهل عمل فنيي السباكة، الكهرباء، والتكييف.</li>
-          <li><strong>مديرو المصانع والمنشآت:</strong> لتنفيذ فتحات التمديدات الصناعية وخطوط الإنتاج الجديدة.</li>
+          <li><strong>شركات المقاولات والمكاتب الاستشارية:</strong> تنفيذ كميات الفتحات والتعديلات الإنشائية والتدعيم بعقود ومقايسات منتظمة.</li>
+          <li><strong>أصحاب الشقق والفيلات ومكاتب التشطيب:</strong> فتحات نظيفة في الشقق المشطبة وتأسيس الشفاطات والمداخن.</li>
+          <li><strong>المصانع والمستشفيات والمولات:</strong> تعديلات دقيقة بدون إيقاف العمل أو إثارة غبار واهتزازات.</li>
         </ul>
       </div>
-
     </div>
   </section>
-
 </MainLayout>
 
 <style>
-  /* Global Resets matching Index */
-  .py-section { padding: 80px 0; }
+  .py-section { padding: 72px 0; }
   .bg-light { background-color: var(--section-bg); }
   .text-center { text-align: center; }
   .text-right { text-align: right; }
   .border-top { border-top: 1px solid var(--border-color); }
   .text-white { color: #fff !important; }
   .text-dark { color: var(--dark) !important; }
-  .opacity-80 { opacity: 0.8; }
   .mt-3 { margin-top: 15px; }
-  .mt-4 { margin-top: 20px; }
-  .mt-5 { margin-top: 40px; }
-  .mb-4 { margin-bottom: 20px; }
-  .mb-5 { margin-bottom: 40px; }
-  .w-100 { width: 100%; display: block; box-sizing: border-box; }
-  
-  .section-subtitle {
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 1rem;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    display: inline-block;
-  }
-  .section-header h2 {
-    font-size: 2.5rem;
-    color: var(--dark);
-    margin-bottom: 15px;
-  }
-  
-  .btn {
-    display: inline-block;
-    padding: 14px 30px;
-    font-weight: 700;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s;
-    border: none;
-    text-align: center;
-    text-decoration: none;
-  }
+  .mt-5 { margin-top: 36px; }
+  .mb-4 { margin-bottom: 18px; }
+
+  .section-subtitle { color: var(--primary); font-weight: 700; font-size: .95rem; margin-bottom: 10px; display: inline-block; }
+  .section-header h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); color: var(--dark); margin-bottom: 14px; }
+
+  .btn { display: inline-block; padding: 13px 26px; font-weight: 700; border-radius: 4px; cursor: pointer; transition: background .2s, color .2s; border: none; text-align: center; text-decoration: none; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-primary:hover { background: var(--primary-hover); }
-  .btn-outline-primary {
-    background: transparent;
-    border: 2px solid var(--primary);
-    color: var(--primary);
-    padding: 10px 20px;
-  }
-  .btn-outline-primary:hover {
-    background: var(--primary);
-    color: #fff;
-  }
+  .btn-outline-light { background: transparent; border: 1px solid rgba(255,255,255,.4); color: #fff; }
+  .btn-outline-light:hover { border-color: #fdba74; color: #fdba74; }
 
-  /* Hero Section */
-  .hero {
-    position: relative;
-    min-height: 440px;
-    padding: 72px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 3px solid var(--primary, #c2410c);
-  }
-  .hero-bg {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: url('/images/core-1.webp') center/cover no-repeat; /* Can change to generic services image */
-    z-index: 1;
-  }
-  .hero-bg::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(to right, rgba(17, 20, 25, 0.5), rgba(17, 20, 25, 0.95));
-  }
-  .hero-container {
-    position: relative;
-    z-index: 2;
-  }
-  .hero-subtitle {
-    color: #fdba74;
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    display: block;
-  }
-  .hero h1 {
-    color: #fff;
-    line-height: 1.3;
-    margin-bottom: 20px;
-    font-weight: 800;
-  }
-  .hero p {
-    color: #d6d3cb;
-    line-height: 1.8;
-    margin-bottom: 20px;
-  }
+  .hero { position: relative; min-height: 390px; padding: 64px 0; display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--primary, #c2410c); background: #111419; }
+  .hero-bg { position: absolute; inset: 0; background: url('/images/core-1.webp') center/cover no-repeat; z-index: 1; }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(17, 20, 25, 0.72), rgba(17, 20, 25, 0.94)); }
+  .hero-container { position: relative; z-index: 2; }
+  .hero-subtitle { color: #fdba74; font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: block; }
+  .hero h1 { color: #fff; line-height: 1.32; margin-bottom: 16px; font-weight: 800; }
+  .hero p { color: #d6d3cb; line-height: 1.85; margin-bottom: 18px; }
 
-  /* Services Grid */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 30px;
-  }
-  .service-card {
-    background: #fff;
-    border: 1px solid var(--border-color);
-    border-radius:4px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .shadow-hover {
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .shadow-hover:hover {
-    
-  }
-  .service-img-wrap {
-    height: 220px;
-    overflow: hidden;
-  }
-  .service-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-  }
-  .service-card:hover .service-img {
-    transform: scale(1.05);
-  }
-  .service-content {
-    padding: 30px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .service-content h3 {
-    font-size: 1.4rem;
-    color: var(--dark);
-    margin-bottom: 15px;
-    font-weight: 700;
-  }
-  .service-desc {
-    color: var(--gray);
-    line-height: 1.8;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
-  }
-  .styled-list {
-    margin-right: 20px;
-    margin-bottom: 20px;
-    color: var(--gray);
-    line-height: 1.8;
-    flex: 1; /* Pushes the button to the bottom */
-  }
-  .styled-list li { margin-bottom: 10px; font-size: 0.95rem; }
-  .styled-list li strong { color: var(--dark); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px; margin-top: 32px; }
+  .service-card { background: #fff; border: 1px solid var(--border-color); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .service-img-wrap { height: 210px; overflow: hidden; border-bottom: 1px solid var(--border-color); }
+  .service-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .service-content { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+  .service-content h3 { font-size: 1.28rem; color: var(--dark); margin-bottom: 12px; font-weight: 800; }
+  .service-desc { color: var(--gray); line-height: 1.8; margin-bottom: 16px; font-size: .95rem; }
+  .styled-list { margin-right: 18px; margin-bottom: 20px; color: var(--gray); line-height: 1.8; flex: 1; list-style: disc; }
+  .styled-list li { margin-bottom: 8px; font-size: .94rem; }
+  .styled-list a { color: #9a3412; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .styled-list strong { color: var(--dark); }
 
-  /* Process Cards */
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 30px;
-  }
-  .process-card {
-    background: #fff;
-    padding: 40px;
-    border-radius:4px;
-    border: 1px solid var(--border-color);
-    text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .process-card:hover {
-    
-  }
-  .icon-circle {
-    width: 60px; height: 60px;
-    background: #f5f4f0;
-    color: var(--primary);
-    font-size: 1.8rem; font-weight: 900;
-    border-radius: 4px; background: #14171c; color: #fdba74; border: 1px solid #262b34;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 20px;
-  }
-  .process-card h3 { color: var(--dark); font-size: 1.4rem; margin-bottom: 15px; font-weight: 700; }
-  .process-card p { color: var(--gray); line-height: 1.8; margin-bottom: 0; font-size: 1rem; }
+  .matrix-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 4px; background: #fff; margin-top: 28px; }
+  .service-matrix-table { width: 100%; border-collapse: collapse; font-size: .96rem; font-variant-numeric: tabular-nums; }
+  .service-matrix-table th, .service-matrix-table td { padding: 15px 18px; text-align: right; border-bottom: 1px solid var(--border-color); }
+  .service-matrix-table thead th { background: #14171c; color: #fff; font-weight: 700; }
+  .service-matrix-table tbody tr:last-child td { border-bottom: 0; }
+  .service-matrix-table a { color: #9a3412; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
-  /* Guide Content Box */
-  .content-box {
-    background: #fff;
-    padding: 60px;
-    border-radius:4px;
-    border: 1px solid var(--border-color);
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  .guide-content h3, .guide-content h4 {
-    color: var(--dark);
-    font-size: 1.6rem;
-    margin-top: 30px;
-    margin-bottom: 15px;
-    font-weight: 700;
-  }
-  .guide-content h5 {
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-  .guide-content p {
-    color: var(--gray);
-    line-height: 1.9;
-    font-size: 1.05rem;
-    margin-bottom: 15px;
-  }
-  .separator {
-    border: 0;
-    height: 1px;
-    background: var(--border-color);
-    margin: 40px 0;
-  }
-  .faq-box {
-    background: rgba(255,87,34,0.03);
-    border-right: 4px solid var(--primary);
-    padding: 25px;
-    border-radius: 4px;
-    margin-top: 30px;
-  }
-  .faq-box p { margin-bottom: 15px; }
-  .faq-box p:last-child { margin-bottom: 0; }
+  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+  .process-card { background: #fff; padding: 34px 28px; border-radius: 4px; border: 1px solid var(--border-color); text-align: center; }
+  .icon-circle { width: 52px; height: 52px; font-size: 1.2rem; font-weight: 800; border-radius: 4px; background: #14171c; color: #fdba74; border: 1px solid #262b34; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-variant-numeric: tabular-nums; }
+  .process-card h3 { color: var(--dark); font-size: 1.25rem; margin-bottom: 10px; font-weight: 800; }
+  .process-card p { color: var(--gray); line-height: 1.8; margin: 0; font-size: .96rem; }
 
-  /* Safety & Target */
-  .row-flex {
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .half-box {
-    flex: 1;
-    min-width: min(100%, 300px);
-    background: #fff;
-    padding: 40px;
-    border-radius:4px;
-    border: 1px solid var(--border-color);
-  }
-  .icon-box {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    background: #f5f4f0;
-    color: var(--primary);
-    border-radius: 4px;
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-  }
+  .row-flex { display: flex; gap: 28px; flex-wrap: wrap; }
+  .half-box { flex: 1; min-width: min(100%, 300px); background: #fff; padding: 34px; border-radius: 4px; border: 1px solid var(--border-color); }
 
   @media (max-width: 768px) {
-    .hero h1 { font-size: 2.2rem !important; }
-    .section-header h2 { font-size: 2rem; }
-    .content-box { padding: 30px 20px; }
+    .py-section { padding: 48px 0; }
+    .service-content { padding: 20px; }
   }
 </style>

@@ -10,6 +10,8 @@ interface Props {
   image: string;
   toc: {id: string; label: string}[];
   related: {href: string; label: string; desc?: string}[];
+  faq?: {q: string; a: string}[];
+  faqHeading?: string;
   phoneNumber?: string;
   eyebrow?: string;
   modifiedDate?: string;
@@ -28,6 +30,8 @@ const {
   image,
   toc,
   related,
+  faq = [],
+  faqHeading = 'أسئلة شائعة',
   phoneNumber,
   eyebrow = 'دليل التجهيز والاختيار',
   modifiedDate = '2026-10-22T12:00:00+03:00',
@@ -39,18 +43,28 @@ const {
 } = Astro.props;
 const url = new URL(path, 'https://drilmax.com').href;
 const modified = modifiedDate;
-const schema = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    {'@type': 'Organization', '@id': 'https://drilmax.com/#organization', name: 'Drill Max | دريل ماكس', url: 'https://drilmax.com/', logo: {'@type': 'ImageObject', url: 'https://drilmax.com/images/logodrillmax.png'}},
-    {'@type': 'BlogPosting', '@id': `${url}#article`, headline: heading, description, image: new URL(image, 'https://drilmax.com').href, datePublished: published, dateModified: modified, inLanguage: 'ar-EG', mainEntityOfPage: url, author: {'@id': 'https://drilmax.com/#organization'}, publisher: {'@id': 'https://drilmax.com/#organization'}},
-    {'@type': 'BreadcrumbList', itemListElement: [
-      {'@type':'ListItem', position:1, name:'الرئيسية', item:'https://drilmax.com/'},
-      {'@type':'ListItem', position:2, name:'المدونة', item:'https://drilmax.com/blog/'},
-      {'@type':'ListItem', position:3, name:heading, item:url},
-    ]},
-  ],
-});
+const graph: Record<string, unknown>[] = [
+  {'@type': 'Organization', '@id': 'https://drilmax.com/#organization', name: 'Drill Max | دريل ماكس', url: 'https://drilmax.com/', logo: {'@type': 'ImageObject', url: 'https://drilmax.com/images/logodrillmax.png'}},
+  {'@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'ar-EG', datePublished: published, dateModified: modified, isPartOf: {'@id': 'https://drilmax.com/#website'}, about: {'@id': 'https://drilmax.com/#organization'}, speakable: {'@type': 'SpeakableSpecification', cssSelector: ['.guide-heading h1', '.guide-description', '.guide-summary', '.guide-faq summary', '.guide-faq p']}},
+  {'@type': 'BlogPosting', '@id': `${url}#article`, headline: heading, description, image: new URL(image, 'https://drilmax.com').href, datePublished: published, dateModified: modified, inLanguage: 'ar-EG', mainEntityOfPage: url, author: {'@id': 'https://drilmax.com/#organization'}, publisher: {'@id': 'https://drilmax.com/#organization'}},
+  {'@type': 'BreadcrumbList', itemListElement: [
+    {'@type':'ListItem', position:1, name:'الرئيسية', item:'https://drilmax.com/'},
+    {'@type':'ListItem', position:2, name:'المدونة', item:'https://drilmax.com/blog/'},
+    {'@type':'ListItem', position:3, name:heading, item:url},
+  ]},
+];
+if (faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {'@type': 'Answer', text: item.a},
+    })),
+  });
+}
+const schema = JSON.stringify({'@context': 'https://schema.org', '@graph': graph});
 ---
 <MainLayout title={title} description={description} canonical={url} ogImage={image} schema={schema} ogType="article" articlePublishedTime={published} articleModifiedTime={modified} {...(phoneNumber ? { phoneNumber } : {})}>
   <div class="guide-shell">
@@ -62,7 +76,22 @@ const schema = JSON.stringify({
       <p class="guide-meta">إعداد فريق دريل ماكس · آخر تحديث <time datetime={modified}>{modifiedLabel}</time></p>
     </header>
     <nav class="guide-toc" aria-label="محتويات الدليل"><strong>في هذا الدليل</strong><ul>{toc.map(item => <li><a href={`#${item.id}`}>{item.label}</a></li>)}</ul></nav>
-    <article class="guide-content"><slot /></article>
+    <article class="guide-content">
+      <slot />
+      {faq.length > 0 && (
+        <section id="faq" class="guide-faq" aria-labelledby="guide-faq-title">
+          <h2 id="guide-faq-title">{faqHeading}</h2>
+          <div class="guide-faq-list">
+            {faq.map((item, i) => (
+              <details class="guide-faq-item" open={i === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
     <aside class="guide-request" aria-label="طلب معاينة أو استشارة">
       <div><h2>{ctaHeading}</h2><p>{ctaBody}</p></div>
       <a class="guide-button" href={ctaHref}>{ctaLabel}</a>
@@ -107,6 +136,14 @@ const schema = JSON.stringify({
   .measurement-card { border: 1px solid #dad7ce; background: #f5f4f0; border-radius: 4px; padding: 20px; }
   .measurement-card strong { display: block; color: #c2410c; margin-bottom: 8px; }
   .measurement-card p { margin: 0; font-size: .95rem; }
+  .guide-faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .guide-faq-item { background: #fff; border: 1px solid #dad7ce; border-radius: 4px; padding: 16px 20px; }
+  .guide-faq-item[open] { border-color: #c2410c; background: #faf9f6; }
+  .guide-faq-item summary { font-weight: 700; color: #14171c; font-size: 1.03rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .guide-faq-item summary::-webkit-details-marker { display: none; }
+  .guide-faq-item summary::after { content: '+'; color: #c2410c; font-size: 1.35rem; font-weight: 800; line-height: 1; flex-shrink: 0; }
+  .guide-faq-item[open] summary::after { content: '−'; }
+  .guide-faq-item p { margin: 12px 0 0; color: #4b5058; font-size: .97rem; line-height: 1.85; }
   .guide-sources { border-top: 1px solid #dad7ce; margin-top: 36px; padding-top: 14px; font-size: .9rem; }
   .guide-request { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #14171c; color: #fff; border-top: 3px solid #c2410c; border-radius: 4px; padding: 30px; margin-top: 44px; }
   .guide-request h2 { font-size: 1.35rem; line-height: 1.5; margin-bottom: 8px; color: #fff; }
