@@ -88,11 +88,20 @@ const serviceSchema = JSON.stringify({
       },
     },
     {
+      '@type': 'VideoObject',
+      name: 'قص الخرسانة بالمنشار الماسي والليزر من أعمال دريل ماكس في مصر',
+      description: 'فيديو ميداني يوضح تشغيل المنشار الجداري الماسي الموجه بالليزر مع التبريد المائي لقص الخرسانة المسلحة بدون اهتزاز أو غبار.',
+      thumbnailUrl: 'https://drilmax.com/images/منشار-خرسانة.webp',
+      uploadDate: '2025-11-01T10:00:00+02:00',
+      embedUrl: 'https://www.youtube.com/embed/kydiflKy_ag',
+      publisher: { '@id': 'https://drilmax.com/#organization' },
+    },
+    {
       '@type': 'WebPage',
       url: `https://drilmax.com${canonical}`,
       name: title,
       inLanguage: 'ar-EG',
-      dateModified: '2026-11-23',
+      dateModified: '2026-11-30',
       isPartOf: { '@id': 'https://drilmax.com/#website' },
       about: { '@id': 'https://drilmax.com/#organization' },
       speakable: {
@@ -347,6 +356,10 @@ const serviceSchema = JSON.stringify({
     <section id="prices">
       <h2>أسعار قص الخرسانة بالمنشار: كيف يُحسب سعر المتر الطولي؟</h2>
       <p>يُحسب <strong>سعر متر قص الخرسانة</strong> بالمنشار الماسي وفق 5 عوامل واضحة تمنحك تسعيرًا عادلًا بدون مفاجآت، مع خصومات للمساحات الكبيرة والمشاريع الإنشائية:</p>
+      <div class="saw-callout" style="margin-top: 0; margin-bottom: 20px;">
+        <h3>متوسط سعر متر قص الخرسانة الاسترشادي ومثال حساب المتر الطولي</h3>
+        <p>يتراوح السعر الاسترشادي لقص الخرسانة بالمنشار الجداري في مصر بين <strong>500 إلى 1,300 جنيه للمتر الطولي</strong> (للسماكات من 10 حتى 40 سم حسب كثافة حديد التسليح، وللسماكات الأكبر من 40 سم يُحدد السعر بعد المعاينة). <strong>مثال عملي:</strong> لقص فتحة باب بعرض <strong>1 متر × ارتفاع 2 متر</strong> يُحسب محيط خطوط القص الثلاثة: <code>2م (يمين) + 2م (يسار) + 1م (علوي) = 5 أمتار طولية</code>.</p>
+      </div>
       <div class="saw-table">
         <table>
           <thead>
@@ -422,8 +435,8 @@ const serviceSchema = JSON.stringify({
     <!-- SECTION 9: FAQ -->
     <section id="faq">
       <h2>الأسئلة الشائعة حول قص الخرسانة بالمنشار والليزر</h2>
-      {faq.map((item) => (
-        <details>
+      {faq.map((item, idx) => (
+        <details open={idx === 0}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>
         </details>
