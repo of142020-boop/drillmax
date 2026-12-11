@@ -1,439 +1,138 @@
 ---
-import { imageSize } from '../lib/image-size';
-import MainLayout from '../layouts/MainLayout.astro';
+import GuideLayout from '../layouts/GuideLayout.astro';
 
-const seo = {
-  title: "درجة عالية من تخريم صبات وأسقف خرسانية 01070046464 | دريل ماكس",
-  description: "تعرف على خطوات تخريم الصبات الخرسانية بالكور لتمديدات الخدمات، وأهمية تحديد مواقع الفتحات ومراجعة التسليح والمخططات قبل العمل.",
-  canonical: "/تخريم-صبات/",
-  ogImage: "/images/core-drill-hero.webp",
-  schema: JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://drilmax.com/تخريم-صبات/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://drilmax.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "المدونة",
-          "item": "https://drilmax.com/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "درجة عالية من تخريم صبات وأسقف خرسانية 01070046464",
-          "item": "https://drilmax.com/تخريم-صبات/"
-        }
-      ]
-    },
-    {
-      "@type": "BlogPosting",
-      "@id": "https://drilmax.com/تخريم-صبات/#article",
-      "isPartOf": {
-        "@id": "https://drilmax.com/#website"
-      },
-      "headline": "درجة عالية من تخريم صبات وأسقف خرسانية 01070046464",
-      "description": "تعرف على خطوات تخريم الصبات الخرسانية بالكور لتمديدات الخدمات، وأهمية تحديد مواقع الفتحات ومراجعة التسليح والمخططات قبل العمل.",
-      "image": "https://drilmax.com/images/core-drill-hero.webp",
-      "datePublished": "2025-11-06T10:00:00+02:00",
-      "dateModified": "2026-04-14T12:00:00+02:00",
-      "inLanguage": "ar",
-      "mainEntityOfPage": "https://drilmax.com/تخريم-صبات/",
-      "author": {
-        "@type": "Organization",
-        "name": "Drill Max دريل ماكس",
-        "url": "https://drilmax.com"
-      },
-      "publisher": {
-        "@id": "https://drilmax.com/#organization"
-      }
-    }
-  ]
-})
-};
+const toc = [
+  { id: 'why-core', label: 'لماذا الكور الماسي هو الحل الوحيد الآمن لتخريم الصبات؟' },
+  { id: 'applications', label: 'استخدامات تخريم صبات وأسقف الخرسانة المسلحة' },
+  { id: 'slab-types', label: 'ضوابط التخريم في الأسقف (فلات سلاب، هوردي، بوست تنشن)' },
+  { id: 'steps', label: 'خطوات تنفيذ تخريم الصبات والأسقف في دريل ماكس' },
+  { id: 'pricing', label: 'عوامل تسعير تخريم الصبات بالبوصة والسمك' },
+  { id: 'faq', label: 'أسئلة شائعة حول تخريم الصبات والأسقف الخرسانية' },
+];
 
-const contentHtml = "<div dir=\"rtl\">\n<p>هل تبحث عن خدمة تخريم صبات خرسانية (Core Drilling) تتطلب دقة متناهية وأمانًا إنشائيًا كاملاً؟ إن عملية عمل فتحات في الأسقف (الصبات) الخرسانية المسلحة هي واحدة من أدق العمليات الهندسية. أي خطأ في التنفيذ، خاصة عند استخدام طرق التكسير التقليدية (مثل الهيلتي أو الدقاق)، يمكن أن يؤدي إلى اهتزازات عنيفة تسبب شروخًا خفية في الكمرات والأعمدة، وتضعف السلامة الإنشائية للمبنى بالكامل.</p>\n<p>هنا يأتي دور “Drilmax” (<a href=\"/\"><code>/</code></a>). نحن لسنا مجرد “صنايعية كور”، بل نحن شركة هندسية متخصصة في تقديم حلول تخريم صبات وأسقف خرسانية بدرجة عالية من الاحترافية. باستخدام أحدث ماكينات “الكور دريل” الماسي (Diamond Core Drilling)، نضمن لك تنفيذ “تقليل الاهتزازات مقارنة بالتكسير”، “الحد من الغبار مع إدارة مياه التبريد”، و “دقة ملليمترية”، حتى في أكثر الصبات كثافة بالحديد المسلح. اكتشف لماذا “Drilmax” هي الشريك الموثوق الأول للمقاولين والمهندسين وأصحاب المنازل في مصر.</p>\n<figure id=\"attachment_2211-2\" aria-describedby=\"caption-attachment-2211-2\" style=\"width:100%;max-width:100%\"><img width=\"1080\" height=\"1106\" loading=\"lazy\" decoding=\"async\" src=\"/images/صنايعي-كور-في-التجمع.webp\" alt=\"صنايعي كور في التجمع\"><figcaption id=\"caption-attachment-2211-2\">تخريم صبات</figcaption></figure>\n<h2>“Drilmax”: الحل الهندسي الآمن لـ “تخريم صبات” الأسقف</h2>\n<p>عندما يتعلق الأمر بـ تخريم صبات الأسقف، فإن “كيفية” التنفيذ أهم من “سعر” التنفيذ. الاعتماد على فني غير محترف قد يوفر لك بضع جنيهات، لكنه قد يكلفك آلافًا في “معالجة” الشروخ الإنشائية لاحقًا.</p>\n<h3>1. “تقليل الاهتزازات مقارنة بالتكسير”: الأمان الإنشائي هو أولويتنا</h3>\n<p>المشكلة الكبرى (التكسير بالهيلتي):</p>\n<p>الطرق التقليدية (الهيلتي/الدقاق) تعمل بقوة “الصدم” (Impact). هذه الصدمات تنتقل عبر حديد التسليح في السقف والجدران، مسببة “خلخلة” للخرسانة وشروخًا دقيقة تضعف المبنى.</p>\n<p>حل “Drilmax” (الكور دريل الماسي):</p>\n<p>نحن نستخدم تكنولوجيا “القطع” وليس “الصدم”. “بُنطة الكور” (Core Bit) المطعمة بالألماس الصناعي، تدور بسلاسة لـ “تأكل” الخرسانة وحديد التسليح.</p>\n<ul>\n<li>النتيجة: عملية تخريم صبات نظيفة تمامًا مع تقليل الاهتزاز على الإطلاق. هذا يعني أمانًا تامًا 100% للأسقف، الكمرات، والأعمدة المحيطة.</li>\n</ul>\n<h3>2. الدقة الهندسية المتناهية (Precision Engineering)</h3>\n<p>نحن لا نعمل بـ “العين المجردة”.</p>\n<ul>\n<li>تحديد دقيق: نستخدم أجهزة الليزر لتحديد مركز الفتحة بدقة ملليمترية.</li>\n<li>مقاسات مثالية: إذا طلبت فتحة بقطر 4 بوصة، ستحصل على فتحة 4 بوصة بالضبط. الفتحة تكون دائرية، ملساء، وجاهزة تمامًا لمرور المواسير دون أي “تكسير” إضافي.</li>\n<li>لا انحرافات: نثبت الماكينة بزاوية 90 درجة تمامًا لضمان فتحة عمودية مستقيمة بين الطوابق، وهو أمر حاسم لمسارات الصرف الصحي.</li>\n</ul>\n<h3>3. القدرة على قص حديد التسليح (Rebar Cutting)</h3>\n<p>الصبات الخرسانية دائمًا “مسلحة”. فريقنا الفني وأدواتنا الماسية مصممة لقطع حديد التسليح (مهما كان قطره) الموجود في مسار الفتحة بنفس كفاءة قطع الخرسانة، دون “عض” البنطة أو توقفها.</p>\n<h3>4. عملية نظيفة “بدون غبار” (Dust-Free &amp; Water Management)</h3>\n<p>التكسير بالهيلتي يعني أطنانًا من الغبار. خدمة تخريم صبات “Drilmax” تستخدم التبريد المائي، مما يمنع الغبار بنسبة 100%. ولأننا نعمل كثيرًا في شقق “متشطبة”، فإننا نستخدم:</p>\n<ul>\n<li>أنظمة تجميع المياه (Water Collection): معدات خاصة (Slurry Rings) تُركب حول الفتحة لشفط المياه والناتج الأسمنتي (Slurry) أولاً بأول، مما يضمن مغادرة الموقع نظيفًا تمامًا.</li>\n</ul>\n<h2>خدماتنا المتكاملة في “تخريم صبات” وأسقف خرسانية</h2>\n<p>نحن في “Drilmax” نقدم حزمة حلول متكاملة تغطي كل احتياجاتك لعمل فتحات في الأسقف والجدران. (للاطلاع على قائمة كاملة، قم بزيارة <a href=\"/services/\">صفحة الخدمات</a> الخاصة بنا).</p>\n<h3>1. تخريم صبات لفتحات السباكة والصرف الصحي (Plumbing)</h3>\n<p>الخدمة الأكثر أهمية. عمل فتحات في أسقف الحمامات والمطابخ لتمرير مواسير الصرف (بأقطار 2، 3، 4، 6 بوصة) أو مواسير التغذية.</p>\n<ul>\n<li>لماذا نحن؟ الدقة هنا حاسمة. أي انحراف في الفتحة الرأسية بين الطوابق قد يؤدي إلى فشل “ميول” الصرف بالكامل. نحن نضمن فتحات متطابقة تمامًا.</li>\n</ul>\n<h3>2. فتحات كور دريل لمسارات الكابلات الكهربائية (Electrical Trays)</h3>\n<p>في المشاريع الكبرى (المولات، المستشفيات، المصانع)، يتم تمرير “صواني الكابلات” (Cable Trays) عبر طوابق متعددة.</p>\n<ul>\n<li>لماذا نحن؟ نستخدم الليزر لضمان تطابق الفتحات (سواء دائرية أو مربعة عبر عمل فتحات متجاورة) في كل طابق، مما يوفر على مقاول الكهروميكانيكال آلاف الجنيهات في تعديل المسارات.</li>\n</ul>\n<h3>3. فتحات التكييف (HVAC) والتهوية</h3>\n<p>سواء لتركيب وحدات تكييف مركزي (Ducted Systems) تتطلب فتحات كبيرة في الصبات، أو لعمل فتحات “كور” في الجدران لتكييف اسبليت، نحن ننفذها بدقة لضمان العزل التام.</p>\n<h3>4. فتحات أنظمة مكافحة الحريق (Firefighting)</h3>\n<p>عمل فتحات دقيقة لتمرير مواسير شبكات الرشاشات (Sprinklers) عبر الأسقف الخرسانية في الجراجات والمباني الإدارية.</p>\n<h3>5. سحب عينات الخرسانة (Core Sampling) للاختبار</h3>\n<p>خدمة أساسية للمهندسين الاستشاريين ومكاتب اختبارات التربة والخرسانة.</p>\n<ul>\n<li>الوظيفة: لتقييم قوة مبنى قائم أو التأكد من جودة الخرسانة في مشروع جديد، نقوم بسحب “قلب خرساني” (Core Sample) من القواعد، الأعمدة، أو الصبات لاختبارها في المعمل.</li>\n<li>لماذا نحن؟ نضمن سحب العينة دون التأثير على سلامتها الإنشائية وتسليمها للمهندس الاستشاري في حالتها الأصلية لإجراء اختبارات الضغط (Compressive Strength Test).\n<p></p><figure id=\"attachment_1980\" aria-describedby=\"caption-attachment-1980\" style=\"width:100%;max-width:100%\"><img width=\"1200\" height=\"1003\" loading=\"lazy\" decoding=\"async\" src=\"/images/خدمات-الكور-دريل.webp\" alt=\"تخريم صبات - دريل ماكس\"><figcaption id=\"caption-attachment-1980\">تخريم صبات</figcaption></figure></li>\n</ul>\n<h2>كيف تتم عملية “تخريم صبات” احترافية مع “Drilmax”؟</h2>\n<p>الاحترافية تكمن في التفاصيل. نحن نتبع عملية عمل منظمة تضمن رضاك التام من أول مكالمة حتى تسليم الموقع نظيفًا.</p>\n<p>الخطوة 1: الاتصال وتحديد المتطلبات (الاستشارة المجانية)</p>\n<p>بمجرد تواصلك معنا (عبر الهاتف أو الواتساب بالضغط هنا)، يقوم فريقنا الفني بطرح الأسئلة الصحيحة:</p>\n<ul>\n<li>ما هو قطر الفتحة المطلوبة؟ (كم بوصة أو سم؟)</li>\n<li>ما هو سُمك السقف الخرساني (الصبة)؟</li>\n<li>ما هو الغرض من الفتحة؟ (صرف صحي، كهرباء، تكييف؟)</li>\n<li>أين الموقع؟ وهل هو “متشطب” أم “على الطوب”؟</li>\n</ul>\n<p>الخطوة 2: تحديد السعر والموعد</p>\n<p>بناءً على هذه الإجابات، نمنحك عرض سعر مبدئي فوري وشفاف. (للاطلاع على هيكل التسعير، يمكنك زيارة صفحة الأسعار). ثم نحدد الموعد المناسب لك.</p>\n<p>الخطوة 3: التجهيز والتأمين في الموقع</p>\n<p>يصل فريق “Drilmax” في الموعد المحدد. نقوم أولاً بتأمين الموقع:</p>\n<ul>\n<li>في المواقع المتشطبة: نستخدم أغطية خاصة ونظام “تجميع المياه” (Slurry Ring) المتصل بماكينة شفط (Wet Vac) لضمان عدم سقوط نقطة ماء واحدة على الأرض.</li>\n<li>في المواقع الإنشائية: نتأكد من مصدر الكهرباء (220 فولت) ومصدر المياه، ونؤمن منطقة العمل.</li>\n</ul>\n<p>الخطوة 4: التثبيت والتخريم الدقيق (جوهر عملية “تخريم صبات”)</p>\n<p>هنا يظهر الفارق.</p>\n<ol start=\"1\">\n<li>التثبيت (Anchoring): نقوم بـ “تثبيت” قاعدة الماكينة بـ “مسمار تثبيت” (Anchor Bolt) في السقف لضمان استقامة الماكينة 100% (رأسيًا أو أفقيًا) وعدم اهتزازها.</li>\n<li>التخريم (Drilling): يبدأ الفني عملية القطع الماسي الدوارة مع ضخ المياه باستمرار للتبريد ومنع الغبار.</li>\n<li>الاحترافية: يراقب الفني صوت الماكينة ومقاومتها، ويعدل السرعة عند الوصول لحديد التسليح لضمان قطعه بسلاسة دون “عض” البنطة.</li>\n</ol>\n<p>الخطوة 5: سحب “القلب” والتنظيف والتسليم</p>\n<p>بمجرد الانتهاء، يتم سحب “القلب الخرساني” (Core Sample) من الفتحة. ثم يقوم فريقنا بتنظيف مكان العمل بالكامل، وإزالة أي بقايا مياه أو خرسانة، وتسليمك الموقع نظيفًا مع فتحة مثالية جاهزة للاستخدام.</p>\n<h2>مخاطر الاعتماد على “صنايعي كور” غير محترف في “تخريم صبات”</h2>\n<p>قد يغريك السعر الأرخص من “فني” غير معروف، لكن التوفير البسيط في البداية قد يكلفك الآلاف في الإصلاحات لاحقًا. البحث عن خدمة تخريم صبات احترافية ليس رفاهية، بل هو ضرورة لحماية استثمارك.</p>\n<ol start=\"1\">\n<li>الشروخ الإنشائية الفورية: الاهتزازات العنيفة من “الدقاق” أو حتى من ماكينة “كور” غير مثبتة جيدًا، هي العدو الأول للخرسانة. ستظهر شروخ في السقف المقصوص وفي الكمرات المحيطة به.</li>\n<li>إتلاف حديد التسليح الرئيسي (Rebar Damage): الفني غير الخبير قد “يخبط” في حديد التسليح الرئيسي في السقف أو الكمرة، وإذا أصر على التكسير، قد يضعف السلامة الإنشائية للمبنى.</li>\n<li>الفتحات المنحرفة (Misaligned Holes): إذا لم يتم وزن الماكينة رأسيًا بشكل مثالي، ستكون الفتحة في الطابق العلوي “مرحّلة” عن الفتحة في الطابق السفلي. هذا يمثل كارثة في تمديدات الصرف الصحي (التي تعتمد على ميول دقيقة) أو في مسارات الكابلات.</li>\n<li>الفوضى وتكاليف التنظيف: العمالة غير المحترفة تترك الموقع غارقًا في مياه التبريد الممزوجة بالأسمنت (Slurry)، مما يتطلب تكاليف إضافية للتنظيف وإصلاح الأرضيات.</li>\n</ol>\n<p>“Drilmax” تحميك من كل هذا. نحن نضمن عملاً نظيفًا، دقيقًا، وآمنًا من المرة الأولى. إن استثمارك في خدمة تخريم صبات احترافية هو استثمار في سلامة مبناك.</p>\n<h2>أسعارنا: شفافية تامة وقيمة حقيقية مقابل المال</h2>\n<p>نحن نؤمن بالشفافية. بينما نقدم خدمة تخريم صبات بأعلى جودة، نحرص على أن تكون أسعارنا تنافسية وواضحة. لا توجد “تكاليف خفية”.</p>\n<p>كيف يتم تحديد سعر فتحة الكور؟</p>\n<p>يعتمد السعر بشكل أساسي على عدة عوامل:</p>\n<ol start=\"1\">\n<li>قطر الفتحة (Diameter): كلما زاد قطر الفتحة (البوصة)، زاد السعر لأنها تتطلب “بنطة كور” (Core Bit) أكبر حجمًا وأغلى ثمنًا، وماكينة أقوى.</li>\n<li>عمق التخريم (Depth): السعر القياسي يكون عادة لسمك خرسانة 20-25 سم (سمك الصبة). إذا كان السقف أسمك (مثل اللبشة أو الجدران الاستنادية)، يزداد السعر.</li>\n<li>نوع الخرسانة: الخرسانة المسلحة (التي تحتوي على حديد تسليح كثيف) تكون أصعب وأبطأ في التخريم.</li>\n<li>صعوبة الموقع: هل العمل في ارتفاع عالي ويتطلب سقالات؟ هل نحتاج لمعدات خاصة لتجميع المياه في شقة “متشطبة”؟</li>\n</ol>\n<p>للحصول على عرض سعر دقيق وفوري، يمكنك زيارة <a href=\"/prices/\">صفحة الأسعار</a> على موقعنا أو التواصل معنا مباشرة عبر الواتساب. نحن نضمن لك أفضل قيمة مقابل المال لخدمة تخريم صبات الأسقف.</p>\n<h2>شهادات عملاء “Drilmax”: لماذا يثق بنا كبار المقاولين؟</h2>\n<p>الكلمات وحدها لا تكفي. سمعتنا في سوق تخريم صبات الخرسانة مبنية على نتائج حقيقية.</p>\n<p>1. م/ أحمد (مدير مكتب فني – شركة مقاولات كبرى):</p>\n<p><span style=\"font-size: 16px\">“تعاملنا مع ‘Drilmax’ في مشروع مول ضخم بالتجمع. كنا بحاجة لمئات الفتحات لمسارات الكابلات والصرف الصحي في أسقف خرسانية (Post-Tension). الدقة كانت مذهلة، والالتزام بالجدول الزمني كان 100%. هم شركاؤنا المعتمدون لأي أعمال كور دريل.”</span></p>\n<p>2. أستاذ محمد (صاحب شقة – الشيخ زايد):</p>\n<p><span style=\"font-size: 16px\">“كنت متخوفًا جدًا من عمل فتحات لتكييف مركزي في سقف شقتي المتشطبة. خفت من “البهدلة” والشروخ. فريق ‘Drilmax’ كانوا محترفين لأقصى درجة. استخدموا أجهزة لشفط المياه أولاً بأول، والمكان كان نظيفًا تمامًا بعد مغادرتهم. خدمة 5 نجوم فعلاً.”</span></p>\n<p>3. شركة مقاولات (أعمال سباكة – العاصمة الإدارية):</p>\n<p><span style=\"font-size: 16px\">“نعتمد على ‘Drilmax’ في كل مشاريعنا. عندما نحتاج فتحات صرف 4 و 6 بوصة في أسقف خرسانية مسلحة بكثافة، هم الوحيدون الذين ينجزون المهمة بسرعة وبدون تكسير في حديد التسليح. هم الأفضل في </span>تخريم صبات<span style=\"font-size: 16px\"> الأسقف.”</span></p>\n<h2>الأسئلة الشائعة (FAQ) حول “تخريم صبات” الأسقف الخرسانية</h2>\n<p>س1: هل عملية الكور دريل تسبب أي شروخ أو أضرار للمبنى؟</p>\n<p>ج: إطلاقاً. هذه هي الميزة الأكبر. على عكس “الهيلتي”، الكور دريل يعمل بالقطع الماسي الدوار، وهو لا يسبب أي اهتزازات (Zero Vibration). إنه آمن 100% على المباني القائمة والجدران الحاملة والأسقف.</p>\n<p>س2: أنا أسكن في شقة “متشطبة”، هل الخدمة تسبب “بهدلة” مياه أو غبار؟</p>\n<p>ج: لا. نحن متخصصون في العمل النظيف. نستخدم أنظمة تجميع مياه متصلة بماكينات شفط تمنع تناثر المياه والغبار تمامًا. نضمن لك تسليم الموقع نظيفًا كما كان.</p>\n<p>س3: هل يمكنكم التخريم في خرسانة بها حديد تسليح كثيف؟</p>\n<p>ج: نعم. “بُنط الكور” الماسية مصممة لقطع حديد التسليح (Rebar) الموجود في مسارها بنفس كفاءة قطع الخرسانة.</p>\n<p>س4: ما هي أكبر فتحة يمكنكم عملها في “الصبات”؟ وما هو أقصى سُمك؟</p>\n<p>ج: لدينا معدات تمكننا من عمل فتحات بالأقطار التي تسمح بها المعدات وتصميم الموقع (تصل إلى 16 بوصة أو أكثر). كما يمكننا التخريم في أي سُمك، حتى لو كان “لبشة” أو سقف بسمك 40 أو 50 سم.</p>\n<p>س5: كيف يمكنني حجز خدمة “تخريم صبات”؟</p>\n<p>ج: الأمر بسيط. يمكنك زيارة صفحة الحجز على موقعنا، أو التواصل الفوري والمباشر معنا عبر الواتساب للحصول على عرض سعر فوري.</p>\n<h2>الخلاصة: “Drilmax” هي خيارك الآمن والدقيق لـ “تخريم صبات”</h2>\n<p>لا تساوم أبدًا على السلامة الإنشائية لمبناك مقابل توفير بسيط. الاعتماد على عمالة غير مدربة أو طرق تكسير بدائية هو مخاطرة قد تكلفك آلاف الجنيهات في الإصلاحات.</p>\n<p>“Drilmax” تقدم لك الحل الهندسي الأمثل: تخريم صبات وأسقف خرسانية بدقة، نظافة، ومع تقليل الاهتزازات.</p>\n<p>للحصول على استشارة مجانية وعرض سعر فوري لمشروعك، أو لحجز موعد، تواصل معنا الآن.</p>\n<p><a href=\"https://wa.me/201070046464\" target=\"_blank\" rel=\"noopener\"> انقر هنا للتواصل المباشر عبر WhatsApp: +201070046464 </a></p>\n<p>أو قم بزيارة موقعنا الرسمي لمعرفة المزيد: <a href=\"/\" target=\"_blank\" rel=\"noopener\">/</a></p>\n<figure id=\"attachment_1680\" aria-describedby=\"caption-attachment-1680\" style=\"width:100%;max-width:100%\"><img width=\"427\" height=\"320\" loading=\"lazy\" decoding=\"async\" src=\"/images/مهم-1.webp\" alt=\"عمل فتحات في الخرسانة\"><figcaption id=\"caption-attachment-1680\">تخريم صبات</figcaption></figure>\n</div>\n";
-const relatedPosts = [{"title":"أسعار ماكينة كور تخريم الخرسانة هل الشراء أفضل أم الاعتماد على مقاول؟","url":"/أسعار-ماكينة-كور-تخريم-الخرسانة/","image":"/images/أسعار-ماكينة-كور-تخريم-الخرسانة.webp"},{"title":"أسعار فتحات الكور في الخرسانة | دريل ماكس","url":"/اسعار-فتحات-الكور/","image":"/images/اسعار-فتحات-الكور.webp"},{"title":"صنايعي ومقاول فتحات كور دريل في مصر","url":"/core-drilling-صنايعي-كور/","image":"/images/gas-hole.webp"}];
+const faq = [
+  {
+    q: 'هل تخريم صبات الأسقف بالكور يسبب شروخاً أو يضعف سلامة السقف؟',
+    a: 'لا، على عكس التكسير بالهيلتي الذي يولّد صدمات وطرقاً ينتقل عبر حديد التسليح، يعمل الكور الماسي بالقطع الدوراني السلس بدون اهتزازات طرقية، شريطة الالتزام بموضع الفتحة البعيد عن الكمرات الرئيسية وأعصاب التحميل والاعتماد الهندسي للأقطار الكبيرة.',
+  },
+  {
+    q: 'هل يمكن تخريم سقف شقة مشطبة بدون بهدلة مياه أو غبار؟',
+    a: 'نعم، نستخدم في الشقق المشطبة حلقة تجميع المياه (Slurry Ring) المتصلة بماكينة شفط رطب (Wet Vac) مع تغطية محيط العمل، ما يمنع تطاير الغبار ويحافظ على الأرضيات والدهانات.',
+  },
+  {
+    q: 'هل تستطيع ماكينة الكور قطع حديد التسليح الكثيف داخل الصبة الخرسانية؟',
+    a: 'نعم، بنط الكور الماسية مخصصة لقص الخرسانة المسلحة وحديد التسليح الموجود في مسارها بدقة ملليمترية مع التبريد المائي المستمر؛ ومع ذلك نراعي دائماً تجنب الحديد الرئيسي الحرج للكمرات والأعمدة.',
+  },
+  {
+    q: 'ما هو أقصى قطر وأقصى سمك يمكن تخريمه في الصبات الخرسانية؟',
+    a: 'ننفذ فتحات دائرية في الصبات والأسقف تبدأ من 1 بوصة وحتى 16 بوصة فأكثر (أو فتحات مستطيلة عبر التخريم المتجاور أو المنشار الماسي)، ولأعماق تصل من سمك سقف قياسي 15–25 سم وحتى لبشات وأسقف بسمك 50–100 سم وأكثر باستخدام وصلات التطويل.',
+  },
+  {
+    q: 'هل يمكن التخريم في أسقف البوست تنشن (Post-Tension Slabs)؟',
+    a: 'التخريم في أسقف البوست تنشن (السابقة الإجهاد) شديد الحساسية ولا يجوز تنفيذه أبداً قبل إجراء مسح بالكاشف (Scanner / X-Ray) وتحديد مسارات الكابلات المشدودة واعتماد نقاط التخريم كتابياً من الاستشاري الإنشائي.',
+  },
+];
 ---
 
-<MainLayout {...seo}>
-  <article class="post-single">
-    <header class="post-hero">
-      <div class="container">
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-          <a href="/">الرئيسية</a> &raquo; <a href="/blog/">المدونة</a> &raquo; <span>درجة عالية من تخريم صبات وأسقف خرسانية 01070046464</span>
-        </nav>
-        <h1 class="entry-title">درجة عالية من تخريم صبات وأسقف خرسانية 01070046464</h1>
-        <div class="entry-meta-info">
-          <span>2025-11-06</span>
-          <span>⏱قراءة: 9 دقائق</span>
-          <span>فريق دريل ماكس</span>
-        </div>
-      </div>
-    </header>
+<GuideLayout
+  title="تخريم صبات وأسقف خرسانية بالكور بدون شروخ | 01070046464"
+  heading="تخريم صبات وأسقف خرسانية بالكور الماسي (دقة هندسية بدون اهتزاز)"
+  description="خدمة تخريم صبات وأسقف خرسانية مسلحة وتثقيب الخرسانة بالكور الماسي للصرف والسباكة والتكييف والكابلات وسحب عينات Core Test بدون شروخ أو غبار. 01070046464."
+  path="/تخريم-صبات/"
+  published="2025-11-06T10:00:00+02:00"
+  modifiedDate="2026-12-11T10:00:00+02:00"
+  modifiedLabel="11 ديسمبر 2026"
+  image="/images/صنايعي-كور-في-التجمع.webp"
+  eyebrow="دليل التنفيذ الهندسي · تخريم الأسقف والصبات"
+  phoneNumber="01070046464"
+  ctaHeading="تحتاج تخريم صبة سقف خرساني لسباكة أو تكييف أو كابلات بدون تكسير؟"
+  ctaBody="أرسل قطر الفتحات المطلوبة وسمك السقف وصورة الموقع عبر واتساب لتحصل على عرض سعر فوري وموعد تنفيذ دقيق."
+  ctaHref="/core-drilling-صنايعي-كور/"
+  ctaLabel="اطلب فريق الكور الآن (01070046464)"
+  toc={toc}
+  faq={faq}
+  faqHeading="أسئلة شائعة حول تخريم الصبات والأسقف الخرسانية"
+  related={[
+    { href: '/core-drilling-صنايعي-كور/', label: 'خدمة صنايعي ومقاول فتحات كور', desc: 'تنفيذ جميع فتحات الكور الماسي في الخرسانة المسلحة والطوب.' },
+    { href: '/اسعار-فتحات-الكور/', label: 'جدول أسعار فتحات الكور في مصر', desc: 'أسعار فتحات الصبات والأسقف من 1 إلى 8 بوصة.' },
+    { href: '/saw-cuttingقص-خرسانة/', label: 'قص الأسقف لعمل فتحات السلالم والمصاعد', desc: 'عندما تحتاج فتحة كبيرة في السقف بالمنشار الماسي بدلاً من الكور.' },
+  ]}
+>
+  <div class="guide-summary">
+    <p><strong>الأمان الإنشائي أولاً:</strong> عملية <strong>تخريم صبات</strong> وأسقف خرسانية مسلحة (سواء للسباكة والصرف أو صواني الكابلات أو التكييف المركزي أو سحب عينات الاختبار) تتطلب <strong>تثقيب خرسانة مسلحة</strong> بالكور الماسي المثبت بزاوية 90 درجة، لتفادي الاهتزازات التدميرية للهيلتي والحفاظ على استقامة المسار بين الأدوار دون شروخ.</p>
+  </div>
 
-    <div class="container post-container">
-      <div class="post-grid">
-        <div class="post-main-content">
-          
-          <div class="post-featured-media">
-            <img width="1200" height="630" src="/images/core-drill-hero.webp" alt="درجة عالية من تخريم صبات وأسقف خرسانية 01070046464" class="featured-img" loading="eager" />
-          </div>
+  <figure class="guide-figure">
+    <img src="/images/صنايعي-كور-في-التجمع.webp" alt="تخريم صبات وأسقف خرسانية بالكور الماسي بزاوية قائمة ودقة هندسية" width="1080" height="1106" loading="eager" />
+    <figcaption>تثبيت قاعدة ماكينة الكور عمودياً على الصبة الخرسانية يضمن تطابق الفتحات بين الطوابق دون أي انحراف.</figcaption>
+  </figure>
 
-          <div class="post-body-text" set:html={contentHtml} />
+  <h2 id="why-core">لماذا الكور الماسي هو الحل الوحيد الآمن لتخريم الصبات الخرسانية؟</h2>
+  <p>استخدام الهيلتي أو الدقاق في سقف خرساني مسلح يخلخل التماسك بين الخرسانة وأسياخ الحديد ويحدث شروخاً شعرية قد تتسرب منها المياه لاحقاً. في المقابل، يوفر <strong>الكور دريل الماسي</strong> 4 مزايا هندسية حاسمة:</p>
+  <div class="measurement-cards" aria-label="مميزات تخريم الصبات بالكور الماسي">
+    <div class="measurement-card"><strong>1. صفر اهتزازات طرقية</strong><p>القطع الدوراني بالبنطة الماسية يحمي السقف والكمرات والمحارة المجاورة من أي شروخ أو تطبيل.</p></div>
+    <div class="measurement-card"><strong>2. استقامة 90 درجة بين الأدوار</strong><p>تثبيت الماكينة وضبطها بالليزر يضمن مرور مواسير الصرف وصواني الكابلات رأسياً دون ترحيل.</p></div>
+    <div class="measurement-card"><strong>3. قطع الحديد والتشطيب النظيف</strong><p>فتحة ملساء بنفس القطر المطلوب بالملليمتر مع شفط مياه التبريد ومنع تطاير الغبار في الشقق المشطبة.</p></div>
+  </div>
 
-          <!-- CTA Box inside post -->
-          <div class="post-cta-box">
-            <h3>هل تحتاج إلى مساعدة أو استفسار فني؟</h3>
-            <p>فريق دريل ماكس جاهز لخدمتكم بأحدث ماكينات الكور والمنشار الماسي لقص وتخريم الخرسانة وتركيب الشفاطات بأعلى جودة وأفضل الأسعار في مصر.</p>
-            <div class="cta-buttons">
-              <a href="tel:+201070046464" class="btn btn-call">اتصل الآن: 01070046464</a>
-              <a href="https://wa.me/201070046464" class="btn btn-wa" target="_blank" rel="noopener">تواصل عبر الواتساب</a>
-            </div>
-          </div>
+  <h2 id="applications">أشهر تطبيقات تخريم الصبات والأسقف في مصر</h2>
+  <ul>
+    <li><strong>تخريم صبات للسباكة والصرف الصحي:</strong> فتحات 2 و3 و4 و6 بوصة في أسقف الحمامات والمطابخ والمنور لتمرير صواعد الصرف ومواسير التغذية بدقة تحافظ على الميول.</li>
+    <li><strong>مسارات الكابلات الكهربائية (Cable Trays):</strong> تخريم متجاور أو دائرى متطابق عبر عدة طوابق في المولات والمصانع والمباني الإدارية.</li>
+    <li><strong>فتحات التكييف المركزي والتهوية (HVAC) ومكافحة الحريق:</strong> فتحات 4 إلى 12 بوصة لدكتات التهوية ورشاشات الإطفاء (Sprinklers) في الجراجات والأبراج.</li>
+    <li><strong>سحب عينات اختبار الخرسانة (Core Test / Core Sampling):</strong> استخراج قلب خرساني أسطواني سليم تماماً من الأسقف والأعمدة والقواعد لتسليمه لمعامل اختبار مقاومة الضغط.</li>
+  </ul>
 
-          <!-- Related Posts Section (Topic Clusters) -->
-          <div class="related-posts-section">
-            <h3 class="related-heading">مقالات وخدمات ذات صلة</h3>
-            <div class="related-grid">
-              {relatedPosts.map((rel) => (
-                <a href={rel.url} class="related-card">
-                  <div class="related-img-wrap">
-                    <img width={imageSize(rel.image)?.width} height={imageSize(rel.image)?.height} src={rel.image} alt={rel.title} loading="lazy" />
-                  </div>
-                  <h4 class="related-title">{rel.title}</h4>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+  <h2 id="slab-types">ضوابط التخريم حسب نوع السقف الخرساني (جدول مرجعي)</h2>
+  <p>تختلف حساسية <strong>تخريم الصبات الخرسانية</strong> باختلاف النظام الإنشائي للسقف:</p>
+  <div class="guide-table-wrap">
+    <table>
+      <caption>ضوابط الأمان عند تخريم أنواع الأسقف الخرسانية المختلفة</caption>
+      <thead>
+        <tr>
+          <th scope="col">نوع السقف / الصبة</th>
+          <th scope="col">السمك الشائع</th>
+          <th scope="col">ضوابط الأمان قبل التخريم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">سقف كمرى عادي (Solid Slab)</th>
+          <td>12 – 18 سم</td>
+          <td>يُنفذ التخريم داخل البلاطة بعيداً عن الكمرات الساقطة وأماكن العزوم القصوى.</td>
+        </tr>
+        <tr>
+          <th scope="row">سقف مسطح (Flat Slab)</th>
+          <td>20 – 30 سم</td>
+          <td>الابتعاد عن نطاق الاختراق (Punching Zone) حول الأعمدة، ومراجعة الاستشاري للأقطار الكبيرة.</td>
+        </tr>
+        <tr>
+          <th scope="row">سقف هوردي (Hollow Block)</th>
+          <td>25 – 35 سم</td>
+          <td>التخريم داخل مناطق البلوكات المفرغة وتجنب قطع الأعصاب الخرسانية المسلحة (Ribs).</td>
+        </tr>
+        <tr>
+          <th scope="row">سقف بوست تنشن (Post-Tension)</th>
+          <td>20 – 35+ سم</td>
+          <td>إلزامية المسح بكاشف الكابلات (Scanner) واعتماد خطي من الاستشاري قبل لمس السقف.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        <aside class="post-sidebar">
-          <div class="widget">
-            <h3 class="widget-title">خدمات دريل ماكس</h3>
-            <ul class="service-links">
-              <li><a href="/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/">فتحات كور دريل</a></li>
-              <li><a href="/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/">قص خرسانة بالمنشار</a></li>
-              <li><a href="/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/">قص بالواير الماسي</a></li>
-              <li><a href="/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/">تزريع أشاير حديد</a></li>
-              <li><a href="/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/">فني شفاطات ومطابخ</a></li>
-              <li><a href="/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/">أعمال التكسير والهدم</a></li>
-              <li><a href="/prices/">قائمة الأسعار وعروضنا</a></li>
-            </ul>
-          </div>
+  <figure class="guide-figure">
+    <img src="/images/خدمات-الكور-دريل.webp" alt="سحب القلب الخرساني بعد تخريم صبة سقف مسلح بالكور دريل" width="1200" height="1003" loading="lazy" />
+    <figcaption>سحب القلب الخرساني بسطح أملس جاهز لتمرير المواسير أو تسليمه لمعمل اختبار الخرسانة.</figcaption>
+  </figure>
 
-          <div class="widget direct-contact">
-            <h3 class="widget-title">طلب استشارة مجانية</h3>
-            <p>تواصل مع مهندس مختص لمناقشة أبعاد الفتحات وتكاليف المشروع فوراً.</p>
-            <a href="tel:+201070046464" class="btn btn-primary" style="display:block; text-align:center; margin-top:15px;">01070046464</a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </article>
-</MainLayout>
+  <h2 id="steps">خطوات تنفيذ تخريم الصبات في دريل ماكس</h2>
+  <ol>
+    <li><strong>مراجعة الأقطار والسمك ونوع السقف:</strong> استلام المقاسات بالبوصة وصور المكان (أعلى وأسفل السقف) وتأمين منطقة السقوط أسفل الفتحة حتى لا يسقط القلب الخرساني على أحد.</li>
+    <li><strong>حماية الشقة المشطبة:</strong> فرد أغطية حماية وتركيب حلقة شفط المياه (Slurry Ring) المتصلة بالمكنسة الصناعية.</li>
+    <li><strong>التثبيت الرأسي والتخريم التدريجي:</strong> تثبيت قاعدة الكور بدقة وضبط سرعة الدوران مع التبريد المائي المستمر عند عبور أسياخ الحديد.</li>
+    <li><strong>استخراج القلب الخرساني والتسليم النظيف:</strong> إزالة القلب وتنظيف نقطة العمل بالكامل.</li>
+  </ol>
 
-<style>
-  .post-hero {
-    background-color: #111419;
-    background-image:
-      linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
-    color: #fff;
-    padding: 46px 0 38px;
-    border-bottom: 3px solid var(--primary, #c2410c);
-  }
-  .breadcrumb-trail {
-    font-size: 0.88rem;
-    color: #a1a8b3;
-    margin-bottom: 14px;
-  }
-  .breadcrumb-trail a {
-    color: #d6d3cb;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .breadcrumb-trail a:hover {
-    color: #fdba74;
-    border-color: #fdba74;
-  }
-  .entry-title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.38;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-  .entry-meta-info {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    color: #a1a8b3;
-    font-size: 0.9rem;
-  }
-  .post-container {
-    padding: 52px 20px 64px;
-  }
-  .post-grid {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 44px;
-    align-items: start;
-  }
-  .post-featured-media {
-    margin-bottom: 32px;
-    padding: 8px;
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .featured-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 2px;
-  }
-  .post-body-text {
-    font-size: 1.06rem;
-    line-height: 1.95;
-    color: #2b3038;
-  }
-  .post-body-text :global(h2) {
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin: 40px 0 16px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .post-body-text :global(h2:first-child) {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-  }
-  .post-body-text :global(h3) {
-    font-size: 1.22rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    margin: 26px 0 12px;
-  }
-  .post-body-text :global(p) {
-    margin-bottom: 18px;
-  }
-  .post-body-text :global(ul), .post-body-text :global(ol) {
-    margin: 14px 0 24px;
-    padding-inline-start: 24px;
-    list-style: disc;
-  }
-  .post-body-text :global(ol) {
-    list-style: decimal;
-  }
-  .post-body-text :global(li) {
-    margin-bottom: 9px;
-  }
-  .post-body-text :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--border-color, #dad7ce);
-    margin: 20px 0;
-  }
-  .post-body-text :global(a) {
-    color: #9a3412;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .post-body-text :global(.smart-internal-link) {
-    background: #f5f4f0;
-    padding: 1px 6px;
-    border-radius: 3px;
-    text-decoration: none;
-    color: #9a3412;
-    font-weight: 700;
-    border-bottom: 2px solid #c2410c;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .post-body-text :global(.smart-internal-link:hover) {
-    background: #eae8e1;
-    color: #14171c;
-  }
-  .post-body-text :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 24px 0;
-    border: 1px solid var(--border-color, #dad7ce);
-    font-variant-numeric: tabular-nums;
-  }
-  .post-body-text :global(th), .post-body-text :global(td) {
-    border: 1px solid var(--border-color, #dad7ce);
-    padding: 12px 14px;
-    text-align: right;
-  }
-  .post-body-text :global(th) {
-    background: var(--surface-muted, #eae8e1);
-    color: var(--dark, #14171c);
-    font-weight: 700;
-  }
-  .post-cta-box {
-    margin-top: 48px;
-    padding: 32px 28px;
-    background: #14171c;
-    color: #fff;
-    border-top: 3px solid var(--primary, #c2410c);
-    border-radius: 4px;
-    text-align: right;
-  }
-  .post-cta-box h3 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .post-cta-box p {
-    color: #d6d3cb;
-    margin-bottom: 22px;
-    line-height: 1.8;
-  }
-  .cta-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn-call {
-    background: var(--primary, #c2410c);
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-    font-variant-numeric: tabular-nums;
-  }
-  .btn-call:hover {
-    background: var(--primary-hover, #9a3412);
-  }
-  .btn-wa {
-    background: #15803d;
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-  }
-  .related-posts-section {
-    margin-top: 52px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-heading {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin-bottom: 22px;
-  }
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .related-card {
-    background: #fff;
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .related-card:hover {
-    border-color: var(--primary, #c2410c);
-    background: #faf9f6;
-  }
-  .related-img-wrap {
-    height: 145px;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .related-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    padding: 14px;
-    margin: 0;
-    line-height: 1.55;
-  }
-  .post-sidebar {
-    position: sticky;
-    top: 108px;
-  }
-  .post-sidebar .widget {
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .widget-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary, #c2410c);
-    color: var(--dark, #14171c);
-  }
-  .service-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .service-links li {
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-    padding-bottom: 10px;
-  }
-  .service-links li:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .service-links a {
-    color: var(--dark, #14171c);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.94rem;
-    transition: color 0.2s;
-  }
-  .service-links a:hover {
-    color: var(--primary, #c2410c);
-  }
-  @media (max-width: 900px) {
-    .post-grid {
-      grid-template-columns: 1fr;
-    }
-    .post-sidebar {
-      position: static;
-    }
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+  <h2 id="pricing">عوامل تسعير تخريم الصبات بالبوصة والسمك</h2>
+  <p>تبدأ أسعار فتحات الكور في الخرسانة المسلحة (سمك قياسي حتى 25 سم) من <strong>200 جنيه</strong> لقطر 1 بوصة، و<strong>300 جنيه</strong> لقطر 4–5 بوصة، وتزيد مع زيادة القطر (6–8 بوصة فأكثر) أو زيادة سمك الصبة (أكبر من 30 سم مثل اللبشة والأسقف الثقيلة)، مع <strong>خصومات مميزة لمشاريع المقاولات والكميات</strong>. راجع <a href="/اسعار-فتحات-الكور/">جدول أسعار فتحات الكور التفصيلي</a> أو تواصل معنا مباشرة على <strong>01070046464</strong>.</p>
+</GuideLayout>

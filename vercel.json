@@ -45,12 +45,12 @@
     },
     {
       "source": "/category/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
       "source": "/category/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d9%8a%d8%a9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
@@ -80,12 +80,12 @@
     },
     {
       "source": "/category/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
-      "destination": "/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
       "permanent": true
     },
     {
       "source": "/category/%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d8%ad%d8%a9/",
-      "destination": "/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
       "permanent": true
     },
     {
@@ -110,12 +110,12 @@
     },
     {
       "source": "/%D9%82%D8%B5%D9%87-%D9%88%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%87-2/",
-      "destination": "/%D9%82%D8%B5%D9%87-%D9%88%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%87/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
       "permanent": true
     },
     {
       "source": "/%d9%82%d8%b5%d9%87-%d9%88%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d9%87-2/",
-      "destination": "/%D9%82%D8%B5%D9%87-%D9%88%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%87/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
       "permanent": true
     },
     {
@@ -130,12 +130,12 @@
     },
     {
       "source": "/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
       "source": "/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d9%83%d9%88%d8%b1-%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
@@ -170,12 +170,12 @@
     },
     {
       "source": "/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9-%D8%A8%D8%A7%D9%84%D9%83%D9%88%D8%B1-%D8%AF/",
-      "destination": "/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
       "permanent": true
     },
     {
       "source": "/%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d8%ad%d8%a9-%d8%a8%d8%a7%d9%84%d9%83%d9%88%d8%b1-%d8%af/",
-      "destination": "/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
       "permanent": true
     },
     {
@@ -200,12 +200,12 @@
     },
     {
       "source": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%8A%D8%A9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
       "source": "/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d9%8a%d8%a9/",
-      "destination": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
       "permanent": true
     },
     {
@@ -336,6 +336,46 @@
     {
       "source": "/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d1%81/",
       "destination": "/%D9%82%D8%B5-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A8%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D8%B1/",
+      "permanent": true
+    },
+    {
+      "source": "/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
+      "permanent": true
+    },
+    {
+      "source": "/%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d8%ad%d8%a9/",
+      "destination": "/core-drilling-%D8%B5%D9%86%D8%A7%D9%8A%D8%B9%D9%8A-%D9%83%D9%88%D8%B1/",
+      "permanent": true
+    },
+    {
+      "source": "/%D9%82%D8%B5%D9%87-%D9%88%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D9%87/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "permanent": true
+    },
+    {
+      "source": "/%d9%82%d8%b5%d9%87-%d9%88%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d9%87/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "permanent": true
+    },
+    {
+      "source": "/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D9%83%D9%88%D8%B1-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
+      "permanent": true
+    },
+    {
+      "source": "/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d9%83%d9%88%d8%b1-%d8%aa%d8%ae%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/",
+      "destination": "/%D8%A8%D9%8A%D8%B9-%D9%88%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9-%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D8%A7%D8%AA%D8%B5%D9%84/",
+      "permanent": true
+    },
+    {
+      "source": "/saw-cutting%D9%82%D8%B5-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
+      "permanent": true
+    },
+    {
+      "source": "/saw-cutting%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/",
+      "destination": "/saw-cutting%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/",
       "permanent": true
     }
   ],

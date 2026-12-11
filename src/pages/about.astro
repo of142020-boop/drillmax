@@ -3,7 +3,9 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 const organizationSchema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@graph": [
+  {
+    "@type": "Organization",
   "name": "Drill Max | دريل ماكس",
   "alternateName": "دريل ماكس",
   "url": "https://drilmax.com",
@@ -38,12 +40,31 @@ const organizationSchema = JSON.stringify({
     "@type": "Country",
     "name": "Egypt"
   }
+  },
+  {
+    "@type": "AboutPage",
+    "@id": "https://drilmax.com/about/#webpage",
+    "url": "https://drilmax.com/about/",
+    "name": "من نحن | شركة دريل ماكس لقص وتخريم الخرسانة",
+    "dateModified": "2026-12-11",
+    "inLanguage": "ar-EG",
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".hero h1", ".hero p"] }
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drilmax.com/" },
+      { "@type": "ListItem", "position": 2, "name": "من نحن", "item": "https://drilmax.com/about/" }
+    ]
+  }
+  ]
 });
 ---
 
 <MainLayout 
   title="من نحن | شركة دريل ماكس لقص وتخريم الخرسانة" 
   description="نحن دريل ماكس، تأسست على يد فريق من المهندسين وأمهر الفنيين الذين يمتلكون خبرة طويلة في قطاع المقاولات والإنشاءات. أكثر من 10 سنوات خبرة و753+ مشروع منجز."
+  canonical="/about/"
   ogImage="/images/core-drill-hero.webp"
   schema={organizationSchema}
 >

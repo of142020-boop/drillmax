@@ -1,9 +1,10 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
+import MainLayout from "../layouts/MainLayout.astro";
 
 const seo = {
   title: "المدونة وأدلة قص وتخريم الخرسانة والشفاطات | دريل ماكس",
-  description: "تصفح أدلة دريل ماكس الهندسية والفنية: فتحات الكور، قص الخرسانة بالمنشار والليزر، تزريع الأشاير، أسعار ومقارنة وتركيب وصيانة شفاطات المطبخ والحمام في مصر.",
+  description:
+    "تصفح أدلة دريل ماكس الهندسية والفنية: فتحات الكور، قص الخرسانة بالمنشار والليزر، تزريع الأشاير، أسعار ومقارنة وتركيب وصيانة شفاطات المطبخ والحمام في مصر.",
   canonical: "/blog/",
   ogImage: "/images/core-drill-hero.webp",
   schema: JSON.stringify({
@@ -12,57 +13,215 @@ const seo = {
       {
         "@type": "Organization",
         "@id": "https://drilmax.com/#organization",
-        "name": "Drill Max دريل ماكس",
-        "sameAs": ["https://www.facebook.com/drillmaxeg"]
+        name: "Drill Max دريل ماكس",
+        sameAs: ["https://www.facebook.com/drillmaxeg"],
       },
       {
         "@type": "WebSite",
         "@id": "https://drilmax.com/#website",
-        "url": "https://drilmax.com",
-        "name": "Drill Max | دريل ماكس لخدمات قص وتخريم الخرسانة",
-        "alternateName": "دريل ماكس",
-        "publisher": { "@id": "https://drilmax.com/#organization" },
-        "inLanguage": "ar-EG"
+        url: "https://drilmax.com",
+        name: "Drill Max | دريل ماكس لخدمات قص وتخريم الخرسانة",
+        alternateName: "دريل ماكس",
+        publisher: { "@id": "https://drilmax.com/#organization" },
+        inLanguage: "ar-EG",
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://drilmax.com/blog/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drilmax.com/" },
-          { "@type": "ListItem", "position": 2, "name": "المدونة والأدلة الفنية", "item": "https://drilmax.com/blog/" }
-        ]
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "الرئيسية",
+            item: "https://drilmax.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "المدونة والأدلة الفنية",
+            item: "https://drilmax.com/blog/",
+          },
+        ],
       },
       {
         "@type": "CollectionPage",
         "@id": "https://drilmax.com/blog/#webpage",
-        "url": "https://drilmax.com/blog/",
-        "name": "المدونة والأدلة الهندسية — دريل ماكس",
-        "dateModified": "2026-11-30",
-        "isPartOf": { "@id": "https://drilmax.com/#website" },
-        "inLanguage": "ar-EG",
-        "breadcrumb": { "@id": "https://drilmax.com/blog/#breadcrumb" }
-      }
-    ]
-  })
+        url: "https://drilmax.com/blog/",
+        name: "المدونة والأدلة الهندسية — دريل ماكس",
+        dateModified: "2026-12-11",
+        isPartOf: { "@id": "https://drilmax.com/#website" },
+        inLanguage: "ar-EG",
+        breadcrumb: { "@id": "https://drilmax.com/blog/#breadcrumb" },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: [".blog-head h1", ".blog-head p"],
+        },
+      },
+    ],
+  }),
 };
 
 const cards = [
-  { href: "/مادة-تزريع-الحديد-كيمابوكسي-165/", img: "/images/تزريع-الاشاير.webp", w: 2080, h: 2048, cat: "تزريع الأشاير", title: "مادة تزريع الحديد: مقارنة كيمابوكسي 165 وسيكا وهيلتي والكود المصري", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/مقارنة-الشفاط-الهرمي-والمسطح/", img: "/images/الشفاط-الهرمي-والمسطح.webp", w: 2400, h: 1792, cat: "أدلة الشفاطات", title: "الفرق بين الشفاط الهرمي والمسطح 2026 وعيوب التشغيل بدون مدخنة", date: "2026-11-30", label: "30 نوفمبر 2026" },
-  { href: "/أسعار-شفاطات-المطبخ-افضل-انواع/", img: "/images/شغل-فني-شفاطات-محترف.webp", w: 1496, h: 1513, cat: "أدلة الشفاطات", title: "أسعار شفاطات المطبخ 2026 في مصر: توشيبا وفريش وتورنيدو والإيطالي", date: "2026-11-30", label: "30 نوفمبر 2026" },
-  { href: "/تركيب-شفاط-المطبخ/", img: "/images/شفاط-هود.webp", w: 1496, h: 1513, cat: "أدلة الشفاطات", title: "طريقة تركيب شفاط المطبخ خطوة بخطوة على الشباك وفريش وبالمدخنة", date: "2026-11-30", label: "30 نوفمبر 2026" },
-  { href: "/صيانة-اعطال-شفاط-المطبخ/", img: "/images/audit-834e15e0af.webp", w: 1440, h: 1075, cat: "أدلة الشفاطات", title: "تصليح وصيانة أعطال شفاط المطبخ المسطح وتوشيبا وفريش وزن الموتور", date: "2026-11-30", label: "30 نوفمبر 2026" },
-  { href: "/تأسيس-مدخنة-شفاط-المطبخ-بلت-ان/", img: "/images/exhaust-fan-hood.webp", w: 1496, h: 1513, cat: "أدلة الشفاطات", title: "تأسيس شفاط المطبخ: دليل تركيب مدخنة الشفاط والبلت إن", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/تركيب-شفاط-سقفي-جبس-بورد/", img: "/images/exhaust-fan-bathroom.webp", w: 736, h: 981, cat: "أدلة الشفاطات", title: "دليل تركيب الشفاط السقفي وشفاط الجبس بورد للحمام والمطبخ", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/شفاط-مركزي-وشفاطات-مطاعم/", img: "/images/exhaust-fan-foundation.webp", w: 1200, h: 1200, cat: "تهوية ومطاعم", title: "الشفاط المركزي للمطبخ وتركيب شفاطات وهود المطاعم في مصر", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/مقاس-شفاط-الحمام/", img: "/images/exhaust-fan-bathroom.webp", w: 736, h: 981, cat: "أدلة الشفاطات", title: "مقاس شفاط الحمام: اختيار القدرة وفتحة التركيب على الشباك والسقف", date: "2026-10-22", label: "22 أكتوبر 2026" },
-  { href: "/قص-جدران-بالليزر-وفتح-ابواب/", img: "/images/saw-cutting-1.webp", w: 900, h: 968, cat: "قص الخرسانة", title: "قص جدران بالليزر: دليل فتح الأبواب والشبابيك وقص الأسقف", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/فتحات-كور-التكييف-والسباكة/", img: "/images/core-drill-hero.webp", w: 1200, h: 630, cat: "التخريم بالكور", title: "دليل فتحات الكور لتأسيس التكييف المركزي والاسبليت والسباكة", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/عمل-فتحات-الغاز/", img: "/images/gas-hole.webp", w: 600, h: 800, cat: "التخريم بالكور", title: "عمل فتحات الغاز: دليل هواية الغاز ومدخنة سخان الغاز", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/سعر-تخريم-مدخنة-سخان-الغاز-بدرجة-عالية/", img: "/images/صنايعي-كور-في-6-اكتوبر.webp", w: 1080, h: 1270, cat: "التسعير", title: "سعر تخريم مدخنة سخان الغاز بالكور: الجدول والعوامل", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/اسعار-فتحات-الكور/", img: "/images/اسعار-فتحات-الكور.webp", w: 2752, h: 1536, cat: "التسعير", title: "دليل أسعار فتحات الكور في الخرسانة والطوب في مصر", date: "2025-11-26", label: "26 نوفمبر 2025" },
-  { href: "/تأجير-منشار-خرسانة-لجميع-أعمال-التقطي/", img: "/images/منشار.webp", w: 1200, h: 666, cat: "المعدات", title: "إيجار وتأجير منشار قص الخرسانة بالفني في مصر", date: "2026-11-23", label: "23 نوفمبر 2026" },
-  { href: "/تكسير-حوائط-وخرسانة-شقق/", img: "/images/demolition.webp", w: 1000, h: 712, cat: "الهدم والتجديد", title: "دليل تكسير حوائط الشقة والخرسانة وتشوين المخلفات بأمان", date: "2026-11-23", label: "23 نوفمبر 2026" },
+  {
+    href: "/مادة-تزريع-الحديد-كيمابوكسي-165/",
+    img: "/images/تزريع-الاشاير.webp",
+    w: 2080,
+    h: 2048,
+    cat: "تزريع الأشاير",
+    title: "مادة تزريع الحديد: مقارنة كيمابوكسي 165 وسيكا وهيلتي والكود المصري",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/مقارنة-الشفاط-الهرمي-والمسطح/",
+    img: "/images/الشفاط-الهرمي-والمسطح.webp",
+    w: 2400,
+    h: 1792,
+    cat: "أدلة الشفاطات",
+    title: "الفرق بين الشفاط الهرمي والمسطح 2026 وعيوب التشغيل بدون مدخنة",
+    date: "2026-11-30",
+    label: "30 نوفمبر 2026",
+  },
+  {
+    href: "/أسعار-شفاطات-المطبخ-افضل-انواع/",
+    img: "/images/شغل-فني-شفاطات-محترف.webp",
+    w: 1496,
+    h: 1513,
+    cat: "أدلة الشفاطات",
+    title: "أسعار شفاطات المطبخ 2026 في مصر: توشيبا وفريش وتورنيدو والإيطالي",
+    date: "2026-11-30",
+    label: "30 نوفمبر 2026",
+  },
+  {
+    href: "/تركيب-شفاط-المطبخ/",
+    img: "/images/شفاط-هود.webp",
+    w: 1496,
+    h: 1513,
+    cat: "أدلة الشفاطات",
+    title: "طريقة تركيب شفاط المطبخ خطوة بخطوة على الشباك وفريش وبالمدخنة",
+    date: "2026-11-30",
+    label: "30 نوفمبر 2026",
+  },
+  {
+    href: "/صيانة-اعطال-شفاط-المطبخ/",
+    img: "/images/audit-834e15e0af.webp",
+    w: 1440,
+    h: 1075,
+    cat: "أدلة الشفاطات",
+    title: "تصليح وصيانة أعطال شفاط المطبخ المسطح وتوشيبا وفريش وزن الموتور",
+    date: "2026-11-30",
+    label: "30 نوفمبر 2026",
+  },
+  {
+    href: "/تأسيس-مدخنة-شفاط-المطبخ-بلت-ان/",
+    img: "/images/exhaust-fan-hood.webp",
+    w: 1496,
+    h: 1513,
+    cat: "أدلة الشفاطات",
+    title: "تأسيس شفاط المطبخ: دليل تركيب مدخنة الشفاط والبلت إن",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/تركيب-شفاط-سقفي-جبس-بورد/",
+    img: "/images/exhaust-fan-bathroom.webp",
+    w: 736,
+    h: 981,
+    cat: "أدلة الشفاطات",
+    title: "دليل تركيب الشفاط السقفي وشفاط الجبس بورد للحمام والمطبخ",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/شفاط-مركزي-وشفاطات-مطاعم/",
+    img: "/images/exhaust-fan-foundation.webp",
+    w: 1200,
+    h: 1200,
+    cat: "تهوية ومطاعم",
+    title: "الشفاط المركزي للمطبخ وتركيب شفاطات وهود المطاعم في مصر",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/مقاس-شفاط-الحمام/",
+    img: "/images/exhaust-fan-bathroom.webp",
+    w: 736,
+    h: 981,
+    cat: "أدلة الشفاطات",
+    title: "مقاس شفاط الحمام: اختيار القدرة وفتحة التركيب على الشباك والسقف",
+    date: "2026-10-22",
+    label: "22 أكتوبر 2026",
+  },
+  {
+    href: "/قص-جدران-بالليزر-وفتح-ابواب/",
+    img: "/images/saw-cutting-1.webp",
+    w: 900,
+    h: 968,
+    cat: "قص الخرسانة",
+    title: "قص جدران بالليزر: دليل فتح الأبواب والشبابيك وقص الأسقف",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/فتحات-كور-التكييف-والسباكة/",
+    img: "/images/core-drill-hero.webp",
+    w: 1200,
+    h: 630,
+    cat: "التخريم بالكور",
+    title: "دليل فتحات الكور لتأسيس التكييف المركزي والاسبليت والسباكة",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/عمل-فتحات-الغاز/",
+    img: "/images/gas-hole.webp",
+    w: 600,
+    h: 800,
+    cat: "التخريم بالكور",
+    title: "عمل فتحات الغاز: دليل هواية الغاز ومدخنة سخان الغاز",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/سعر-تخريم-مدخنة-سخان-الغاز-بدرجة-عالية/",
+    img: "/images/صنايعي-كور-في-6-اكتوبر.webp",
+    w: 1080,
+    h: 1270,
+    cat: "التسعير",
+    title: "سعر تخريم مدخنة سخان الغاز بالكور: الجدول والعوامل",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/اسعار-فتحات-الكور/",
+    img: "/images/اسعار-فتحات-الكور.webp",
+    w: 2752,
+    h: 1536,
+    cat: "التسعير",
+    title: "دليل أسعار فتحات الكور في الخرسانة والطوب في مصر",
+    date: "2025-11-26",
+    label: "26 نوفمبر 2025",
+  },
+  {
+    href: "/تأجير-منشار-خرسانة-لجميع-أعمال-التقطي/",
+    img: "/images/منشار.webp",
+    w: 1200,
+    h: 666,
+    cat: "المعدات",
+    title: "إيجار وتأجير منشار قص الخرسانة بالفني في مصر",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
+  {
+    href: "/تكسير-حوائط-وخرسانة-شقق/",
+    img: "/images/demolition.webp",
+    w: 1000,
+    h: 712,
+    cat: "الهدم والتجديد",
+    title: "دليل تكسير حوائط الشقة والخرسانة وتشوين المخلفات بأمان",
+    date: "2026-11-23",
+    label: "23 نوفمبر 2026",
+  },
 ];
 ---
 
@@ -72,41 +231,97 @@ const cards = [
       <header class="blog-head">
         <p class="blog-eyebrow">المعرفة الهندسية · دريل ماكس</p>
         <h1>المدونة والأدلة الفنية لقص وتخريم الخرسانة والشفاطات</h1>
-        <p>أدلة عملية محدثة للمقاسات، المواصفات الهندسية، وعوامل التسعير قبل التنفيذ في مصر.</p>
+        <p>
+          أدلة عملية محدثة للمقاسات، المواصفات الهندسية، وعوامل التسعير قبل
+          التنفيذ في مصر.
+        </p>
       </header>
 
       <section class="article-directory" aria-label="فهرس الأدلة حسب القسم">
         <h2>تصفح حسب الموضوع</h2>
         <h3>خدمات الكور وقص الخرسانة وتزريع الأشاير</h3>
         <ul>
-          <li><a href="/core-drilling-صنايعي-كور/">صنايعي ومقاول فتحات كور دريل في مصر</a></li>
-          <li><a href="/saw-cuttingقص-خرسانة/">قص الخرسانة بالمنشار الماسي والليزر</a></li>
-          <li><a href="/تزريع-الاشاير/">تزريع الأشاير وتدعيم الخرسانة بالكود المصري</a></li>
-          <li><a href="/قص-الخرسانة-بالواير/">قص الخرسانة بالواير الماسي للقواعد والكتل</a></li>
-          <li><a href="/تخريم-صبات/">دليل تخريم صبات وأسقف خرسانية بالكور</a></li>
-          <li><a href="/تخريم-الخرسانة-المسلحة/">تخريم الخرسانة المسلحة بأحدث ماكينات الكور</a></li>
-          <li><a href="/تخريم-خرسانة-مدينة-نصر/">تخريم خرسانة مدينة نصر والحي العاشر</a></li>
-          <li><a href="/فتحات-كور-الحي-العاشر/">خدمات فتحات كور الحي العاشر</a></li>
+          <li>
+            <a href="/core-drilling-صنايعي-كور/">
+              صنايعي ومقاول فتحات كور دريل في مصر
+            </a>
+          </li>
+          <li>
+            <a href="/saw-cuttingقص-خرسانة/">
+              قص الخرسانة بالمنشار الماسي والليزر
+            </a>
+          </li>
+          <li>
+            <a href="/تزريع-الاشاير/">
+              تزريع الأشاير وتدعيم الخرسانة بالكود المصري
+            </a>
+          </li>
+          <li>
+            <a href="/قص-الخرسانة-بالواير/">
+              قص الخرسانة بالواير الماسي للقواعد والكتل
+            </a>
+          </li>
+          <li>
+            <a href="/تخريم-صبات/">دليل تخريم صبات وأسقف خرسانية بالكور</a>
+          </li>
+          <li>
+            <a href="/تخريم-خرسانة-مدينة-نصر/">
+              تخريم خرسانة مدينة نصر والحي العاشر
+            </a>
+          </li>
+          <li>
+            <a href="/فتحات-كور-الحي-العاشر/">خدمات فتحات كور الحي العاشر</a>
+          </li>
         </ul>
 
         <h3>التكلفة والمعدات</h3>
         <ul>
-          <li><a href="/prices/">جدول أسعار قص وتخريم الخرسانة في مصر</a></li>
-          <li><a href="/اسعار-فتحات-الكور/">دليل أسعار فتحات الكور في الخرسانة</a></li>
-          <li><a href="/أسعار-ماكينة-كور-تخريم-الخرسانة/">أسعار ماكينة كور تخريم الخرسانة: الشراء أم المقاول؟</a></li>
-          <li><a href="/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/">بيع وتأجير ماكينة تخريم الخرسانة</a></li>
-          <li><a href="/تأجير-منشار-خرسانة-لجميع-أعمال-التقطي/">تأجير منشار قص خرسانة بالفني</a></li>
-          <li><a href="/قصه-وتخريم-الخرسانه/">قص وتخريم الخرسانة للمقاولات</a></li>
+          <li>
+            <a href="/prices/">جدول أسعار قص وتخريم الخرسانة في مصر</a>
+          </li>
+          <li>
+            <a href="/اسعار-فتحات-الكور/">دليل أسعار فتحات الكور في الخرسانة</a>
+          </li>
+          <li>
+            <a href="/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/">
+              أسعار وبيع وتأجير ماكينة كور تخريم الخرسانة
+            </a>
+          </li>
+          <li>
+            <a href="/تأجير-منشار-خرسانة-لجميع-أعمال-التقطي/">
+              تأجير منشار قص خرسانة بالفني
+            </a>
+          </li>
         </ul>
 
         <h3>أدلة الشفاطات والتهوية (01024596959)</h3>
         <ul>
-          <li><a href="/فني-شفاطات/">حجز فني شفاطات مطبخ وحمام وتأسيس مداخن</a></li>
-          <li><a href="/مقارنة-الشفاط-الهرمي-والمسطح/">الفرق بين الشفاط الهرمي والمسطح وعيوب بدون مدخنة</a></li>
-          <li><a href="/أسعار-شفاطات-المطبخ-افضل-انواع/">أسعار شفاطات المطبخ 2026: توشيبا وفريش وتورنيدو</a></li>
-          <li><a href="/تركيب-شفاط-المطبخ/">طريقة تركيب شفاط المطبخ على الشباك وفريش وبالمدخنة</a></li>
-          <li><a href="/صيانة-اعطال-شفاط-المطبخ/">تصليح وصيانة أعطال شفاط المطبخ المسطح وتوشيبا وفريش</a></li>
-          <li><a href="/مقاس-شفاط-الحمام/">مقاس وتركيب شفاط الحمام</a></li>
+          <li>
+            <a href="/فني-شفاطات/">حجز فني شفاطات مطبخ وحمام وتأسيس مداخن</a>
+          </li>
+          <li>
+            <a href="/مقارنة-الشفاط-الهرمي-والمسطح/">
+              الفرق بين الشفاط الهرمي والمسطح وعيوب بدون مدخنة
+            </a>
+          </li>
+          <li>
+            <a href="/أسعار-شفاطات-المطبخ-افضل-انواع/">
+              أسعار شفاطات المطبخ 2026: توشيبا وفريش وتورنيدو
+            </a>
+          </li>
+          <li>
+            <a href="/تركيب-شفاط-المطبخ/">
+              طريقة تركيب شفاط المطبخ على الشباك وفريش وبالمدخنة
+            </a>
+          </li>
+          <li>
+            <a href="/صيانة-اعطال-شفاط-المطبخ/">
+              تصليح وصيانة أعطال شفاط المطبخ المسطح وتوشيبا وفريش
+            </a>
+          </li>
+          <li>
+            <a href="/مقاس-شفاط-الحمام/">مقاس وتركيب شفاط الحمام</a>
+          </li>
         </ul>
       </section>
 
@@ -115,14 +330,27 @@ const cards = [
           <article class="guide-blog-card">
             <div class="post-thumb">
               <a href={c.href}>
-                <img src={c.img} alt={c.title} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                <img
+                  src={c.img}
+                  alt={c.title}
+                  width={c.w}
+                  height={c.h}
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
             </div>
             <div class="post-content">
               <span class="cat-links">{c.cat}</span>
-              <h2 class="entry-title"><a href={c.href}>{c.title}</a></h2>
-              <div class="entry-meta"><time datetime={c.date}>{c.label}</time></div>
-              <p class="read-more"><a href={c.href}>اقرأ الدليل الكامل ←</a></p>
+              <h2 class="entry-title">
+                <a href={c.href}>{c.title}</a>
+              </h2>
+              <div class="entry-meta">
+                <time datetime={c.date}>{c.label}</time>
+              </div>
+              <p class="read-more">
+                <a href={c.href}>اقرأ الدليل الكامل ←</a>
+              </p>
             </div>
           </article>
         ))}
@@ -132,27 +360,142 @@ const cards = [
 </MainLayout>
 
 <style>
-  .py-section { padding: 48px 0 72px; }
-  .blog-shell { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  .blog-head { border-bottom: 1px solid #dad7ce; padding-bottom: 24px; margin-bottom: 32px; }
-  .blog-eyebrow { color: #c2410c; font-weight: 700; font-size: .88rem; margin-bottom: 8px; }
-  .blog-head h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); color: #14171c; font-weight: 800; margin-bottom: 10px; }
-  .blog-head p { color: #4b5058; font-size: 1.05rem; margin: 0; }
-  .article-directory { margin: 0 0 40px; padding: 26px; border: 1px solid #dad7ce; border-inline-start: 4px solid #c2410c; border-radius: 4px; background: #f5f4f0; }
-  .article-directory h2 { font-size: 1.35rem; color: #14171c; margin-bottom: 6px; font-weight: 800; }
-  .article-directory h3 { margin: 22px 0 12px; font-size: 1.05rem; color: #14171c; font-weight: 700; }
-  .article-directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
-  .article-directory a { display: block; padding: 12px 14px; border: 1px solid #dad7ce; border-radius: 4px; background: #fff; color: #14171c; line-height: 1.6; text-decoration: none; font-weight: 600; font-size: .93rem; }
-  .article-directory a:hover { border-color: #c2410c; color: #c2410c; }
-  .ast-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
-  .guide-blog-card { min-width: 0; overflow: hidden; border: 1px solid #dad7ce; border-radius: 4px; background: #fff; display: flex; flex-direction: column; }
-  .post-thumb img { display: block; width: 100%; height: 210px; object-fit: cover; border-bottom: 1px solid #dad7ce; }
-  .post-content { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
-  .cat-links { display: block; font-size: .82rem; font-weight: 700; color: #c2410c; }
-  .entry-title { font-size: 1.12rem; line-height: 1.55; margin: 0; font-weight: 800; }
-  .entry-title a { color: #14171c; text-decoration: none; }
-  .entry-title a:hover { color: #c2410c; }
-  .entry-meta { font-size: .84rem; color: #5b616a; }
-  .read-more { margin-top: auto; padding-top: 8px; }
-  .read-more a { display: inline-flex; align-items: center; color: #9a3412; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; font-size: .94rem; }
+  .py-section {
+    padding: 48px 0 72px;
+  }
+  .blog-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .blog-head {
+    border-bottom: 1px solid #dad7ce;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .blog-eyebrow {
+    color: #c2410c;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+  }
+  .blog-head h1 {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    color: #14171c;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .blog-head p {
+    color: #4b5058;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .article-directory {
+    margin: 0 0 40px;
+    padding: 26px;
+    border: 1px solid #dad7ce;
+    border-inline-start: 4px solid #c2410c;
+    border-radius: 4px;
+    background: #f5f4f0;
+  }
+  .article-directory h2 {
+    font-size: 1.35rem;
+    color: #14171c;
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+  .article-directory h3 {
+    margin: 22px 0 12px;
+    font-size: 1.05rem;
+    color: #14171c;
+    font-weight: 700;
+  }
+  .article-directory ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .article-directory a {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid #dad7ce;
+    border-radius: 4px;
+    background: #fff;
+    color: #14171c;
+    line-height: 1.6;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+  .article-directory a:hover {
+    border-color: #c2410c;
+    color: #c2410c;
+  }
+  .ast-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+  }
+  .guide-blog-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dad7ce;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-thumb img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-bottom: 1px solid #dad7ce;
+  }
+  .post-content {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+  }
+  .cat-links {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #c2410c;
+  }
+  .entry-title {
+    font-size: 1.12rem;
+    line-height: 1.55;
+    margin: 0;
+    font-weight: 800;
+  }
+  .entry-title a {
+    color: #14171c;
+    text-decoration: none;
+  }
+  .entry-title a:hover {
+    color: #c2410c;
+  }
+  .entry-meta {
+    font-size: 0.84rem;
+    color: #5b616a;
+  }
+  .read-more {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .read-more a {
+    display: inline-flex;
+    align-items: center;
+    color: #9a3412;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.94rem;
+  }
 </style>

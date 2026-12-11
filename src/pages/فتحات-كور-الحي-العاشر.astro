@@ -1,439 +1,134 @@
 ---
-import { imageSize } from '../lib/image-size';
-import MainLayout from '../layouts/MainLayout.astro';
+import GuideLayout from '../layouts/GuideLayout.astro';
 
-const seo = {
-  title: "خدمات فتحات كور الحي العاشر | وصول سريع 01070046464 | دريل ماكس",
-  description: "خدمة فتحات كور في الحي العاشر بمدينة نصر للغاز والتكييف والشفاطات. تواصل مع دريل ماكس لمراجعة احتياجات الموقع وتحديد تكلفة التنفيذ.",
-  canonical: "/فتحات-كور-الحي-العاشر/",
-  ogImage: "/images/audit-aad7bd4515.webp",
-  schema: JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://drilmax.com/فتحات-كور-الحي-العاشر/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://drilmax.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "المدونة",
-          "item": "https://drilmax.com/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "خدمات فتحات كور الحي العاشر | وصول سريع 01070046464",
-          "item": "https://drilmax.com/فتحات-كور-الحي-العاشر/"
-        }
-      ]
-    },
-    {
-      "@type": "BlogPosting",
-      "@id": "https://drilmax.com/فتحات-كور-الحي-العاشر/#article",
-      "isPartOf": {
-        "@id": "https://drilmax.com/#website"
-      },
-      "headline": "خدمات فتحات كور الحي العاشر | وصول سريع 01070046464",
-      "description": "خدمة فتحات كور في الحي العاشر بمدينة نصر للغاز والتكييف والشفاطات. تواصل مع دريل ماكس لمراجعة احتياجات الموقع وتحديد تكلفة التنفيذ.",
-      "image": "https://drilmax.com/images/audit-aad7bd4515.webp",
-      "datePublished": "2025-11-12T10:00:00+02:00",
-      "dateModified": "2026-04-14T12:00:00+02:00",
-      "inLanguage": "ar",
-      "mainEntityOfPage": "https://drilmax.com/فتحات-كور-الحي-العاشر/",
-      "author": {
-        "@type": "Organization",
-        "name": "Drill Max دريل ماكس",
-        "url": "https://drilmax.com"
-      },
-      "publisher": {
-        "@id": "https://drilmax.com/#organization"
-      }
-    }
-  ]
-})
-};
+const toc = [
+  { id: 'coverage', label: 'نطاق التغطية الفورية في الحي العاشر وشرق مدينة نصر' },
+  { id: 'services', label: 'خدمات فتحات الكور الأكثر طلباً في الحي العاشر' },
+  { id: 'prices', label: 'أسعار فتحات الكور الاسترشادية في الحي العاشر' },
+  { id: 'finished-apartments', label: 'العمل داخل الشقق المشطبة بالحي العاشر بدون بهدلة' },
+  { id: 'booking', label: 'البيانات المطلوبة لحجز صنايعي كور في نفس اليوم' },
+  { id: 'faq', label: 'أسئلة شائعة حول فتحات كور الحي العاشر' },
+];
 
-const contentHtml = "<p>تجهيز فتحة كور في الحي العاشر يبدأ بتحديد الغرض منها وموقعها، سواء لتمرير مواسير تكييف أو صرف أو مسار تهوية. أرسل صورة موضع الفتحة ورقم الدور والمقاس المطلوب قبل تحديد نطاق العمل؛ لا تكفي صورة الغرفة وحدها لتقدير ظروف التنفيذ.</p><h2>بيانات طلب فتحة كور في الحي العاشر</h2><ul><li>العنوان وأقرب علامة واضحة، وتعليمات دخول العقار ومواعيد العمل المسموحة.</li><li>عدد الفتحات وأقطارها المطلوبة من الجهة التي ستستلم المواسير أو الجهاز.</li><li>نوع العنصر إن كان معروفًا: حائط مباني أم خرسانة أم بلاطة، وسمكه التقريبي.</li><li>صور جانبي موضع الفتحة وإمكانية الوصول إلى جهة خروج البنطة.</li></ul><h2>العمل داخل شقة مشطبة</h2><p>يُراجع الفني حماية الأثاث والأرضيات وجمع مياه التبريد ومساحة تثبيت المعدة. وجود السيراميك أو العزل أو صعوبة الوصول قد يغيّر التجهيز والتكلفة. يشمل الاتفاق توضيح أعمال الحماية والتنظيف والتشطيب المطلوبة، بدل افتراض دخولها تلقائيًا في سعر الفتحة.</p><h2>تحديد موضع الفتحة قبل التخريم</h2><p>يُراجع مرور الكهرباء والمياه والخدمات المخفية. أما الفتحات في العناصر الإنشائية فتحتاج مراجعة المهندس المسؤول واعتماد موضعها قبل التنفيذ. لا يتم اختيار مسار يقطع التسليح لمجرد أنه أقصر طريق للمواسير.</p><h2>ما الذي يحدد سعر فتحة الكور؟</h2><p>القطر والسمك وعدد الفتحات وحالة الوصول ونوع السطح وتجهيز المياه والكهرباء عناصر تدخل في التسعير. راجع <a href=\"/اسعار-فتحات-الكور/\">عوامل أسعار فتحات الكور</a> ثم أرسل تفاصيل الموقع لعرض نطاق واضح.</p><h2>هل تحتاج خدمة في نطاق مدينة نصر الأوسع؟</h2><p>تجد في <a href=\"/تخريم-خرسانة-مدينة-نصر/\">دليل تخريم خرسانة مدينة نصر</a> وصفًا للنطاق العام. ولتفاصيل المعدات والاستخدامات راجع <a href=\"/core-drilling-صنايعي-كور/\">خدمة الكور دريل</a>. <a href=\"/contact/\">تواصل لتوضيح المقاسات وظروف المعاينة</a> دون التزام بسعر قبل مراجعة البيانات.</p>";
-const relatedPosts = [{"title":"أسعار ماكينة كور تخريم الخرسانة هل الشراء أفضل أم الاعتماد على مقاول؟","url":"/أسعار-ماكينة-كور-تخريم-الخرسانة/","image":"/images/أسعار-ماكينة-كور-تخريم-الخرسانة.webp"},{"title":"أسعار فتحات الكور في الخرسانة | دريل ماكس","url":"/اسعار-فتحات-الكور/","image":"/images/اسعار-فتحات-الكور.webp"},{"title":"صنايعي ومقاول فتحات كور دريل في مصر","url":"/core-drilling-صنايعي-كور/","image":"/images/gas-hole.webp"}];
+const faq = [
+  {
+    q: 'كم يستغرق وصول صنايعي الكور إلى الحي العاشر بمدينة نصر؟',
+    a: 'بما أن المقر الرئيسي لفريق دريل ماكس يقع في الحي العاشر بمدينة نصر، تتوفر فرقنا للتنفيذ في نفس اليوم وغالباً خلال 1 إلى 3 ساعات من تأكيد الموعد حسب جدول الحجوزات اليومي.',
+  },
+  {
+    q: 'هل تنفذون فتحات كور في زهراء مدينة نصر والواحة والتجمع الخامس أيضاً؟',
+    a: 'نعم، تغطي فرقنا المتمركزة في الحي العاشر جميع المناطق المجاورة فوراً: زهراء مدينة نصر، الواحة، صقر قريش، الحي السابع والثامن والتاسع، محور شينزو آبي، التجمع الخامس، والعاشر من رمضان.',
+  },
+  {
+    q: 'هل يمكن عمل فتحة تكييف أو سخان غاز في شقة مشطبة بدون كسر السيراميك؟',
+    a: 'نعم، نستخدم ماكينات كور ماسية ببدء قطع بطيء على السيراميك والبورسلين مع نظام تجميع وشفط مياه التبريد، مما يمنع كسر البلاط أو اتساخ الدهانات.',
+  },
+  {
+    q: 'كم سعر فتحة الكور في الحي العاشر بمدينة نصر؟',
+    a: 'تبدأ أسعار فتحات الكور من 100–200 جنيه للفتحة 1 بوصة، ومن 250–300 جنيه لفتحة التكييف أو مدخنة سخان الغاز (3–5 بوصة) لسمك حائط قياسي، مع خصم فوري عند تنفيذ أكثر من فتحة في نفس الشقة.',
+  },
+];
 ---
 
-<MainLayout {...seo}>
-  <article class="post-single">
-    <header class="post-hero">
-      <div class="container">
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-          <a href="/">الرئيسية</a> &raquo; <a href="/blog/">المدونة</a> &raquo; <span>خدمات فتحات كور الحي العاشر | وصول سريع 01070046464</span>
-        </nav>
-        <h1 class="entry-title">خدمات فتحات كور الحي العاشر | وصول سريع 01070046464</h1>
-        <div class="entry-meta-info">
-          <span>2025-11-12</span>
-          <span>⏱قراءة: 9 دقائق</span>
-          <span>فريق دريل ماكس</span>
-        </div>
-      </div>
-    </header>
+<GuideLayout
+  title="فتحات كور الحي العاشر ومدينة نصر (وصول سريع) | 01070046464"
+  heading="فتحات كور الحي العاشر بمدينة نصر (وصول سريع في نفس اليوم)"
+  description="أسرع صنايعي ومقاول فتحات كور في الحي العاشر وزهراء مدينة نصر للتكييف والغاز والسباكة والشفاطات بدون تكسير أو غبار وبأسعار شفافة. اتصل 01070046464."
+  path="/فتحات-كور-الحي-العاشر/"
+  published="2025-11-12T10:00:00+02:00"
+  modifiedDate="2026-12-11T10:00:00+02:00"
+  modifiedLabel="11 ديسمبر 2026"
+  image="/images/فتحات-كور-الحي-العاشر-scaled.webp"
+  eyebrow="خدمة محلية فورية · الحي العاشر — مدينة نصر"
+  phoneNumber="01070046464"
+  ctaHeading="تحتاج صنايعي كور في الحي العاشر أو زهراء مدينة نصر اليوم؟"
+  ctaBody="أرسل صور موضع الفتحة والمقاس المطلوب على واتساب (01070046464) للوصول السريع في نفس اليوم بأقل تكلفة انتقال."
+  ctaHref="/تخريم-خرسانة-مدينة-نصر/"
+  ctaLabel="احجز فني الحي العاشر (01070046464)"
+  toc={toc}
+  faq={faq}
+  faqHeading="أسئلة شائعة حول خدمة فتحات كور الحي العاشر"
+  related={[
+    { href: '/تخريم-خرسانة-مدينة-نصر/', label: 'دليل تخريم وقص خرسانة مدينة نصر بالكامل', desc: 'تغطية شاملة لجميع أحياء مدينة نصر ومصر الجديدة.' },
+    { href: '/اسعار-فتحات-الكور/', label: 'جدول أسعار فتحات الكور بالبوصة', desc: 'الأسعار الاسترشادية من 1 إلى 8 بوصة في الطوب والخرسانة.' },
+    { href: '/core-drilling-صنايعي-كور/', label: 'خدمة صنايعي ومقاول فتحات كور دريل', desc: 'تفاصيل المعدات والأقطار وأعمال المقاولات.' },
+    { href: '/new-cairo-tagamoa-concrete-cutting-core/', label: 'تخريم وقص خرسانة التجمع الخامس والقاهرة الجديدة', desc: 'تغطية مجاورة فورية للتجمع والرحاب ومدينتي.' },
+  ]}
+>
+  <div class="guide-summary">
+    <p><strong>الأقرب إليك في مدينة نصر:</strong> لأن المقر التشغيلي لفريق <strong>دريل ماكس</strong> يقع مباشرة في <strong>الحي العاشر بمدينة نصر</strong>، نوفر لك أسرع استجابة لتنفيذ <strong>فتحات كور</strong> التكييف ومداخن الغاز والسباكة والشفاطات بدون تكسير أو تكلفة انتقال مرتفعة، مع تغطية فورية لزهراء مدينة نصر والواحة والتجمع الخامس.</p>
+  </div>
 
-    <div class="container post-container">
-      <div class="post-grid">
-        <div class="post-main-content">
-          
-          <div class="post-featured-media">
-            <img width="2560" height="1429" src="/images/audit-aad7bd4515.webp" alt="خدمات فتحات كور الحي العاشر | وصول سريع 01070046464" class="featured-img" loading="eager" />
-          </div>
+  <figure class="guide-figure">
+    <img src="/images/فتحات-كور-الحي-العاشر-scaled.webp" alt="تنفيذ فتحات كور في الحي العاشر بمدينة نصر بدون تكسير أو غبار" width="2560" height="1429" loading="eager" />
+    <figcaption>تجهيز وتنفيذ فتحات الكور الماسي في شقق وعقارات الحي العاشر بمدينة نصر بأعلى دقة ونظافة.</figcaption>
+  </figure>
 
-          <div class="post-body-text" set:html={contentHtml} />
+  <h2 id="coverage">نطاق التغطية الفورية حول الحي العاشر بمدينة نصر</h2>
+  <p>تنطلق فرق <strong>صنايعي كور دريل</strong> يومياً من الحي العاشر لتغطية:</p>
+  <ul>
+    <li><strong>الحي العاشر بالكامل:</strong> شارع أحمد الزمر، سوق السيارات القديم، عمارات صقر قريش، ومساكن الضباط.</li>
+    <li><strong>شرق مدينة نصر:</strong> زهراء مدينة نصر، حي الواحة، التبة، عزبة الهجانة (مدينة الأمل)، وامتداد محور شينزو آبي.</li>
+    <li><strong>المناطق المتاخمة:</strong> الحي الثامن والتاسع والسابع، محور المشير طنطاوي، <a href="/new-cairo-tagamoa-concrete-cutting-core/">التجمع الخامس والقاهرة الجديدة</a>، كما تتوفر فرقنا لمشاريع <strong>العاشر من رمضان</strong>.</li>
+  </ul>
 
-          <!-- CTA Box inside post -->
-          <div class="post-cta-box">
-            <h3>هل تحتاج إلى مساعدة أو استفسار فني؟</h3>
-            <p>فريق دريل ماكس جاهز لخدمتكم بأحدث ماكينات الكور والمنشار الماسي لقص وتخريم الخرسانة وتركيب الشفاطات بأعلى جودة وأفضل الأسعار في مصر.</p>
-            <div class="cta-buttons">
-              <a href="tel:+201070046464" class="btn btn-call">اتصل الآن: 01070046464</a>
-              <a href="https://wa.me/201070046464" class="btn btn-wa" target="_blank" rel="noopener">تواصل عبر الواتساب</a>
-            </div>
-          </div>
+  <h2 id="services">خدمات فتحات الكور الأكثر طلباً في الحي العاشر</h2>
+  <div class="measurement-cards" aria-label="أكثر فتحات الكور طلباً">
+    <div class="measurement-card"><strong>فتحات التكييف (2–3 بوصة)</strong><p>تخريم مائل ومنضبط لمواسير الفريون وصرف التكييف في الواجهات والكمرات دون كسر المحارة.</p></div>
+    <div class="measurement-card"><strong>مدخنة وهواية الغاز (4–5 بوصة)</strong><p>فتحات دائرية مطابقة لمعاينات شركة الغاز بدون تكسير سيراميك المطبخ أو الحمام.</p></div>
+    <div class="measurement-card"><strong>فتحات السباكة والشفاطات (4–8 بوصة)</strong><p>تخريم أسقف وحوائط للصرف الصحي ومداخن الشفاطات في الشقق والمحلات التجارية.</p></div>
+  </div>
 
-          <!-- Related Posts Section (Topic Clusters) -->
-          <div class="related-posts-section">
-            <h3 class="related-heading">مقالات وخدمات ذات صلة</h3>
-            <div class="related-grid">
-              {relatedPosts.map((rel) => (
-                <a href={rel.url} class="related-card">
-                  <div class="related-img-wrap">
-                    <img width={imageSize(rel.image)?.width} height={imageSize(rel.image)?.height} src={rel.image} alt={rel.title} loading="lazy" />
-                  </div>
-                  <h4 class="related-title">{rel.title}</h4>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+  <h2 id="prices">جدول أسعار فتحات الكور الاسترشادية في الحي العاشر 2026</h2>
+  <div class="guide-table-wrap">
+    <table>
+      <caption>أسعار فتحات الكور بالبوصة (لسمك حائط قياسي حتى 25 سم)</caption>
+      <thead>
+        <tr>
+          <th scope="col">مقاس الفتحة (بوصة)</th>
+          <th scope="col">الاستخدام الشائع</th>
+          <th scope="col">حائط طوب</th>
+          <th scope="col">خرسانة مسلحة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1 – 2 بوصة</th>
+          <td>ماسورة غاز / كابلات / صرف تكييف</td>
+          <td>100 – 150 جنيه</td>
+          <td>200 – 250 جنيه</td>
+        </tr>
+        <tr>
+          <th scope="row">3 بوصة</th>
+          <td>مواسير تكييف سبليت كاملة</td>
+          <td>200 جنيه</td>
+          <td>250 جنيه</td>
+        </tr>
+        <tr>
+          <th scope="row">4 – 5 بوصة</th>
+          <td>مدخنة سخان غاز / هواية / صرف</td>
+          <td>250 – 300 جنيه</td>
+          <td>300 جنيه</td>
+        </tr>
+        <tr>
+          <th scope="row">6 – 8 بوصة</th>
+          <td>مدخنة شفاط مطبخ / دكت مركزي</td>
+          <td>350 – 450 جنيه</td>
+          <td>500 – 700 جنيه</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>لمراجعة كامل تفاصيل التسعير والخصومات للكميات راجع <a href="/اسعار-فتحات-الكور/">عوامل وأسعار فتحات الكور</a>.</p>
 
-        <aside class="post-sidebar">
-          <div class="widget">
-            <h3 class="widget-title">خدمات دريل ماكس</h3>
-            <ul class="service-links">
-              <li><a href="/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/">فتحات كور دريل</a></li>
-              <li><a href="/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/">قص خرسانة بالمنشار</a></li>
-              <li><a href="/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/">قص بالواير الماسي</a></li>
-              <li><a href="/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/">تزريع أشاير حديد</a></li>
-              <li><a href="/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/">فني شفاطات ومطابخ</a></li>
-              <li><a href="/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/">أعمال التكسير والهدم</a></li>
-              <li><a href="/prices/">قائمة الأسعار وعروضنا</a></li>
-            </ul>
-          </div>
+  <h2 id="finished-apartments">العمل داخل الشقق المشطبة في الحي العاشر بدون بهدلة</h2>
+  <p>يُراجع الفني قبل التشغيل مسارات الكهرباء والمياه خلف السيراميك، ويجهز أغطية حماية للأرضيات والمطبخ مع نظام تجميع وشفط لمياه التبريد أثناء التخريم. أما الفتحات التي تقع في عناصر إنشائية (كمر أو أعمدة) فيتم التحقق من موافقة المهندس المشرف قبل التنفيذ لضمان سلامة العقار.</p>
 
-          <div class="widget direct-contact">
-            <h3 class="widget-title">طلب استشارة مجانية</h3>
-            <p>تواصل مع مهندس مختص لمناقشة أبعاد الفتحات وتكاليف المشروع فوراً.</p>
-            <a href="tel:+201070046464" class="btn btn-primary" style="display:block; text-align:center; margin-top:15px;">01070046464</a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </article>
-</MainLayout>
-
-<style>
-  .post-hero {
-    background-color: #111419;
-    background-image:
-      linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
-    color: #fff;
-    padding: 46px 0 38px;
-    border-bottom: 3px solid var(--primary, #c2410c);
-  }
-  .breadcrumb-trail {
-    font-size: 0.88rem;
-    color: #a1a8b3;
-    margin-bottom: 14px;
-  }
-  .breadcrumb-trail a {
-    color: #d6d3cb;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .breadcrumb-trail a:hover {
-    color: #fdba74;
-    border-color: #fdba74;
-  }
-  .entry-title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.38;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-  .entry-meta-info {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    color: #a1a8b3;
-    font-size: 0.9rem;
-  }
-  .post-container {
-    padding: 52px 20px 64px;
-  }
-  .post-grid {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 44px;
-    align-items: start;
-  }
-  .post-featured-media {
-    margin-bottom: 32px;
-    padding: 8px;
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .featured-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 2px;
-  }
-  .post-body-text {
-    font-size: 1.06rem;
-    line-height: 1.95;
-    color: #2b3038;
-  }
-  .post-body-text :global(h2) {
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin: 40px 0 16px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .post-body-text :global(h2:first-child) {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-  }
-  .post-body-text :global(h3) {
-    font-size: 1.22rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    margin: 26px 0 12px;
-  }
-  .post-body-text :global(p) {
-    margin-bottom: 18px;
-  }
-  .post-body-text :global(ul), .post-body-text :global(ol) {
-    margin: 14px 0 24px;
-    padding-inline-start: 24px;
-    list-style: disc;
-  }
-  .post-body-text :global(ol) {
-    list-style: decimal;
-  }
-  .post-body-text :global(li) {
-    margin-bottom: 9px;
-  }
-  .post-body-text :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--border-color, #dad7ce);
-    margin: 20px 0;
-  }
-  .post-body-text :global(a) {
-    color: #9a3412;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .post-body-text :global(.smart-internal-link) {
-    background: #f5f4f0;
-    padding: 1px 6px;
-    border-radius: 3px;
-    text-decoration: none;
-    color: #9a3412;
-    font-weight: 700;
-    border-bottom: 2px solid #c2410c;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .post-body-text :global(.smart-internal-link:hover) {
-    background: #eae8e1;
-    color: #14171c;
-  }
-  .post-body-text :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 24px 0;
-    border: 1px solid var(--border-color, #dad7ce);
-    font-variant-numeric: tabular-nums;
-  }
-  .post-body-text :global(th), .post-body-text :global(td) {
-    border: 1px solid var(--border-color, #dad7ce);
-    padding: 12px 14px;
-    text-align: right;
-  }
-  .post-body-text :global(th) {
-    background: var(--surface-muted, #eae8e1);
-    color: var(--dark, #14171c);
-    font-weight: 700;
-  }
-  .post-cta-box {
-    margin-top: 48px;
-    padding: 32px 28px;
-    background: #14171c;
-    color: #fff;
-    border-top: 3px solid var(--primary, #c2410c);
-    border-radius: 4px;
-    text-align: right;
-  }
-  .post-cta-box h3 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .post-cta-box p {
-    color: #d6d3cb;
-    margin-bottom: 22px;
-    line-height: 1.8;
-  }
-  .cta-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn-call {
-    background: var(--primary, #c2410c);
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-    font-variant-numeric: tabular-nums;
-  }
-  .btn-call:hover {
-    background: var(--primary-hover, #9a3412);
-  }
-  .btn-wa {
-    background: #15803d;
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-  }
-  .related-posts-section {
-    margin-top: 52px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-heading {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin-bottom: 22px;
-  }
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .related-card {
-    background: #fff;
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .related-card:hover {
-    border-color: var(--primary, #c2410c);
-    background: #faf9f6;
-  }
-  .related-img-wrap {
-    height: 145px;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .related-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    padding: 14px;
-    margin: 0;
-    line-height: 1.55;
-  }
-  .post-sidebar {
-    position: sticky;
-    top: 108px;
-  }
-  .post-sidebar .widget {
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .widget-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary, #c2410c);
-    color: var(--dark, #14171c);
-  }
-  .service-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .service-links li {
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-    padding-bottom: 10px;
-  }
-  .service-links li:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .service-links a {
-    color: var(--dark, #14171c);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.94rem;
-    transition: color 0.2s;
-  }
-  .service-links a:hover {
-    color: var(--primary, #c2410c);
-  }
-  @media (max-width: 900px) {
-    .post-grid {
-      grid-template-columns: 1fr;
-    }
-    .post-sidebar {
-      position: static;
-    }
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+  <h2 id="booking">البيانات المطلوبة لحجز فني كور في نفس اليوم</h2>
+  <ol>
+    <li>الشارع أو أقرب علامة في الحي العاشر ومواعيد العمل المسموحة في العمارة.</li>
+    <li>عدد الفتحات وأقطارها المطلوبة (أو نوع الجهاز: تكييف، غاز، سباكة، شفاط).</li>
+    <li>صور واضحة لجانبي الحائط أو السقف المراد تخريمه لتأكيد السعر النهائي فوراً.</li>
+  </ol>
+  <p>لخدمة كافة أحياء مدينة نصر راجع <a href="/تخريم-خرسانة-مدينة-نصر/">صفحة تخريم وقص خرسانة مدينة نصر</a>، أو <a href="/contact/">تواصل معنا مباشرة</a> على <strong>01070046464</strong>.</p>
+</GuideLayout>

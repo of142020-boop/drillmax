@@ -1,439 +1,190 @@
 ---
-import { imageSize } from '../lib/image-size';
-import MainLayout from '../layouts/MainLayout.astro';
+import GuideLayout from '../layouts/GuideLayout.astro';
 
-const seo = {
-  title: "بيع وتأجير ماكينة تخريم الخرسانة | دريل ماكس",
-  description: "تعرف على خيارات بيع وتأجير ماكينات تخريم الخرسانة وما تحتاجه من ملحقات وخبرة تشغيل، وقارنها بطلب خدمة كور متكاملة لمشروعك.",
-  canonical: "/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/",
-  ogImage: "/images/core-drill-hero.webp",
-  schema: JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://drilmax.com/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://drilmax.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "المدونة",
-          "item": "https://drilmax.com/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "بيع وتأجير ماكينة تخريم الخرسانة | اتصل بنا الآن 01070046464",
-          "item": "https://drilmax.com/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/"
-        }
-      ]
-    },
-    {
-      "@type": "BlogPosting",
-      "@id": "https://drilmax.com/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/#article",
-      "isPartOf": {
-        "@id": "https://drilmax.com/#website"
-      },
-      "headline": "بيع وتأجير ماكينة تخريم الخرسانة | اتصل بنا الآن 01070046464",
-      "description": "تعرف على خيارات بيع وتأجير ماكينات تخريم الخرسانة وما تحتاجه من ملحقات وخبرة تشغيل، وقارنها بطلب خدمة كور متكاملة لمشروعك.",
-      "image": "https://drilmax.com/images/core-drill-hero.webp",
-      "datePublished": "2025-10-28T10:00:00+02:00",
-      "dateModified": "2026-04-14T12:00:00+02:00",
-      "inLanguage": "ar",
-      "mainEntityOfPage": "https://drilmax.com/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/",
-      "author": {
-        "@type": "Organization",
-        "name": "Drill Max دريل ماكس",
-        "url": "https://drilmax.com"
-      },
-      "publisher": {
-        "@id": "https://drilmax.com/#organization"
-      }
-    }
-  ]
-})
-};
+const toc = [
+  { id: 'machine-prices', label: 'أسعار ماكينة كور تخريم الخرسانة في مصر 2026' },
+  { id: 'brands', label: 'مقارنة أشهر ماركات ماكينات الكور (هيلتي، Weka، دونج شونج)' },
+  { id: 'core-bits', label: 'أسعار بنط الكور الماسية (Core Bits) والملحقات' },
+  { id: 'buy-vs-hire', label: 'هل شراء أو إيجار ماكينة كور أفضل أم طلب مقاول كور؟' },
+  { id: 'rental-terms', label: 'ضوابط بيع وتأجير ماكينة الكور ومنشار الخرسانة' },
+  { id: 'faq', label: 'أسئلة شائعة حول أسعار وبيع وتأجير ماكينات الكور' },
+];
 
-const contentHtml = "<p><span style=\"font-weight: 400\">البحث عن ماكينة تخريم الخرسانة احترافية هو الخطوة الأولى نحو تنفيذ أعمال دقيقة ولكن الأهم هو جود صناعي تخريم الخرسانية او كور مناسب نحن في</span><a href=\"/\"><span style=\"font-weight: 400\"> Drilmax</span></a><span style=\"font-weight: 400\">، لسنا مجرد “فنيين” أو “صنايعي كور”، بل نحن خبراء هذه التقنية. نحن نستخدم هذه المعدات يومياً في أصعب المواقع، ونعرف تماماً ما الذي ينجح وما الذي لا ينجح. والآن، نقدم لك خبرتنا كاملة من خلال خدمة بيع وتأجير ماكينة تخريم الخرسانة توقف عن إضاعة الوقت والمال في الحلول التقليدية. اتصل بنا الآن لمناقشة أفضل خيار لك، </span><a href=\"https://wa.me/201070046464\" target=\"_blank\" rel=\"noopener\">اضغط هنا للتواصل الفوري عبر واتساب</a></p>\n\n<h2>&nbsp;ماكينة تخريم الخرسانة (ماكينة&nbsp;كور)</h2>\n<p><span style=\"font-weight: 400\">في دريل ماكس نوفر لك افضل صناعي كور او تخريم خرسانه، و نستخدم افضل المعدات للقيام بثقب الخرسانة بآلات حديثة تقوم بعمل جميع الفتحات الخرسانة، بالاضافة الى انه الصناعي الكور فتحات الغاز وفتحات المداخن: تنفيذ دقيق وآمن يتوافق مع مواصفات شركات الغاز، تمديدات التكييف: عمل مسارات مواسير الفريون والصرف بدون اي تكسير، أعمال السباكة والكهرباء: تخريم فتحات الصواعد و تمرير الكابلات بشكل نظيف ومنتظم، التهوية والشفاطات: إنشاء فتحات التهوية المركزية وفتحات الشفاطات بأي قطر مطلوب</span></p>\n\n<p>اسعار ماكينة كور تخريم الخرسانة<br>\n<span style=\"font-weight: 400\">نؤمن </span><span style=\"font-weight: 400\">في</span><a href=\"/\"><span style=\"font-weight: 400\"> Drilmax</span></a><span style=\"font-weight: 400\"> بالشفافية الكاملة. إليك قائمة أسعارنا الاسترشادية لخدمات قص وتخريم خرسانات في مصر. للحصول على عرض سعر دقيق ومخصص لمشروعك، يرجى التواصل معنا.</span></p>\n\n<table>\n<tbody>\n<tr>\n<td>مقاس الفتحة (بوصة)</td>\n<td>سعر الخرسانة المسلحة</td>\n<td>سعر حوائط الطوب</td>\n</tr>\n<tr>\n<td>1 بوصة</td>\n<td>200 جنيه</td>\n<td><span style=\"font-weight: 400\">100 جنيه</span></td>\n</tr>\n<tr>\n<td>2 بوصة</td>\n<td>250 جنيه</td>\n<td><span style=\"font-weight: 400\">150 جنيه</span></td>\n</tr>\n<tr>\n<td>3 بوصة</td>\n<td>250 جنيه</td>\n<td><span style=\"font-weight: 400\">200 جنيه</span></td>\n</tr>\n<tr>\n<td>4 بوصة</td>\n<td>300 جنيه</td>\n<td><span style=\"font-weight: 400\">250 جنيه</span></td>\n</tr>\n<tr>\n<td>5 بوصة</td>\n<td>300 جنيه</td>\n<td><span style=\"font-weight: 400\">300 جنيه</span></td>\n</tr>\n<tr>\n<td>6 بوصة</td>\n<td>500 جنيه</td>\n<td><span style=\"font-weight: 400\">350 جنيه</span></td>\n</tr>\n<tr>\n<td>7 بوصة</td>\n<td>600 جنيه</td>\n<td><span style=\"font-weight: 400\">400 جنيه</span></td>\n</tr>\n<tr>\n<td>8 بوصة</td>\n<td>700 جنيه</td>\n<td><span style=\"font-weight: 400\">450 جنيه</span></td>\n</tr>\n</tbody>\n</table>\n<p><span style=\"font-weight: 400\">الأسعار لا تشمل السقالات للأماكن المرتفعة. يوجد خصم خاص للكميات</span></p>\n<h2>أشهر أنواع “ماكينات الكور” في السوق المصري</h2>\n<p><span style=\"font-weight: 400\">بصفتنا خبراء، نرشح لك أفضل الماركات التي أثبتت كفاءتها في السوق المصري:</span></p>\n<h4>1. ماكينة كور هلتي (Hilti)</h4>\n<ul>\n<li style=\"font-weight: 400\">الوصف:<span style=\"font-weight: 400\"> “مرسيدس” ماكينات الكور. صناعة ألمانية معروفة بالقوة الجبارة، التحمل الفائق لأصعب ظروف العمل، وقدرتها على العمل لساعات طويلة دون توقف.</span></li>\n<li style=\"font-weight: 400\">الأفضل لـ:<span style=\"font-weight: 400\"> شركات المقاولات الكبرى والاستثمار طويل الأجل.</span></li>\n</ul>\n<h4>2. ماكينة كور APT أو Weka</h4>\n<ul>\n<li style=\"font-weight: 400\">الوصف:<span style=\"font-weight: 400\"> الجودة الأوروبية العالية. تجمع بين القوة والسعر المنافس. </span>ماكينة كور apt<span style=\"font-weight: 400\"> مشهورة بكفاءتها العالية وسهولة صيانتها.</span></li>\n<li style=\"font-weight: 400\">الأفضل لـ:<span style=\"font-weight: 400\"> المحترفين الذين يبحثون عن توازن بين السعر والأداء.</span></li>\n</ul>\n<h4>3. ماكينة كور الدنج شونج (Dongcheng)</h4>\n<ul>\n<li style=\"font-weight: 400\">الوصف:<span style=\"font-weight: 400\"> الخيار الاقتصادي رقم واحد في مصر. </span>ماكينة كور الدنج شونج ٥بوصه<span style=\"font-weight: 400\"> هي الأكثر مبيعاً للفنيين الذين يبدأون مشروعهم. تقدم أداءً ممتازاً مقابل سعرها.</span></li>\n<li style=\"font-weight: 400\">الأفضل لـ:<span style=\"font-weight: 400\"> فنيي التكييف والسباكة، وبداية الاستثمار</span></li>\n</ul>\n<h2>خدمات اخره من دريل ماكس</h2>\n<p><span style=\"font-weight: 400\">شركه دريل تقدمه العديد من الخدمات الاخر مثل:</span></p>\n\n<h4 style=\"text-align: center\"></h4>\n<p><img width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" src=\"/images/core-drill-hero.webp\" alt=\"بيع وتأجير ماكينة تخريم الخرسانة اتصل - دريل ماكس\"></p>\n<h4 style=\"text-align: center\">القطع بالواير الماسي</h4>\n<h4 style=\"text-align: center\"></h4>\n<p style=\"text-align: center\"><img width=\"1000\" height=\"836\" loading=\"lazy\" decoding=\"async\" src=\"/images/Untitled-3-1.webp\" alt=\"بيع وتأجير ماكينة تخريم الخرسانة اتصل - دريل ماكس\"></p>\n<h4 style=\"text-align: center\">قص الخرسانة بالمنشار الماسي</h4>\n<h4 style=\"text-align: center\"></h4>\n<p style=\"text-align: center\"><img width=\"1000\" height=\"836\" loading=\"lazy\" decoding=\"async\" src=\"/images/فتحات-كور-2.webp\" alt=\"بيع وتأجير ماكينة تخريم الخرسانة اتصل - دريل ماكس\"></p>\n<h4 style=\"text-align: center\">تخريم الخرسانة بالكور دريل</h4>\n<h4 style=\"text-align: center\"></h4>\n<p style=\"text-align: center\"><img width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" src=\"/images/core-drill-hero.webp\" alt=\"بيع وتأجير ماكينة تخريم الخرسانة اتصل - دريل ماكس\"></p>\n<h4 style=\"text-align: center\">خدمات تخريم الخرسانة (فتحات كور)</h4>\n<p style=\"text-align: center\">ماكينة كور لعمل فتحات كور</p>\n<p><img width=\"1200\" height=\"630\" loading=\"lazy\" decoding=\"async\" src=\"/images/core-drill-hero.webp\" alt=\"بيع وتأجير ماكينة تخريم الخرسانة اتصل - دريل ماكس\"></p>\n<h4 style=\"text-align: center\">خدمات <a href=\"/saw-cuttingقص-خرسانة/\">قص الخرسانة</a> بالمنشار</h4>\n<h2>أسئلة شائعة حول ماكينة تخريم الخرسانة</h2>\n\n<h3>س: هل ماكينة تخريم الخرسانة المستعملة (استعمال خارج) مضمونة؟</h3>\n<p>ج: بالتأكيد. نحن في <a href=\"/\" target=\"_blank\" rel=\"noopener\">Drilmax</a> لا نبيع أي ماكينة كور مستعملة إلا بعد فحصها بالكامل في ورشتنا والتأكد من كفاءة الموتور والجيربوكس. نحن نمنحك ضماناً تشغيلياً على الماكينات المستعملة لأننا نثق في جودتها.</p>\n\n<h3>س: هل سعر إيجار ماكينة تخريم الخرسانة يشمل “البُنطة” (Core Bit)؟</h3>\n<p>ج: عادةً، يتم تأجير الماكينة (الموتور + القاعدة) بشكل منفصل عن البُنط. هذا لأن كل عميل يحتاج أقطاراً مختلفة. نوفر لك إيجار البُنط التي تحتاجها بسعر إضافي بسيط، أو يمكنك شراء البُنط الخاصة بك إذا كان استخدامك متكرراً</p>\n<h2></h2>\n<h2>استثمر في الدقة، وابدأ الآن</h2>\n<p><span style=\"font-weight: 400\">سواء قررت </span>تأجير ماكينة كور<span style=\"font-weight: 400\"> لمشروع معين، أو </span>شراء ماكينة تخريم الخرسانة<span style=\"font-weight: 400\"> كاستثمار دائم لعملك، فإن</span><a href=\"/\"> <span style=\"font-weight: 400\">Drilmax</span></a><span style=\"font-weight: 400\"> هي شريكك الموثوق.</span></p>\n<p><span style=\"font-weight: 400\">نحن نقدم لك المعدات التي نثق بها، مدعومة بسنوات من الخبرة العملية في أصعب المواقع. توقف عن “التكسير” وابدأ في “القص” الاحترافي.</span></p>\n<p>تواصل معنا الآن عبر واتساب لمناقشة احتياجاتك، وسيقوم فريق الخبراء لدينا بإرشادك إلى أفضل ماكينة (جديدة أو مستعملة) وأفضل نظام (بيع أو إيجار) يناسبك.</p>\n<ul>\n<li style=\"font-weight: 400\">لطلب قائمة الأسعار الكاملة: <span style=\"font-weight: 400\">اذهب إلى صفحة الأسعار</span></li>\n<li style=\"font-weight: 400\">لحجز ماكينة أو طلب عرض سعر: <span style=\"font-weight: 400\">اذهب إلى صفحة الحجز</span></li>\n<li style=\"font-weight: 400\">للاستشارة الفورية والأسرع:</li>\n</ul>\n<p><a href=\"https://wa.me/201070046464\" target=\"_blank\" rel=\"noopener\">اضغط هنا للتحدث معنا مباشرة عبر واتساب</a></p>\n\n";
-const relatedPosts = [{"title":"أسعار ماكينة كور تخريم الخرسانة هل الشراء أفضل أم الاعتماد على مقاول؟","url":"/أسعار-ماكينة-كور-تخريم-الخرسانة/","image":"/images/أسعار-ماكينة-كور-تخريم-الخرسانة.webp"},{"title":"أسعار فتحات الكور في الخرسانة | دريل ماكس","url":"/اسعار-فتحات-الكور/","image":"/images/اسعار-فتحات-الكور.webp"},{"title":"صنايعي ومقاول فتحات كور دريل في مصر","url":"/core-drilling-صنايعي-كور/","image":"/images/gas-hole.webp"}];
+const faq = [
+  {
+    q: 'ما هي أسعار ماكينة كور تخريم الخرسانة في مصر 2026؟',
+    a: 'تتراوح أسعار ماكينة كور تخريم الخرسانة الجديدة في مصر حسب الماركة والقدرة (من 2000 إلى 4000 واط): تبدأ ماكينات دونج شونج (Dongcheng) الاقتصادية من نحو 12,000 إلى 26,000 جنيه، وتتراوح ماكينات APT وWeka الأوروبية بين 38,000 و85,000 جنيه، بينما تتراوح ماكينة كور هيلتي (Hilti) الأصلية الجديدة أو استعمال الخارج المضمون بين 55,000 و160,000+ جنيه حسب الموديل (DD 120 / DD 150 / DD 250) والقاعدة.',
+  },
+  {
+    q: 'هل سعر إيجار ماكينة تخريم الخرسانة يشمل بنط الكور (Core Bits)؟',
+    a: 'في الغالب يُؤجر جسم الماكينة (الموتور + الاستاند + مضخة المياه) بشكل منفصل عن بنط الكور، لأن كل مشروع يحتاج أقطاراً مختلفة وتُستهلك أسنان الألماس حسب كثافة الحديد وسمك الخرسانة. ويمكن توفير إيجار البنط أو شرائها وفق احتياج الموقع.',
+  },
+  {
+    q: 'هل شراء ماكينة كور أوفر أم الاعتماد على مقاول وصنايعي كور؟',
+    a: 'إذا كنت تحتاج من فتحة إلى 15 فتحة في شقة أو مشروع واحد، فطلب صنايعي ومقاول كور أوفر بكثير وأكثر أماناً؛ لأن شراء ماكينة وبنط متعددة الأقطار وتكلفة الصيانة ومخاطرة حرق الموتور أو كسر البنطة في الحديد تفوق تكلفة التنفيذ الجاهز بأضعاف. أما لشركات المقاولات وفنيي التكييف والسباكة ذوي الشغل اليومي فالشراء استثمار مجدٍ.',
+  },
+  {
+    q: 'هل ماكينة تخريم الخرسانة المستعملة (استعمال خارج) مضمونة؟',
+    a: 'نعم عند شرائها من جهة متخصصة تفحص الموبينة والجيربوكس والكلتش الميكانيكي (Slip Clutch) ومانع تسرب المياه قبل البيع؛ لأن تلف الكلتش في ماكينات الكور المستعملة يعرّض الفني والموتور للخطر عند ملامسة حديد التسليح.',
+  },
+  {
+    q: 'هل توفرون إيجار منشار خرسانة إلى جانب ماكينة الكور؟',
+    a: 'نعم، تتوفر استشارات وخيارات تأجير وتنفيذ لكل من ماكينة الكور ومنشار قص الخرسانة (حائطي وأرضي) وواير القص الماسي. وفي معظم المشاريع نوصي بتأجير المعدة مع الفني المشغل لضمان سرعة الإنجاز وعدم تحمل العميل مسؤولية أعطال المعدة أو استهلاك الأسطوانات.',
+  },
+  {
+    q: 'ما هي أفضل ماكينة كور لبداية مشروع فني تكييف أو سباكة؟',
+    a: 'لفنيي التكييف والسباكة في البداية، تقدم ماكينة كور دونج شونج 5 أو 6 بوصة (بموتور 2200–2800 واط مع قاعدة تثبيت) أفضل توازن بين السعر وتوافر قطع الغيار في مصر، بينما تُرشح Weka وHilti لشركات الكور والمشاريع الإنشائية الثقيلة.',
+  },
+];
 ---
 
-<MainLayout {...seo}>
-  <article class="post-single">
-    <header class="post-hero">
-      <div class="container">
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-          <a href="/">الرئيسية</a> &raquo; <a href="/blog/">المدونة</a> &raquo; <span>بيع وتأجير ماكينة تخريم الخرسانة | اتصل بنا الآن 01070046464</span>
-        </nav>
-        <h1 class="entry-title">بيع وتأجير ماكينة تخريم الخرسانة | اتصل بنا الآن 01070046464</h1>
-        <div class="entry-meta-info">
-          <span>2025-10-28</span>
-          <span>⏱قراءة: 3 دقائق</span>
-          <span>فريق دريل ماكس</span>
-        </div>
-      </div>
-    </header>
+<GuideLayout
+  title="أسعار وبيع وتأجير ماكينة كور تخريم الخرسانة | 01070046464"
+  heading="أسعار ماكينة كور تخريم الخرسانة في مصر 2026: دليل البيع والتأجير"
+  description="دليل أسعار ماكينة كور تخريم الخرسانة (هيلتي، Weka، دونج شونج) وأسعار بنط الكور، ومقارنة الشراء والإيجار مقابل طلب مقاول وصنايعي كور في مصر. 01070046464."
+  path="/بيع-وتأجير-ماكينة-تخريم-الخرسانة-اتصل/"
+  published="2025-10-28T10:00:00+02:00"
+  modifiedDate="2026-12-11T10:00:00+02:00"
+  modifiedLabel="11 ديسمبر 2026"
+  image="/images/core-drill-hero.webp"
+  eyebrow="دليل المعدات والأسعار 2026 · ماكينات الكور"
+  phoneNumber="01070046464"
+  ctaHeading="تحتار بين شراء أو إيجار ماكينة كور أم تنفيذ الفتحات بفريق جاهز؟"
+  ctaBody="تواصل معنا على 01070046464 واذكر عدد الفتحات والأقطار المطلوبة لنرشدك فوراً للحل الأوفر والأسرع لمشروعك."
+  ctaHref="/core-drilling-صنايعي-كور/"
+  ctaLabel="استشارة فورية وعرض سعر (01070046464)"
+  toc={toc}
+  faq={faq}
+  faqHeading="أسئلة شائعة حول أسعار وبيع وتأجير ماكينة تخريم الخرسانة"
+  related={[
+    { href: '/core-drilling-صنايعي-كور/', label: 'خدمة صنايعي ومقاول فتحات كور', desc: 'تنفيذ جميع فتحات الكور في الخرسانة المسلحة والطوب بدون تكسير.' },
+    { href: '/اسعار-فتحات-الكور/', label: 'جدول أسعار فتحات الكور بالبوصة', desc: 'قارن تكلفة تنفيذ الفتحات الجاهزة بتكلفة شراء أو تأجير الماكينة.' },
+    { href: '/saw-cuttingقص-خرسانة/', label: 'خدمة قص الخرسانة بالمنشار الماسي', desc: 'قص الجدران والأرضيات والأسقف بأسعار تبدأ من 500ج/متر.' },
+  ]}
+>
+  <div class="guide-summary">
+    <p><strong>خلاصة الخبراء قبل الدفع:</strong> تختلف <strong>أسعار ماكينة كور تخريم الخرسانة في مصر</strong> بين نحو <strong>12,000 جنيه</strong> للموديلات الاقتصادية (دونج شونج 5 بوصة) وحتى <strong>160,000+ جنيه</strong> لماكينات <strong>هيلتي (Hilti)</strong> الصناعية الثقيلة. إذا كان لديك عمل متكرر يومياً فالشراء استثمار ممتاز؛ أما لمشروع محدد أو شقة فطلب <a href="/core-drilling-صنايعي-كور/">صنايعي ومقاول كور</a> أوفر وأسرع وأكثر أماناً.</p>
+  </div>
 
-    <div class="container post-container">
-      <div class="post-grid">
-        <div class="post-main-content">
-          
-          <div class="post-featured-media">
-            <img width="1200" height="630" src="/images/core-drill-hero.webp" alt="بيع وتأجير ماكينة تخريم الخرسانة | اتصل بنا الآن 01070046464" class="featured-img" loading="eager" />
-          </div>
+  <figure class="guide-figure">
+    <img src="/images/أسعار-ماكينة-كور-تخريم-الخرسانة.webp" alt="ماكينة كور تخريم الخرسانة المسلحة وملحقات البنط الماسية في مصر" width="2048" height="2048" loading="eager" />
+    <figcaption>تعتمد كفاءة ماكينة الكور على عزم الموتور، سلامة الكلتش الميكانيكي، وجودة بنطة الألماس المبردة بالماء.</figcaption>
+  </figure>
 
-          <div class="post-body-text" set:html={contentHtml} />
+  <h2 id="machine-prices">أسعار ماكينة كور تخريم الخرسانة في مصر 2026 (جديد واستعمال خارج)</h2>
+  <p>سواء كنت تبحث عن <strong>ماكينة تخريم خرسانة للبيع</strong> أو <strong>سعر ماكينة الكور</strong> أو <strong>سعر كور تخريم الخرسانة</strong> للمقارنة قبل اتخاذ القرار، يوضح الجدول التالي متوسط النطاقات الاسترشادية في السوق المصري (تتغير حسب سعر الصرف وحالة الاستيراد والملحقات):</p>
+  <div class="guide-table-wrap">
+    <table>
+      <caption>متوسط أسعار ماكينات الكور (دريل تخريم الخرسانة) في السوق المصري 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">فئة وماركة ماكينة الكور</th>
+          <th scope="col">أقصى قطر شائع</th>
+          <th scope="col">النطاق السعري الاسترشادي (ج.م)</th>
+          <th scope="col">الأنسب لـ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ماكينة كور دونج شونج (Dongcheng) — 5 إلى 6 بوصة</th>
+          <td>130 – 160 مم</td>
+          <td>12,000 – 22,000 جنيه</td>
+          <td>فنيي التكييف والسباكة والغاز وبداية المشاريع.</td>
+        </tr>
+        <tr>
+          <th scope="row">ماكينة كور دونج شونج / صيني ثقيل — 8 إلى 10 بوصة (بالقاعدة)</th>
+          <td>200 – 250 مم</td>
+          <td>22,000 – 36,000 جنيه</td>
+          <td>المقاولين المتوسطين وأعمال الصرف والكابلات.</td>
+        </tr>
+        <tr>
+          <th scope="row">ماكينة كور APT أو Weka ألماني/أوروبي</th>
+          <td>200 – 350 مم</td>
+          <td>38,000 – 85,000 جنيه</td>
+          <td>شركات الكور المحترفة والعمل الشاق اليومي.</td>
+        </tr>
+        <tr>
+          <th scope="row">ماكينة كور هيلتي (Hilti DD 120 / DD 150 / DD 250)</th>
+          <td>160 – 450 مم</td>
+          <td>55,000 – 160,000+ جنيه</td>
+          <td>شركات المقاولات الكبرى والمشاريع الاستشارية (جديد/استعمال خارج).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-          <!-- CTA Box inside post -->
-          <div class="post-cta-box">
-            <h3>هل تحتاج إلى مساعدة أو استفسار فني؟</h3>
-            <p>فريق دريل ماكس جاهز لخدمتكم بأحدث ماكينات الكور والمنشار الماسي لقص وتخريم الخرسانة وتركيب الشفاطات بأعلى جودة وأفضل الأسعار في مصر.</p>
-            <div class="cta-buttons">
-              <a href="tel:+201070046464" class="btn btn-call">اتصل الآن: 01070046464</a>
-              <a href="https://wa.me/201070046464" class="btn btn-wa" target="_blank" rel="noopener">تواصل عبر الواتساب</a>
-            </div>
-          </div>
-
-          <!-- Related Posts Section (Topic Clusters) -->
-          <div class="related-posts-section">
-            <h3 class="related-heading">مقالات وخدمات ذات صلة</h3>
-            <div class="related-grid">
-              {relatedPosts.map((rel) => (
-                <a href={rel.url} class="related-card">
-                  <div class="related-img-wrap">
-                    <img width={imageSize(rel.image)?.width} height={imageSize(rel.image)?.height} src={rel.image} alt={rel.title} loading="lazy" />
-                  </div>
-                  <h4 class="related-title">{rel.title}</h4>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <aside class="post-sidebar">
-          <div class="widget">
-            <h3 class="widget-title">خدمات دريل ماكس</h3>
-            <ul class="service-links">
-              <li><a href="/core-drilling-%d8%b5%d9%86%d8%a7%d9%8a%d8%b9%d9%8a-%d9%83%d9%88%d8%b1/">فتحات كور دريل</a></li>
-              <li><a href="/saw-cutting%d9%82%d8%b5-%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9/">قص خرسانة بالمنشار</a></li>
-              <li><a href="/%d9%82%d8%b5-%d8%a7%d9%84%d8%ae%d8%b1%d8%b3%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%84%d9%88%d8%a7%d9%8a%d8%b1/">قص بالواير الماسي</a></li>
-              <li><a href="/%d8%aa%d8%b2%d8%b1%d9%8a%d8%b9-%d8%a7%d9%84%d8%a7%d8%b4%d8%a7%d9%8a%d8%b1/">تزريع أشاير حديد</a></li>
-              <li><a href="/%d9%81%d9%86%d9%8a-%d8%b4%d9%81%d8%a7%d8%b7%d8%a7%d8%aa/">فني شفاطات ومطابخ</a></li>
-              <li><a href="/%d9%85%d9%82%d8%a7%d9%88%d9%84-%d9%87%d8%af%d9%85/">أعمال التكسير والهدم</a></li>
-              <li><a href="/prices/">قائمة الأسعار وعروضنا</a></li>
-            </ul>
-          </div>
-
-          <div class="widget direct-contact">
-            <h3 class="widget-title">طلب استشارة مجانية</h3>
-            <p>تواصل مع مهندس مختص لمناقشة أبعاد الفتحات وتكاليف المشروع فوراً.</p>
-            <a href="tel:+201070046464" class="btn btn-primary" style="display:block; text-align:center; margin-top:15px;">01070046464</a>
-          </div>
-        </aside>
-      </div>
+  <h2 id="brands">مقارنة أشهر أنواع ماكينات الكور (مكينة كور) في مصر</h2>
+  <div class="measurement-cards" aria-label="أشهر ماركات ماكينات الكور">
+    <div class="measurement-card">
+      <strong>1. ماكينة كور هيلتي (Hilti)</strong>
+      <p>أعلى اعتمادية وأمان ميكانيكي في العالم؛ تتحمل ساعات تشغيل طويلة في الخرسانة عالية الإجهاد. يمكنك مراجعة مواصفات الموديلات الرسمية عبر <a href="https://www.hilti.com.eg/ar/product-catalog-subcategory/tools-coring" target="_blank" rel="noopener noreferrer">كتالوج معدات الكور من هيلتي مصر</a>.</p>
     </div>
-  </article>
-</MainLayout>
+    <div class="measurement-card">
+      <strong>2. ماكينة كور Weka وAPT</strong>
+      <p>خيار أوروبي احترافي يجمع بين العزم القوي وسهولة الصيانة وتوافر التروس وجلب المياه في السوق المصري، وتفضلها أغلب فرق التخريم المتخصصة.</p>
+    </div>
+    <div class="measurement-card">
+      <strong>3. دونج شونج (Dongcheng)</strong>
+      <p>الخيار الاقتصادي الأول في مصر خاصة مقاس 5 و6 بوصة؛ قطع غيارها متوفرة بكثرة وسعرها مناسب لمن يبدأ عمله في فتحات التكييف والسباكة والغاز.</p>
+    </div>
+  </div>
 
-<style>
-  .post-hero {
-    background-color: #111419;
-    background-image:
-      linear-gradient(to left, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
-    color: #fff;
-    padding: 46px 0 38px;
-    border-bottom: 3px solid var(--primary, #c2410c);
-  }
-  .breadcrumb-trail {
-    font-size: 0.88rem;
-    color: #a1a8b3;
-    margin-bottom: 14px;
-  }
-  .breadcrumb-trail a {
-    color: #d6d3cb;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .breadcrumb-trail a:hover {
-    color: #fdba74;
-    border-color: #fdba74;
-  }
-  .entry-title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.38;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-  .entry-meta-info {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    color: #a1a8b3;
-    font-size: 0.9rem;
-  }
-  .post-container {
-    padding: 52px 20px 64px;
-  }
-  .post-grid {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 44px;
-    align-items: start;
-  }
-  .post-featured-media {
-    margin-bottom: 32px;
-    padding: 8px;
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .featured-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 2px;
-  }
-  .post-body-text {
-    font-size: 1.06rem;
-    line-height: 1.95;
-    color: #2b3038;
-  }
-  .post-body-text :global(h2) {
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin: 40px 0 16px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .post-body-text :global(h2:first-child) {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-  }
-  .post-body-text :global(h3) {
-    font-size: 1.22rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    margin: 26px 0 12px;
-  }
-  .post-body-text :global(p) {
-    margin-bottom: 18px;
-  }
-  .post-body-text :global(ul), .post-body-text :global(ol) {
-    margin: 14px 0 24px;
-    padding-inline-start: 24px;
-    list-style: disc;
-  }
-  .post-body-text :global(ol) {
-    list-style: decimal;
-  }
-  .post-body-text :global(li) {
-    margin-bottom: 9px;
-  }
-  .post-body-text :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--border-color, #dad7ce);
-    margin: 20px 0;
-  }
-  .post-body-text :global(a) {
-    color: #9a3412;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .post-body-text :global(.smart-internal-link) {
-    background: #f5f4f0;
-    padding: 1px 6px;
-    border-radius: 3px;
-    text-decoration: none;
-    color: #9a3412;
-    font-weight: 700;
-    border-bottom: 2px solid #c2410c;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .post-body-text :global(.smart-internal-link:hover) {
-    background: #eae8e1;
-    color: #14171c;
-  }
-  .post-body-text :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 24px 0;
-    border: 1px solid var(--border-color, #dad7ce);
-    font-variant-numeric: tabular-nums;
-  }
-  .post-body-text :global(th), .post-body-text :global(td) {
-    border: 1px solid var(--border-color, #dad7ce);
-    padding: 12px 14px;
-    text-align: right;
-  }
-  .post-body-text :global(th) {
-    background: var(--surface-muted, #eae8e1);
-    color: var(--dark, #14171c);
-    font-weight: 700;
-  }
-  .post-cta-box {
-    margin-top: 48px;
-    padding: 32px 28px;
-    background: #14171c;
-    color: #fff;
-    border-top: 3px solid var(--primary, #c2410c);
-    border-radius: 4px;
-    text-align: right;
-  }
-  .post-cta-box h3 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .post-cta-box p {
-    color: #d6d3cb;
-    margin-bottom: 22px;
-    line-height: 1.8;
-  }
-  .cta-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn-call {
-    background: var(--primary, #c2410c);
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-    font-variant-numeric: tabular-nums;
-  }
-  .btn-call:hover {
-    background: var(--primary-hover, #9a3412);
-  }
-  .btn-wa {
-    background: #15803d;
-    color: #fff !important;
-    padding: 12px 22px;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none !important;
-  }
-  .related-posts-section {
-    margin-top: 52px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-heading {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: var(--dark, #14171c);
-    margin-bottom: 22px;
-  }
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .related-card {
-    background: #fff;
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    overflow: hidden;
-    text-decoration: none;
-    transition: border-color 0.2s, background-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .related-card:hover {
-    border-color: var(--primary, #c2410c);
-    background: #faf9f6;
-  }
-  .related-img-wrap {
-    height: 145px;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-  }
-  .related-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .related-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--dark, #14171c);
-    padding: 14px;
-    margin: 0;
-    line-height: 1.55;
-  }
-  .post-sidebar {
-    position: sticky;
-    top: 108px;
-  }
-  .post-sidebar .widget {
-    background: var(--section-bg, #f5f4f0);
-    border: 1px solid var(--border-color, #dad7ce);
-    border-radius: 4px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .widget-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--primary, #c2410c);
-    color: var(--dark, #14171c);
-  }
-  .service-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .service-links li {
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border-color, #dad7ce);
-    padding-bottom: 10px;
-  }
-  .service-links li:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .service-links a {
-    color: var(--dark, #14171c);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.94rem;
-    transition: color 0.2s;
-  }
-  .service-links a:hover {
-    color: var(--primary, #c2410c);
-  }
-  @media (max-width: 900px) {
-    .post-grid {
-      grid-template-columns: 1fr;
-    }
-    .post-sidebar {
-      position: static;
-    }
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+  <h2 id="core-bits">أسعار بنط الكور الماسية (Core Bits) وتكاليف التشغيل المخفية</h2>
+  <p>عند حساب <strong>سعر ماكينة الكور</strong> يغفل الكثيرون أن الماكينة وحدها لا تعمل دون مجموعة <strong>بنط كور ماسية</strong> (كل قطر يحتاج بنطة مستقلة) ووصلات تطويل ومسامير تثبيت ومضخة مياه:</p>
+  <ul>
+    <li><strong>بنط الكور الصغيرة (1 إلى 3 بوصة):</strong> تتراوح أسعارها الاسترشادية بين 750 و1,900 جنيه للبنطة حسب جودة فصوص الألماس (Segments) وقدرتها على قطع حديد التسليح.</li>
+    <li><strong>بنط الكور المتوسطة والكبيرة (4 إلى 8 بوصة):</strong> تتراوح بين 2,200 و6,500+ جنيه للبنطة الواحدة، وتحتاج إعادة لحام فصوص (إعادة تلبيس) بعد استهلاكها.</li>
+    <li><strong>ملحقات إلزامية:</strong> وصلة تطويل (Extension) للجدران السميكة، طلمبة مياه أو خزان ضغط، مسامير فيشر/أنكور تثبيت للقاعدة، وحلقة تجميع مياه (Slurry Ring) للعمل داخل الشقق المشطبة.</li>
+  </ul>
+
+  <h2 id="buy-vs-hire">هل شراء أو إيجار ماكينة كور أفضل أم الاعتماد على مقاول كور؟</h2>
+  <p>قبل دفع عشرات الآلاف في شراء معدة أو تحمل مسؤولية تأجيرها، قارن بواقعية بين الخيارات الثلاثة:</p>
+  <div class="guide-table-wrap">
+    <table>
+      <caption>مقارنة عملية: شراء ماكينة كور vs تأجير الماكينة vs طلب مقاول كور</caption>
+      <thead>
+        <tr>
+          <th scope="col">معيار المقارنة</th>
+          <th scope="col">شراء ماكينة كور</th>
+          <th scope="col">تأجير ماكينة كور</th>
+          <th scope="col">طلب مقاول وصنايعي كور (دريل ماكس)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">التكلفة الابتدائية</th>
+          <td>مرتفعة (الماكينة + طقم بنط + ملحقات)</td>
+          <td>إيجار يومي + تأمين + تكلفة البنط</td>
+          <td>تدفع ثمن الفتحات المنفذة فقط (تبدأ من 100ج)</td>
+        </tr>
+        <tr>
+          <th scope="row">مخاطر التشغيل والأعطال</th>
+          <td>تتحمل حرق الموتور أو انحشار البنطة بالحديد</td>
+          <td>تتحمل تكلفة أي عطل أو كسر للبنطة</td>
+          <td>صفر مخاطر؛ المسؤولية كاملة على فريق دريل ماكس</td>
+        </tr>
+        <tr>
+          <th scope="row">نظافة الشقق المشطبة</th>
+          <td>تحتاج خبرة ومعدات شفط مياه</td>
+          <td>بدون فني قد تتلف السيراميك أو الدهانات</td>
+          <td>تنفيذ نظيف بمكنسة شفط مياه وحماية كاملة</td>
+        </tr>
+        <tr>
+          <th scope="row">متى يكون الخيار الأنسب؟</th>
+          <td>شركات المقاولات وفنيو التكييف بشغل يومي</td>
+          <td>مقاول لديه مشغل خبير ومشروع لعدة أيام</td>
+          <td>أصحاب الشقق والفلل ومعظم مشاريع المقاولات</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>لمراجعة التكلفة الدقيقة لتنفيذ الفتحات جاهزة بالمعدة والفني راجع <a href="/اسعار-فتحات-الكور/">جدول أسعار فتحات الكور بالبوصة</a> أو <a href="/prices/">دليل أسعار دريل ماكس</a>.</p>
+
+  <h2 id="rental-terms">ضوابط بيع وتأجير ماكينة الكور وإيجار منشار الخرسانة في دريل ماكس</h2>
+  <p>نقدم استشارات فنية مجانية لمساعدتك في اختيار المعدة المناسبة، سواء كنت تبحث عن <strong>تأجير ماكينة كور</strong> أو <strong>إيجار منشار خرسانة</strong> أو تنفيذ الأعمال بالمقاولة الشاملة:</p>
+  <ul>
+    <li><strong>فحص شامل قبل التسليم:</strong> اختبار عزم الموتور، الجيربوكس، الكلتش، واستقامة عمود الدوران أمام العميل.</li>
+    <li><strong>التأجير مع مشغّل محترف:</strong> الخيار الأسرع والأكثر توفيراً لمشاريع المقاولات والكمبوندات (يمنع أخطاء التثبيت ويختصر أيام العمل إلى ساعات).</li>
+    <li><strong>تغطية أعمال القص بالمنشار والواير:</strong> للمشاريع التي تحتاج فتح أبواب أو مصاعد أو قص قواعد، راجع <a href="/saw-cuttingقص-خرسانة/">قص الخرسانة بالمنشار الماسي</a> و<a href="/قص-الخرسانة-بالواير/">قص الخرسانة بالواير</a>.</li>
+  </ul>
+</GuideLayout>
