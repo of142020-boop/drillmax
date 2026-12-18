@@ -187,12 +187,25 @@ const combinedSchema = JSON.stringify({
       "name": "شركة قص وتخريم خرسانة في مصر | دريل ماكس",
       "isPartOf": { "@id": "https://drilmax.com/#website" },
       "about": { "@id": "https://drilmax.com/#organization" },
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-18",
       "inLanguage": "ar-EG",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".dm-hero h1", ".dm-hero-lead", ".dm-faq-item summary", ".dm-faq-item p"]
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://drilmax.com/#promo-video-schema",
+      "name": "فيديو تعريفي — شركة دريل ماكس لقص وتخريم الخرسانة المسلحة في مصر",
+      "description": "عرض مرئي سريع في أقل من دقيقة لخدمات دريل ماكس الهندسية: فتحات الكور الماسي (1–24 بوصة)، قص الخرسانة بالمنشار والواير الماسي، تزريع الأشاير بالكود المصري، وتأسيس مداخن الشفاطات والهدم الآمن في جميع محافظات مصر.",
+      "thumbnailUrl": ["https://drilmax.com/videos/drillmax-promo-poster.webp"],
+      "contentUrl": "https://drilmax.com/videos/drillmax-promo-web.mp4",
+      "embedUrl": "https://drilmax.com/#promo-video",
+      "uploadDate": "2026-12-18T18:00:00+02:00",
+      "duration": "PT58S",
+      "inLanguage": "ar-EG",
+      "publisher": { "@id": "https://drilmax.com/#organization" }
     }
   ]
 });
@@ -293,6 +306,42 @@ const combinedSchema = JSON.stringify({
           <span class="dm-card-cta">تفاصيل الهدم والتكسير &larr;</span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL PROMO VIDEO SHOWCASE -->
+  <section id="promo-video" class="dm-section dm-video-band">
+    <div class="container dm-video-grid">
+      <div class="dm-video-copy">
+        <p class="dm-eyebrow">فيديو تعريفي · 58 ثانية</p>
+        <h2>شاهد كيف تنفّذ دريل ماكس قص وتخريم الخرسانة بدقة المليمتر بدون تكسير</h2>
+        <p>جولة سريعة تستعرض أحدث ماكينات الكور الماسي والمنشار والواير الماسي وتزريع الأشاير من مواقع التنفيذ الفعلية، وكيف نحافظ على سلامة الهيكل والسيراميك في الشقق المشطبة والمشاريع الكبرى.</p>
+        <ul class="dm-video-points">
+          <li><strong>أقطار الكور 1–24 بوصة:</strong> للتكييف والغاز والسباكة والشفاطات مع شفط مياه التبريد.</li>
+          <li><strong>القص بالمنشار والواير الماسي:</strong> فتح أبواب وأسقف دوبلكس وقص القواعد والأعمدة بدون اهتزاز.</li>
+          <li><strong>خبرة +10 سنوات و+753 مشروعاً:</strong> تغطية يومية للقاهرة والجيزة والإسكندرية وجميع المحافظات.</li>
+        </ul>
+        <div class="dm-hero-actions">
+          <a href="tel:+201070046464" class="dm-btn dm-btn-primary">اطلب معاينة فورية: <span dir="ltr">01070046464</span></a>
+          <a href="https://wa.me/201070046464" target="_blank" rel="noopener noreferrer" class="dm-btn dm-btn-ghost">أرسل صور الموقع واتساب</a>
+        </div>
+      </div>
+
+      <figure class="dm-video-frame">
+        <video
+          controls
+          playsinline
+          preload="none"
+          width="720"
+          height="1280"
+          poster="/videos/drillmax-promo-poster.webp"
+          aria-label="فيديو تعريفي عن خدمات شركة دريل ماكس لقص وتخريم الخرسانة في مصر"
+        >
+          <source src="/videos/drillmax-promo-web.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو. يمكنك <a href="/videos/drillmax-promo-web.mp4">تحميل الفيديو مباشرة</a>.
+        </video>
+        <figcaption>دريل ماكس · عرض مرئي للخدمات والمعدات الفعلية (58 ثانية)</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1095,9 +1144,53 @@ const combinedSchema = JSON.stringify({
   .dm-faq-item[open] summary::after { content: '−'; }
   .dm-faq-item p { color: var(--gray); line-height: 1.9; padding: 0 0 20px; margin: 0; }
 
+  /* Official Promo Video Band */
+  .dm-video-band { background: #14171c; color: #ffffff; border-bottom: 3px solid var(--primary); }
+  .dm-video-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+  .dm-video-copy .dm-eyebrow { color: #fdba74; }
+  .dm-video-copy h2 { color: #ffffff; font-size: clamp(1.55rem, 2.7vw, 2.2rem); line-height: 1.38; margin-bottom: 16px; }
+  .dm-video-copy > p { color: #d6d3cb; line-height: 1.9; margin-bottom: 20px; }
+  .dm-video-points { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 12px; }
+  .dm-video-points li {
+    color: #d6d3cb;
+    line-height: 1.75;
+    font-size: 0.96rem;
+    padding: 12px 16px;
+    background: #1d2128;
+    border: 1px solid #2e333c;
+    border-right: 3px solid var(--primary);
+    border-radius: 4px;
+  }
+  .dm-video-points strong { color: #ffffff; }
+  .dm-video-band .dm-btn-ghost { background: transparent; color: #ffffff; border-color: #525049; }
+  .dm-video-band .dm-btn-ghost:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+  .dm-video-frame {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 340px;
+    background: #1d2128;
+    border: 1px solid #2e333c;
+    border-radius: 4px;
+    padding: 8px;
+  }
+  .dm-video-frame video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    display: block;
+    border-radius: 2px;
+    background: #0d1015;
+  }
+  .dm-video-frame figcaption {
+    padding: 10px 6px 4px;
+    font-size: 0.85rem;
+    color: #b8b3a8;
+    text-align: center;
+  }
+
   @media (max-width: 992px) {
     .dm-hero-grid, .dm-head-split, .dm-about-grid, .dm-manifesto-grid,
-    .dm-editorial-row, .dm-spec-strip, .dm-consult-grid, .dm-track-grid { grid-template-columns: 1fr; gap: 32px; }
+    .dm-editorial-row, .dm-spec-strip, .dm-consult-grid, .dm-track-grid, .dm-video-grid { grid-template-columns: 1fr; gap: 32px; }
     .dm-row-flip .dm-editorial-media { order: 0; }
     .dm-manifesto-intro { position: static; }
     .dm-index-grid, .dm-testi-grid { grid-template-columns: 1fr 1fr; }
